@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -54,11 +54,24 @@
     textarea { width: 100%; border-radius: 20px; border: 1px solid #8a7f6c; padding: 1.2rem; font-size: 1.1rem; resize: vertical; background: rgba(30,45,40,0.8); color: #f0e7db; min-height: 120px; outline: none; transition: 0.2s; font-family: 'Cormorant Garamond', serif; backdrop-filter: blur(4px); }
     textarea:focus { border-color: #d4c2a8; box-shadow: 0 0 0 4px rgba(180,160,120,0.3); background: rgba(40,60,55,0.9); }
     .saved-entries { background: rgba(35,50,45,0.6); backdrop-filter: blur(6px); border-radius: 24px; padding: 1.8rem; margin-top: 1.8rem; border: 1px solid rgba(200,180,150,0.3); }
-    .saved-entries h3 { font-size: 1.6rem; font-style: italic; font-weight: 400; color: #f5ede2; margin-bottom: 1rem; }
+    .saved-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .saved-entries h3 { font-size: 1.6rem; font-style: italic; font-weight: 400; color: #f5ede2; margin-bottom: 0; }
     .saved-entries h3 i { color: #cbb89b; margin-right: 8px; }
     .entry-item { background: rgba(50,70,60,0.7); border-radius: 18px; padding: 1rem 1.3rem; margin-bottom: 1rem; border-left: 5px solid #b09b7e; color: #f2e8dc; word-break: break-word; backdrop-filter: blur(4px); }
-    .entry-date { font-size: 0.9rem; color: #cbb89b; margin-bottom: 0.4rem; font-style: italic; }
+    .entry-header { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.4rem; }
+    .entry-date { font-size: 0.9rem; color: #cbb89b; font-style: italic; }
     .entry-prompt { font-size: 0.9rem; color: #a8c4b8; margin-bottom: 0.35rem; font-style: italic; }
+    .entry-text { white-space: pre-wrap; }
+    .delete-entry-btn, .clear-all-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(30,45,40,0.55); border: 1px solid rgba(210,190,160,0.28);
+      color: #cbb89b; padding: 0.25rem 0.75rem; border-radius: 30px;
+      font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
+      cursor: pointer; transition: 0.2s ease;
+    }
+    .delete-entry-btn:hover, .clear-all-btn:hover {
+      background: rgba(160,75,75,0.35); border-color: rgba(235,150,150,0.6); color: #f9d6d6;
+    }
     .flex-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
     footer { text-align: center; padding: 2.2rem 1.5rem 1.8rem; color: #b9ad9a; font-size: 1rem; border-top: 1px solid rgba(200,180,150,0.2); margin-top: 2rem; font-style: italic; text-shadow: 1px 1px 3px black; letter-spacing: 0.5px; }
     footer a { color: #d4c2a8; text-decoration: none; border-bottom: 1px dotted #b09b7e; }
@@ -100,7 +113,12 @@
   </div>
 
   <div class="saved-entries">
-    <h3><i class="fas fa-bookmark"></i> Your saved reflections</h3>
+    <div class="saved-header">
+      <h3><i class="fas fa-bookmark"></i> Your saved reflections</h3>
+      <button type="button" id="clearAllBtn" class="clear-all-btn" style="display:none;">
+        <i class="far fa-trash-alt"></i> Clear all
+      </button>
+    </div>
     <div id="entriesContainer">
       <p style="color:#cbb89b; font-style:italic;">No entries yet. Write your first note above.</p>
     </div>
@@ -136,6 +154,8 @@
     const currentPromptEl = document.getElementById('currentPrompt');
     const promptVerseText = document.getElementById('promptVerseText');
     const promptVerseRef = document.getElementById('promptVerseRef');
+    const entriesContainer = document.getElementById('entriesContainer');
+    const clearAllBtn = document.getElementById('clearAllBtn');
 
     function selectPrompt(promptObj, chipEl) {
       currentPromptObj = promptObj;
@@ -166,29 +186,49 @@
     }
 
     function loadEntries() {
-      const container = document.getElementById('entriesContainer');
-      if (!container) return;
+      if (!entriesContainer) return;
       const saved = localStorage.getItem('wellnessJournalEntries');
       if (!saved) {
-        container.innerHTML = '<p style="color:#cbb89b; font-style:italic;">No entries yet. Write your first note above.</p>';
+        if (clearAllBtn) clearAllBtn.style.display = 'none';
+        entriesContainer.innerHTML = '<p style="color:#cbb89b; font-style:italic;">No entries yet. Write your first note above.</p>';
         return;
       }
       try {
         const entries = JSON.parse(saved);
         if (!entries.length) {
-          container.innerHTML = '<p style="color:#cbb89b; font-style:italic;">No entries yet. Write your first note above.</p>';
+          if (clearAllBtn) clearAllBtn.style.display = 'none';
+          entriesContainer.innerHTML = '<p style="color:#cbb89b; font-style:italic;">No entries yet. Write your first note above.</p>';
           return;
         }
-        container.innerHTML = entries.map(entry => `
+        if (clearAllBtn) clearAllBtn.style.display = 'inline-flex';
+        entriesContainer.innerHTML = entries.map((entry, index) => `
           <div class="entry-item">
-            <div class="entry-date"><i class="far fa-calendar-alt"></i> ${escapeHtml(entry.date)}</div>
+            <div class="entry-header">
+              <div class="entry-date"><i class="far fa-calendar-alt"></i> ${escapeHtml(entry.date)}</div>
+              <button type="button" class="delete-entry-btn" data-index="${index}" aria-label="Delete entry">
+                <i class="far fa-trash-alt"></i> Delete
+              </button>
+            </div>
             ${entry.prompt ? `<div class="entry-prompt"><i class="fas fa-lightbulb"></i> ${escapeHtml(entry.prompt)}</div>` : ''}
-            <div>${escapeHtml(entry.text)}</div>
+            <div class="entry-text">${escapeHtml(entry.text)}</div>
           </div>
         `).join('');
       } catch(e) {
-        container.innerHTML = '<p style="color:#cbb89b;">Could not load entries.</p>';
+        if (clearAllBtn) clearAllBtn.style.display = 'none';
+        entriesContainer.innerHTML = '<p style="color:#cbb89b;">Could not load entries.</p>';
       }
+    }
+
+    function deleteEntry(index) {
+      const saved = localStorage.getItem('wellnessJournalEntries');
+      if (!saved) return;
+      try {
+        const entries = JSON.parse(saved);
+        if (index < 0 || index >= entries.length) return;
+        entries.splice(index, 1);
+        localStorage.setItem('wellnessJournalEntries', JSON.stringify(entries));
+        loadEntries();
+      } catch(e) {}
     }
 
     function saveEntry() {
@@ -212,6 +252,25 @@
       const status = document.getElementById('saveStatus');
       if (status) { status.textContent = '✓ Saved!'; setTimeout(() => status.textContent = '', 2000); }
       loadEntries();
+    }
+
+    if (entriesContainer) {
+      entriesContainer.addEventListener('click', function(e) {
+        const btn = e.target.closest('.delete-entry-btn');
+        if (!btn) return;
+        const index = Number(btn.getAttribute('data-index'));
+        if (Number.isNaN(index)) return;
+        if (!confirm('Delete this reflection?')) return;
+        deleteEntry(index);
+      });
+    }
+
+    if (clearAllBtn) {
+      clearAllBtn.addEventListener('click', function() {
+        if (!confirm('Delete all saved reflections? This cannot be undone.')) return;
+        localStorage.removeItem('wellnessJournalEntries');
+        loadEntries();
+      });
     }
 
     const saveBtn = document.getElementById('saveEntryBtn');
