@@ -5,136 +5,107 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Wellness Source — Self‑Love Journal</title>
   <meta name="description" content="A private, browser-local journal with gentle prompts and Scripture to help you reflect with kindness toward yourself. No account needed.">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#1a2a2a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      background-color: #1a2a2a;
-      background-image:
-        radial-gradient(circle at 20% 30%, rgba(210,180,140,0.15) 0%, transparent 30%),
-        radial-gradient(circle at 80% 70%, rgba(140,180,170,0.15) 0%, transparent 35%),
-        radial-gradient(circle at 40% 80%, rgba(200,160,130,0.12) 0%, transparent 40%),
-        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0.2"/></filter><rect width="300" height="300" filter="url(%23noise)" opacity="0.06"/></svg>');
-      background-blend-mode: overlay, overlay, overlay, normal;
-      font-family: 'Cormorant Garamond', 'Georgia', serif;
-      color: #f0ebe4; line-height: 1.6; display: flex; flex-direction: column;
+    .prompt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+    .prompt-text { font-family: var(--serif); font-size: clamp(1.5rem, 3.4vw, 1.9rem); font-style: italic; color: #f5ede2; line-height: 1.3; flex: 1; min-width: 220px; }
+    .prompt-text i { color: var(--gold-bright); font-size: .8em; margin-right: .4rem; }
+    .prompt-verse { font-size: .95rem; color: var(--gold); margin: .6rem 0 1.2rem; }
+    .prompt-verse span:first-of-type { font-family: var(--serif); font-style: italic; font-size: 1.1rem; }
+    .prompt-verse .vref { color: var(--gold-deep); font-weight: 600; margin-left: .3rem; }
+    select {
+      width: 100%; padding: .75rem 1rem; border-radius: 16px; margin-bottom: 1rem;
+      background: rgba(30,45,40,0.85); color: #f0e7db; border: 1px solid rgba(210,190,160,0.4);
+      font-family: var(--sans); font-size: .98rem;
     }
-    body::before { content:""; position:fixed; top:0; left:0; right:0; bottom:0; pointer-events:none;
-      background: repeating-linear-gradient(45deg, rgba(255,240,220,0.01) 0px, rgba(255,240,220,0.01) 2px, transparent 2px, transparent 6px);
-      z-index:0; }
-    .nav-container, .main-content, footer { position: relative; z-index: 2; }
-    .nav-container { background: rgba(30,45,45,0.55); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(220,200,170,0.25); box-shadow: 0 8px 20px -8px rgba(0,0,0,0.5); padding: 0.8rem 1.5rem; position: sticky; top: 0; z-index: 30; }
-    .nav-links { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .logo { font-weight: 400; font-size: 1.8rem; letter-spacing: 1px; color: #ebdfd0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(220,200,170,0.3); display: flex; align-items: center; gap: 10px; font-style: italic; }
-    .logo i { color: #b8cfc0; font-size: 1.8rem; filter: drop-shadow(0 0 6px rgba(180,210,190,0.6)); }
-    
-    .nav-menu { display: flex; gap: 2rem; flex-wrap: wrap; align-items: center; }
-    .nav-menu a { text-decoration: none; color: #ede3d6; font-weight: 400; font-size: 1.2rem; padding: 0.3rem 0; border-bottom: 2px solid transparent; transition: 0.25s ease; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); letter-spacing: 0.5px; }
-    .nav-menu a:hover, .nav-menu a.active { border-bottom-color: #cbb89b; color: #fff5e8; text-shadow: 0 0 12px rgba(240,220,180,0.5); }
-    .nav-menu a.help-link { color: #f2d98b; border: 1px solid #b09b7e; padding: 0.3rem 0.8rem; border-radius: 20px; background: rgba(70,90,80,0.4); }
-    .nav-menu a.help-link:hover { background: rgba(90,120,105,0.9); border-color: #d4c2a8; text-shadow: none; }
+    .label-sm { font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: .4rem 0 .5rem; display: block; }
+    .chip.sm { min-height: 38px; padding: .35rem .85rem; font-size: .9rem; }
+    textarea {
+      width: 100%; border-radius: 20px; border: 1px solid #8a7f6c; padding: 1.2rem; font-size: 1.05rem; line-height: 1.7;
+      resize: vertical; background: rgba(30,45,40,0.85); color: #f0e7db; min-height: 170px; outline: none; transition: .2s;
+      font-family: var(--sans); margin-top: 1rem;
+    }
+    textarea:focus { border-color: #d4c2a8; box-shadow: 0 0 0 4px rgba(180,160,120,0.3); }
+    .write-foot { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .meta { color: var(--text-muted); font-size: .88rem; }
+    .meta.warn { color: #f2b8a0; }
 
-    .main-content { max-width: 1200px; margin: 2.5rem auto 2rem; padding: 0 1.8rem; flex: 1; }
-    h1 { font-size: 3rem; margin-bottom: 0.6rem; color: #f3ece2; text-shadow: 3px 3px 8px rgba(0,0,0,0.6), 0 0 30px rgba(200,180,150,0.3); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-style: italic; font-weight: 400; }
-    h1 i { color: #cbb89b; filter: drop-shadow(0 0 10px rgba(200,180,140,0.5)); }
-    .subhead { font-size: 1.3rem; color: #d8cdbf; margin-bottom: 2.2rem; max-width: 750px; text-shadow: 1px 1px 4px rgba(0,0,0,0.5); font-style: italic; border-left: 4px solid #b09b7e; padding-left: 1.5rem; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: rgba(70,90,80,0.8); border: 1px solid rgba(210,190,160,0.5); padding: 0.9rem 2rem; border-radius: 50px; font-weight: 400; font-size: 1.15rem; color: #f2e8dc; cursor: pointer; transition: 0.25s; box-shadow: 0 8px 16px -6px rgba(0,0,0,0.5), inset 0 1px 4px rgba(255,245,230,0.2); font-family: 'Cormorant Garamond', serif; letter-spacing: 0.5px; backdrop-filter: blur(4px); }
-    .btn i { color: #d4c2a8; }
-    .btn:hover { background: rgba(90,120,105,0.9); border-color: #d4c2a8; box-shadow: 0 12px 22px -6px rgba(0,0,0,0.6), inset 0 1px 8px rgba(255,245,230,0.3); transform: scale(1.02); }
-    .prompt-box { background: rgba(40,55,50,0.6); backdrop-filter: blur(6px); border-radius: 24px; padding: 1.8rem; margin-bottom: 1.8rem; border: 1px solid rgba(200,180,150,0.35); box-shadow: 0 12px 22px -8px rgba(0,0,0,0.5); }
-    .prompt-text { font-size: 1.4rem; font-weight: 400; margin-bottom: 0.4rem; color: #f5ede2; font-style: italic; }
-    .prompt-verse { font-size: 1rem; color: #cbb89b; font-style: italic; margin-bottom: 1.2rem; }
-    .prompt-verse .vref { color: #b09b7e; font-style: normal; }
-    .prompt-picker { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.2rem; }
-    .prompt-chip { background: rgba(70,90,80,0.6); border: 1px solid rgba(210,190,160,0.4); color: #ede3d6; padding: 0.4rem 1rem; border-radius: 40px; cursor: pointer; font-family: 'Cormorant Garamond', serif; font-size: 1rem; transition: 0.2s; }
-    .prompt-chip:hover { background: rgba(90,120,105,0.9); border-color: #d4c2a8; }
-    .prompt-chip.active { background: rgba(120,150,135,0.95); border-color: #f5ede2; color: #fff; }
-    textarea { width: 100%; border-radius: 20px; border: 1px solid #8a7f6c; padding: 1.2rem; font-size: 1.1rem; resize: vertical; background: rgba(30,45,40,0.8); color: #f0e7db; min-height: 120px; outline: none; transition: 0.2s; font-family: 'Cormorant Garamond', serif; backdrop-filter: blur(4px); }
-    textarea:focus { border-color: #d4c2a8; box-shadow: 0 0 0 4px rgba(180,160,120,0.3); background: rgba(40,60,55,0.9); }
-    .saved-entries { background: rgba(35,50,45,0.6); backdrop-filter: blur(6px); border-radius: 24px; padding: 1.8rem; margin-top: 1.8rem; border: 1px solid rgba(200,180,150,0.3); }
     .saved-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
-    .saved-entries h3 { font-size: 1.6rem; font-style: italic; font-weight: 400; color: #f5ede2; margin-bottom: 0; }
-    .saved-entries h3 i { color: #cbb89b; margin-right: 8px; }
-    .entry-item { background: rgba(50,70,60,0.7); border-radius: 18px; padding: 1rem 1.3rem; margin-bottom: 1rem; border-left: 5px solid #b09b7e; color: #f2e8dc; word-break: break-word; backdrop-filter: blur(4px); }
-    .entry-header { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; margin-bottom: 0.4rem; }
-    .entry-date { font-size: 0.9rem; color: #cbb89b; font-style: italic; }
-    .entry-prompt { font-size: 0.9rem; color: #a8c4b8; margin-bottom: 0.35rem; font-style: italic; }
-    .entry-text { white-space: pre-wrap; }
-    .delete-entry-btn, .clear-all-btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(30,45,40,0.55); border: 1px solid rgba(210,190,160,0.28);
-      color: #cbb89b; padding: 0.25rem 0.75rem; border-radius: 30px;
-      font-family: 'Cormorant Garamond', serif; font-size: 0.9rem;
-      cursor: pointer; transition: 0.2s ease;
-    }
-    .delete-entry-btn:hover, .clear-all-btn:hover {
-      background: rgba(160,75,75,0.35); border-color: rgba(235,150,150,0.6); color: #f9d6d6;
-    }
-    .flex-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; }
-    footer { text-align: center; padding: 2.2rem 1.5rem 1.8rem; color: #b9ad9a; font-size: 1rem; border-top: 1px solid rgba(200,180,150,0.2); margin-top: 2rem; font-style: italic; text-shadow: 1px 1px 3px black; letter-spacing: 0.5px; }
-    footer a { color: #d4c2a8; text-decoration: none; border-bottom: 1px dotted #b09b7e; }
-    footer a:hover { color: #f5ede2; }
-    @media (max-width: 700px) { .nav-menu { gap: 1.2rem; } h1 { font-size: 2.3rem; } }
+    .saved-header h3 { margin: 0; }
+    .saved-tools { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .entry-search { width: 100%; padding: .7rem 1rem; border-radius: 999px; border: 1px solid rgba(210,190,160,0.35); background: rgba(30,45,40,0.85); color: #f0e7db; font-family: var(--sans); margin-bottom: 1rem; }
+    .entry-item { background: rgba(50,70,60,0.6); border-radius: 18px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; border-left: 5px solid var(--accent, var(--gold-deep)); word-break: break-word; animation: fadeIn .35s ease both; }
+    .entry-header { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .4rem; }
+    .entry-date { font-size: .85rem; color: var(--gold); font-weight: 600; }
+    .entry-mood { font-size: .85rem; color: var(--text-soft); margin-left: .5rem; }
+    .entry-prompt { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: #a8c4b8; margin-bottom: .35rem; }
+    .entry-text { white-space: pre-wrap; color: #f2e8dc; }
+    .empty-state { text-align: center; padding: 1.5rem; color: var(--text-soft); }
+    .empty-state .e-ico { font-size: 2.4rem; display: block; margin-bottom: .4rem; }
+    .privacy { display: flex; gap: .6rem; align-items: flex-start; font-size: .88rem; color: var(--text-muted); margin-top: 1rem; }
   </style>
 </head>
 <body>
-<div class="nav-container">
-  <div class="nav-links">
-    <div class="logo"><i class="fas fa-leaf"></i> wellness hub</div>
-    <div class="nav-menu">
-      <a href="index.html">🏡 Home</a>
-      <a href="verses.html">📖 Verses</a>
-      <a href="relax.html">🌬️ Relax</a>
-      <a href="self-love.html" class="active">💗 Self‑Love</a>
-      <a href="https://findahelpline.com/" target="_blank" class="help-link">🆘 Help</a>
-    </div>
-  </div>
-</div>
+<header id="site-nav"></header>
 
-<div class="main-content">
-  <h1><i class="fas fa-heart-circle"></i> Self‑Love Journal</h1>
+<main class="main-content" id="main">
+  <h1><i class="fas fa-heart" aria-hidden="true"></i> Self‑Love Journal</h1>
   <p class="subhead">Prompts to help you reflect, release, and be kind to yourself.</p>
 
-  <div class="prompt-box">
-    <div class="prompt-text" id="currentPrompt"><i class="fas fa-lightbulb"></i> Today, I am proud of...</div>
-    <div class="prompt-verse" id="promptVerse">
-      <i class="fas fa-book" style="color:#cbb89b; margin-right:4px;"></i>
-      <span id="promptVerseText">I praise you because I am fearfully and wonderfully made.</span>
-      <span class="vref" id="promptVerseRef">— Psalm 139:14</span>
+  <section class="wellness-card" aria-labelledby="currentPrompt">
+    <div class="prompt-head">
+      <div class="prompt-text" id="currentPrompt"></div>
+      <button type="button" class="btn small" id="shuffleBtn"><i class="fas fa-dice" aria-hidden="true"></i> New prompt</button>
     </div>
-    <div class="prompt-picker" id="promptPicker"></div>
-    <textarea id="journalInput" placeholder="Write anything that comes to mind..."></textarea>
-    <div class="flex-row" style="margin-top:1.2rem;">
-      <button id="saveEntryBtn" class="btn"><i class="fas fa-save"></i> Save entry</button>
-      <span id="saveStatus" style="color:#d4c2a8; font-size:1rem; font-style:italic;"></span>
+    <div class="prompt-verse">
+      <i class="fas fa-book" aria-hidden="true" style="margin-right:4px;"></i>
+      <span id="promptVerseText"></span><span class="vref" id="promptVerseRef"></span>
     </div>
-  </div>
 
-  <div class="saved-entries">
+    <label class="label-sm" for="promptSelect">Or choose a prompt</label>
+    <select id="promptSelect"></select>
+
+    <span class="label-sm">How are you feeling? (optional)</span>
+    <div class="chip-row" id="moodTags" role="group" aria-label="Tag a feeling"></div>
+
+    <label for="journalInput" class="label-sm" style="margin-top:1.2rem">Your reflection</label>
+    <textarea id="journalInput" placeholder="Write anything that comes to mind… there is no wrong answer." style="margin-top:0"></textarea>
+    <div class="write-foot">
+      <span class="meta" id="saveStatus" aria-live="polite">Your draft saves automatically.</span>
+      <button id="saveEntryBtn" class="btn gold"><i class="fas fa-bookmark" aria-hidden="true"></i> Save entry</button>
+    </div>
+  </section>
+
+  <section class="wellness-card" style="margin-top:1.6rem" aria-labelledby="savedTitle">
     <div class="saved-header">
-      <h3><i class="fas fa-bookmark"></i> Your saved reflections</h3>
-      <button type="button" id="clearAllBtn" class="clear-all-btn" style="display:none;">
-        <i class="far fa-trash-alt"></i> Clear all
-      </button>
+      <h3 id="savedTitle"><i class="fas fa-book-bookmark" aria-hidden="true"></i> Your saved reflections</h3>
+      <div class="saved-tools">
+        <button type="button" id="exportBtn" class="btn small ghost" style="display:none"><i class="fas fa-download" aria-hidden="true"></i> Download</button>
+        <button type="button" id="clearAllBtn" class="btn small ghost" style="display:none"><i class="far fa-trash-alt" aria-hidden="true"></i> Clear all</button>
+      </div>
     </div>
-    <div id="entriesContainer">
-      <p style="color:#cbb89b; font-style:italic;">No entries yet. Write your first note above.</p>
-    </div>
-  </div>
-</div>
+    <input type="search" class="entry-search" id="entrySearch" placeholder="Search your reflections…" aria-label="Search your reflections" style="display:none">
+    <div id="entriesContainer"></div>
+    <p class="privacy"><i class="fas fa-lock" aria-hidden="true" style="margin-top:.25rem"></i>
+      Entries are stored only in this browser — never sent anywhere. Clearing your browser data deletes them, so use Download to keep a copy.</p>
+  </section>
+</main>
 
-<footer>
-  <i class="fas fa-leaf"></i> Student Wellness Source ·
-  <a href="https://StudentWellnessSource.com">StudentWellnessSource.com</a> ·
-  made with care · all data stays in your browser
-</footer>
+<footer id="site-footer"></footer>
 
 <script src="verses-data.js"></script>
 <script src="app.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('DOMContentLoaded', function () {
+    const U = window.wellnessUtils;
+    const KEY = 'wellnessJournalEntries';
+    const DRAFT_KEY = 'wellnessJournalDraft';
+
     const prompts = [
       { text: "Today, I am proud of...", mood: 'grateful' },
       { text: "Something I'm anxious about that I can hand to God...", mood: 'anxious' },
@@ -146,135 +117,160 @@
       { text: "A place where I feel weak, and what I need...", mood: 'weak' },
       { text: "Something I can let go of tonight...", mood: 'tired' },
       { text: "A fear I want to bring into the light...", mood: 'fearful' },
-      { text: "A moment of loneliness, and who I can reach out to...", mood: 'lonely' }
+      { text: "A moment of loneliness, and who I can reach out to...", mood: 'lonely' },
+      { text: "Three small things that went right this week...", mood: 'grateful' },
+      { text: "What I would tell a friend who felt the way I feel...", mood: 'loved' },
+      { text: "One thing I can do tomorrow to take care of myself...", mood: 'hopeful' }
     ];
 
-    let currentPromptObj = prompts[0];
-    const picker = document.getElementById('promptPicker');
-    const currentPromptEl = document.getElementById('currentPrompt');
-    const promptVerseText = document.getElementById('promptVerseText');
-    const promptVerseRef = document.getElementById('promptVerseRef');
+    const promptEl = document.getElementById('currentPrompt');
+    const select = document.getElementById('promptSelect');
+    const input = document.getElementById('journalInput');
+    const status = document.getElementById('saveStatus');
     const entriesContainer = document.getElementById('entriesContainer');
     const clearAllBtn = document.getElementById('clearAllBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const searchEl = document.getElementById('entrySearch');
 
-    function selectPrompt(promptObj, chipEl) {
-      currentPromptObj = promptObj;
-      currentPromptEl.innerHTML = '<i class="fas fa-lightbulb"></i> ' + promptObj.text;
-      const v = window.wellnessUtils.getVerseByMood(promptObj.mood);
-      if (v) {
-        promptVerseText.textContent = v.text;
-        promptVerseRef.textContent = '— ' + v.ref;
-      }
-      document.querySelectorAll('.prompt-chip').forEach(c => c.classList.remove('active'));
-      if (chipEl) chipEl.classList.add('active');
-    }
+    let current = 0, moodTag = null;
 
     prompts.forEach((p, i) => {
-      const chip = document.createElement('button');
-      chip.className = 'prompt-chip' + (i === 0 ? ' active' : '');
-      chip.textContent = p.text.length > 34 ? p.text.slice(0, 32) + '…' : p.text;
-      chip.title = p.text;
-      chip.addEventListener('click', () => selectPrompt(p, chip));
-      picker.appendChild(chip);
+      const o = document.createElement('option');
+      o.value = i; o.textContent = p.text;
+      select.appendChild(o);
     });
-    selectPrompt(prompts[0], picker.querySelector('.prompt-chip'));
 
-    function escapeHtml(unsafe) {
-      return String(unsafe)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    function selectPrompt(i) {
+      current = i;
+      const p = prompts[i];
+      promptEl.innerHTML = '<i class="fas fa-lightbulb" aria-hidden="true"></i>' + U.escapeHtml(p.text);
+      promptEl.classList.remove('fade-swap'); void promptEl.offsetWidth; promptEl.classList.add('fade-swap');
+      select.value = i;
+      const v = U.getVerseByMood(p.mood);
+      if (v) {
+        document.getElementById('promptVerseText').textContent = v.text;
+        document.getElementById('promptVerseRef').textContent = '— ' + v.ref;
+      }
     }
+    select.addEventListener('change', () => selectPrompt(Number(select.value)));
+    document.getElementById('shuffleBtn').addEventListener('click', () => {
+      let n; do { n = Math.floor(Math.random() * prompts.length); } while (n === current && prompts.length > 1);
+      selectPrompt(n);
+    });
+
+    // mood tags
+    const tags = document.getElementById('moodTags');
+    function drawTags() {
+      tags.innerHTML = '';
+      Object.keys(U.moods).forEach(k => {
+        const m = U.moods[k];
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip sm';
+        b.style.setProperty('--accent', m.accent);
+        b.setAttribute('aria-pressed', moodTag === k ? 'true' : 'false');
+        b.innerHTML = '<span aria-hidden="true">' + m.emoji + '</span> ' + m.label;
+        b.addEventListener('click', () => { moodTag = moodTag === k ? null : k; drawTags(); });
+        tags.appendChild(b);
+      });
+    }
+
+    // draft autosave
+    input.value = localStorage.getItem(DRAFT_KEY) || '';
+    let draftTimer;
+    input.addEventListener('input', () => {
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(() => {
+        try { localStorage.setItem(DRAFT_KEY, input.value); } catch (e) {}
+        const words = input.value.trim() ? input.value.trim().split(/\s+/).length : 0;
+        status.className = 'meta';
+        status.textContent = words ? words + ' word' + (words > 1 ? 's' : '') + ' · draft saved' : 'Your draft saves automatically.';
+      }, 400);
+    });
+
+    function getEntries() { const e = U.readStore(KEY, []); return Array.isArray(e) ? e : []; }
 
     function loadEntries() {
-      if (!entriesContainer) return;
-      const saved = localStorage.getItem('wellnessJournalEntries');
-      if (!saved) {
-        if (clearAllBtn) clearAllBtn.style.display = 'none';
-        entriesContainer.innerHTML = '<p style="color:#cbb89b; font-style:italic;">No entries yet. Write your first note above.</p>';
+      const entries = getEntries();
+      const has = entries.length > 0;
+      clearAllBtn.style.display = exportBtn.style.display = has ? 'inline-flex' : 'none';
+      searchEl.style.display = entries.length > 3 ? 'block' : 'none';
+      if (!has) {
+        entriesContainer.innerHTML = '<div class="empty-state"><span class="e-ico" aria-hidden="true">🌱</span>No entries yet. Your first reflection will appear here.</div>';
         return;
       }
-      try {
-        const entries = JSON.parse(saved);
-        if (!entries.length) {
-          if (clearAllBtn) clearAllBtn.style.display = 'none';
-          entriesContainer.innerHTML = '<p style="color:#cbb89b; font-style:italic;">No entries yet. Write your first note above.</p>';
-          return;
-        }
-        if (clearAllBtn) clearAllBtn.style.display = 'inline-flex';
-        entriesContainer.innerHTML = entries.map((entry, index) => `
-          <div class="entry-item">
-            <div class="entry-header">
-              <div class="entry-date"><i class="far fa-calendar-alt"></i> ${escapeHtml(entry.date)}</div>
-              <button type="button" class="delete-entry-btn" data-index="${index}" aria-label="Delete entry">
-                <i class="far fa-trash-alt"></i> Delete
-              </button>
-            </div>
-            ${entry.prompt ? `<div class="entry-prompt"><i class="fas fa-lightbulb"></i> ${escapeHtml(entry.prompt)}</div>` : ''}
-            <div class="entry-text">${escapeHtml(entry.text)}</div>
-          </div>
-        `).join('');
-      } catch(e) {
-        if (clearAllBtn) clearAllBtn.style.display = 'none';
-        entriesContainer.innerHTML = '<p style="color:#cbb89b;">Could not load entries.</p>';
-      }
-    }
-
-    function deleteEntry(index) {
-      const saved = localStorage.getItem('wellnessJournalEntries');
-      if (!saved) return;
-      try {
-        const entries = JSON.parse(saved);
-        if (index < 0 || index >= entries.length) return;
-        entries.splice(index, 1);
-        localStorage.setItem('wellnessJournalEntries', JSON.stringify(entries));
-        loadEntries();
-      } catch(e) {}
+      const q = searchEl.value.trim().toLowerCase();
+      const shown = entries.map((e, i) => ({ e, i }))
+        .filter(x => !q || ((x.e.text || '') + ' ' + (x.e.prompt || '')).toLowerCase().includes(q));
+      if (!shown.length) { entriesContainer.innerHTML = '<div class="empty-state">No reflections match that search.</div>'; return; }
+      entriesContainer.innerHTML = shown.map(({ e, i }) => {
+        const m = e.mood && U.moods[e.mood];
+        return '<article class="entry-item"' + (m ? ' style="--accent:' + m.accent + '"' : '') + '>' +
+          '<div class="entry-header"><div><span class="entry-date"><i class="far fa-calendar" aria-hidden="true"></i> ' + U.escapeHtml(e.date) + '</span>' +
+          (m ? '<span class="entry-mood">' + m.emoji + ' ' + m.label + '</span>' : '') + '</div>' +
+          '<button type="button" class="icon-btn delete-entry-btn" data-index="' + i + '" aria-label="Delete entry" title="Delete"><i class="far fa-trash-alt"></i></button></div>' +
+          (e.prompt ? '<div class="entry-prompt">' + U.escapeHtml(e.prompt) + '</div>' : '') +
+          '<div class="entry-text">' + U.escapeHtml(e.text) + '</div></article>';
+      }).join('');
     }
 
     function saveEntry() {
-      const input = document.getElementById('journalInput');
-      if (!input) return;
       const text = input.value.trim();
-      if (!text) { alert('Write something before saving 💭'); return; }
-      const saved = localStorage.getItem('wellnessJournalEntries');
-      let entries = [];
-      if (saved) { try { entries = JSON.parse(saved); } catch(e) { entries = []; } }
-      const now = new Date();
-      const dateStr = now.toLocaleDateString('en-US', { month:'short', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit' });
-      entries.unshift({
-        text: text,
-        date: dateStr,
-        prompt: currentPromptObj ? currentPromptObj.text : ''
-      });
-      if (entries.length > 50) entries = entries.slice(0, 50);
-      localStorage.setItem('wellnessJournalEntries', JSON.stringify(entries));
+      if (!text) {
+        status.className = 'meta warn';
+        status.textContent = 'Write something first — even one sentence counts 💭';
+        input.focus();
+        return;
+      }
+      let entries = getEntries();
+      const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+      entries.unshift({ text, date: dateStr, prompt: prompts[current].text, mood: moodTag || undefined });
+      if (entries.length > 200) entries = entries.slice(0, 200);
+      if (!U.writeStore(KEY, entries)) { status.className = 'meta warn'; status.textContent = 'Could not save — your browser storage may be full.'; return; }
       input.value = '';
-      const status = document.getElementById('saveStatus');
-      if (status) { status.textContent = '✓ Saved!'; setTimeout(() => status.textContent = '', 2000); }
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      moodTag = null; drawTags();
+      status.className = 'meta'; status.textContent = 'Your draft saves automatically.';
+      U.toast('Saved 🤍 Be proud of yourself for showing up.');
       loadEntries();
     }
 
-    if (entriesContainer) {
-      entriesContainer.addEventListener('click', function(e) {
-        const btn = e.target.closest('.delete-entry-btn');
-        if (!btn) return;
-        const index = Number(btn.getAttribute('data-index'));
-        if (Number.isNaN(index)) return;
-        if (!confirm('Delete this reflection?')) return;
-        deleteEntry(index);
-      });
-    }
+    entriesContainer.addEventListener('click', e => {
+      const btn = e.target.closest('.delete-entry-btn');
+      if (!btn) return;
+      const index = Number(btn.dataset.index);
+      if (Number.isNaN(index) || !confirm('Delete this reflection?')) return;
+      const entries = getEntries();
+      entries.splice(index, 1);
+      U.writeStore(KEY, entries);
+      loadEntries();
+    });
 
-    if (clearAllBtn) {
-      clearAllBtn.addEventListener('click', function() {
-        if (!confirm('Delete all saved reflections? This cannot be undone.')) return;
-        localStorage.removeItem('wellnessJournalEntries');
-        loadEntries();
-      });
-    }
+    clearAllBtn.addEventListener('click', () => {
+      if (!confirm('Delete all saved reflections? This cannot be undone. Tip: use Download first to keep a copy.')) return;
+      localStorage.removeItem(KEY);
+      loadEntries();
+    });
 
-    const saveBtn = document.getElementById('saveEntryBtn');
-    if (saveBtn) saveBtn.addEventListener('click', saveEntry);
+    exportBtn.addEventListener('click', () => {
+      const entries = getEntries();
+      const body = entries.map(e =>
+        e.date + (e.mood && U.moods[e.mood] ? '  ·  ' + U.moods[e.mood].label : '') + '\n' +
+        (e.prompt ? e.prompt + '\n' : '') + '\n' + e.text + '\n').join('\n————————————\n\n');
+      const blob = new Blob(['My Self-Love Journal\n\n' + body], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'my-journal-' + U.todayKey() + '.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    });
+
+    searchEl.addEventListener('input', loadEntries);
+    document.getElementById('saveEntryBtn').addEventListener('click', saveEntry);
+    input.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') saveEntry(); });
+
+    const startPrompt = Number(new URLSearchParams(location.search).get('prompt'));
+    selectPrompt(startPrompt >= 0 && startPrompt < prompts.length ? startPrompt : 0);
+    drawTags();
     loadEntries();
   });
 </script>

@@ -51,7 +51,6 @@ const versesData = [
   { text: "Rejoice always, pray continually, give thanks in all circumstances; for this is God's will for you in Christ Jesus.", ref: "1 Thessalonians 5:16-18" },
   { text: "The joy of the Lord is your strength.", ref: "Nehemiah 8:10" },
   { text: "A cheerful heart is good medicine, but a crushed spirit dries up the bones.", ref: "Proverbs 17:22" },
-  { text: "May the God of hope fill you with all joy and peace as you trust in him.", ref: "Romans 15:13" },
   { text: "The Lord your God is with you, the Mighty Warrior who saves. He will take great delight in you; in his love he will no longer rebuke you, but will rejoice over you with singing.", ref: "Zephaniah 3:17" },
   { text: "Know therefore that the Lord your God is God; he is the faithful God, keeping his covenant of love to a thousand generations of those who love him and keep his commandments.", ref: "Deuteronomy 7:9" },
   { text: "Great is thy faithfulness, Lord, unto me.", ref: "Lamentations 3:23" },

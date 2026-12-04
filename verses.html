@@ -5,88 +5,142 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Student Wellness Source — Verses</title>
   <meta name="description" content="A curated collection of Bible verses for anxiety, depression, loneliness, grief, and hope — words to steady your heart on hard days.">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#1a2a2a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      background-color: #1a2a2a;
-      background-image:
-        radial-gradient(circle at 20% 30%, rgba(210,180,140,0.15) 0%, transparent 30%),
-        radial-gradient(circle at 80% 70%, rgba(140,180,170,0.15) 0%, transparent 35%),
-        radial-gradient(circle at 40% 80%, rgba(200,160,130,0.12) 0%, transparent 40%),
-        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0.2"/></filter><rect width="300" height="300" filter="url(%23noise)" opacity="0.06"/></svg>');
-      background-blend-mode: overlay, overlay, overlay, normal;
-      font-family: 'Cormorant Garamond', 'Georgia', serif;
-      color: #f0ebe4; line-height: 1.6; display: flex; flex-direction: column;
+    .toolbar { position: sticky; top: 72px; z-index: 10; background: rgba(26,42,42,0.85); backdrop-filter: blur(10px); padding: 1rem 0; margin-bottom: 1rem; }
+    .search { position: relative; margin-bottom: .9rem; }
+    .search i { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); color: var(--gold); }
+    .search input {
+      width: 100%; padding: .85rem 1rem .85rem 2.8rem; border-radius: 999px; border: 1px solid rgba(210,190,160,0.4);
+      background: rgba(30,45,40,0.85); color: #f0e7db; font-family: var(--sans); font-size: 1rem;
     }
-    body::before { content:""; position:fixed; top:0; left:0; right:0; bottom:0; pointer-events:none;
-      background: repeating-linear-gradient(45deg, rgba(255,240,220,0.01) 0px, rgba(255,240,220,0.01) 2px, transparent 2px, transparent 6px);
-      z-index:0; }
-    .nav-container, .main-content, footer { position: relative; z-index: 2; }
-    .nav-container { background: rgba(30,45,45,0.55); backdrop-filter: blur(6px); border-bottom: 1px solid rgba(220,200,170,0.25); box-shadow: 0 8px 20px -8px rgba(0,0,0,0.5); padding: 0.8rem 1.5rem; position: sticky; top: 0; z-index: 30; }
-    .nav-links { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-    .logo { font-weight: 400; font-size: 1.8rem; letter-spacing: 1px; color: #ebdfd0; text-shadow: 2px 2px 4px rgba(0,0,0,0.5), 0 0 20px rgba(220,200,170,0.3); display: flex; align-items: center; gap: 10px; font-style: italic; }
-    .logo i { color: #b8cfc0; font-size: 1.8rem; filter: drop-shadow(0 0 6px rgba(180,210,190,0.6)); }
-    
-    .nav-menu { display: flex; gap: 2rem; flex-wrap: wrap; align-items: center; }
-    .nav-menu a { text-decoration: none; color: #ede3d6; font-weight: 400; font-size: 1.2rem; padding: 0.3rem 0; border-bottom: 2px solid transparent; transition: 0.25s ease; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); letter-spacing: 0.5px; }
-    .nav-menu a:hover, .nav-menu a.active { border-bottom-color: #cbb89b; color: #fff5e8; text-shadow: 0 0 12px rgba(240,220,180,0.5); }
-    .nav-menu a.help-link { color: #f2d98b; border: 1px solid #b09b7e; padding: 0.3rem 0.8rem; border-radius: 20px; background: rgba(70,90,80,0.4); }
-    .nav-menu a.help-link:hover { background: rgba(90,120,105,0.9); border-color: #d4c2a8; text-shadow: none; }
+    .search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(180,160,120,0.25); }
+    .chip-row.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; scrollbar-width: thin; }
+    .chip-row.scroll .chip { flex: 0 0 auto; }
+    .count { color: var(--text-muted); font-size: .9rem; margin: .2rem 0 1rem; }
 
-    .main-content { max-width: 1200px; margin: 2.5rem auto 2rem; padding: 0 1.8rem; flex: 1; }
-    h1 { font-size: 3rem; margin-bottom: 0.6rem; color: #f3ece2; text-shadow: 3px 3px 8px rgba(0,0,0,0.6), 0 0 30px rgba(200,180,150,0.3); display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-style: italic; font-weight: 400; }
-    .subhead { font-size: 1.3rem; color: #d8cdbf; margin-bottom: 2.2rem; max-width: 750px; text-shadow: 1px 1px 4px rgba(0,0,0,0.5); font-style: italic; border-left: 4px solid #b09b7e; padding-left: 1.5rem; }
-    .verse-list { display: flex; flex-direction: column; gap: 1.8rem; }
-    .verse-item { background: rgba(40,55,50,0.6); backdrop-filter: blur(6px); border-radius: 24px; padding: 1.8rem 2rem; border-left: 8px solid #b09b7e; box-shadow: 0 16px 28px -10px rgba(0,0,0,0.5); font-style: italic; color: #f0e7db; }
-    .verse-item p { font-size: 1.35rem; text-shadow: 1px 1px 3px rgba(0,0,0,0.4); }
-    .verse-item .ref { margin-top: 0.8rem; font-weight: 400; color: #cbb89b; font-style: normal; font-size: 1.1rem; }
-    footer { text-align: center; padding: 2.2rem 1.5rem 1.8rem; color: #b9ad9a; font-size: 1rem; border-top: 1px solid rgba(200,180,150,0.2); margin-top: 2rem; font-style: italic; text-shadow: 1px 1px 3px black; letter-spacing: 0.5px; }
-    footer a { color: #d4c2a8; text-decoration: none; border-bottom: 1px dotted #b09b7e; }
-    footer a:hover { color: #f5ede2; }
-    @media (max-width: 700px) { .nav-menu { gap: 1.2rem; } h1 { font-size: 2.3rem; } }
+    .verse-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.3rem; }
+    .verse-item {
+      background: rgba(40,55,50,0.6); backdrop-filter: blur(6px); border-radius: 24px; padding: 1.5rem 1.6rem 1rem;
+      border-left: 6px solid var(--accent, var(--gold-deep)); box-shadow: 0 16px 28px -10px rgba(0,0,0,0.5);
+      display: flex; flex-direction: column; animation: fadeIn .4s ease both;
+    }
+    .verse-item p { font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: #f0e7db; flex: 1; }
+    .verse-foot { display: flex; align-items: center; justify-content: space-between; margin-top: .8rem; }
+    .verse-item .ref { color: var(--gold); font-weight: 600; font-size: .95rem; }
+    .empty { text-align: center; padding: 2.5rem 1rem; color: var(--text-soft); }
+    .empty i { font-size: 2rem; color: var(--gold); margin-bottom: .6rem; display: block; }
+    @media (max-width: 760px) { .toolbar { top: 60px; } .verse-list { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
-<div class="nav-container">
-  <div class="nav-links">
-    <div class="logo"><i class="fas fa-leaf"></i> wellness hub</div>
-    <div class="nav-menu">
-      <a href="index.html">🏡 Home</a>
-      <a href="verses.html" class="active">📖 Verses</a>
-      <a href="relax.html">🌬️ Relax</a>
-      <a href="self-love.html">💗 Self‑Love</a>
-      <a href="https://findahelpline.com/" target="_blank" class="help-link">🆘 Help</a>
+<header id="site-nav"></header>
+
+<main class="main-content" id="main">
+  <h1><i class="fas fa-book-open" aria-hidden="true"></i> Verses for Your Heart</h1>
+  <p class="subhead">Words of hope and strength for anxiety, sadness, loneliness, grief, and every hard day in between. Tap ♡ to save the ones that speak to you.</p>
+
+  <div class="toolbar">
+    <div class="search">
+      <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="search" placeholder="Search verses, e.g. “peace” or “Psalm”" aria-label="Search verses">
     </div>
+    <div class="chip-row scroll" id="topics" role="group" aria-label="Filter by topic"></div>
   </div>
-</div>
 
-<div class="main-content">
-  <h1><i class="fas fa-book-open"></i> Verses for Your Heart</h1>
-  <p class="subhead">Words of hope and strength for anxiety, depression, loneliness, grief, and every hard day in between.</p>
+  <p class="count" id="count" aria-live="polite"></p>
   <div id="versesList" class="verse-list"></div>
-</div>
+</main>
 
-<footer>
-  <i class="fas fa-leaf"></i> Student Wellness Source ·
-  <a href="https://StudentWellnessSource.com">StudentWellnessSource.com</a> ·
-  made with care · all data stays in your browser
-</footer>
+<footer id="site-footer"></footer>
 
 <script src="verses-data.js"></script>
 <script src="app.js"></script>
 <script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const container = document.getElementById('versesList');
-    if (!container || typeof versesData === 'undefined') return;
-    container.innerHTML = versesData.map(v => `
-      <div class="verse-item">
-        <p><i class="fas fa-quote-left" style="color:#cbb89b; margin-right:8px;"></i>${v.text}</p>
-        <div class="ref">— ${v.ref}</div>
-      </div>
-    `).join('');
+  document.addEventListener('DOMContentLoaded', function () {
+    const U = window.wellnessUtils;
+    const list = document.getElementById('versesList');
+    const topicsEl = document.getElementById('topics');
+    const searchEl = document.getElementById('search');
+    const countEl = document.getElementById('count');
+
+    const params = new URLSearchParams(location.search);
+    let topic = params.get('topic') || 'all';
+    if (topic !== 'all' && topic !== 'saved' && !U.moods[topic]) topic = 'all';
+
+    const topics = [{ key: 'all', label: '✨ All' }, { key: 'saved', label: '💗 Saved' }]
+      .concat(Object.keys(U.moods).map(k => ({ key: k, label: U.moods[k].emoji + ' ' + U.moods[k].label, accent: U.moods[k].accent })));
+
+    topics.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.dataset.topic = t.key; b.textContent = t.label;
+      if (t.accent) b.style.setProperty('--accent', t.accent);
+      b.addEventListener('click', () => { topic = t.key; render(); syncUrl(); });
+      topicsEl.appendChild(b);
+    });
+
+    function syncUrl() {
+      const url = topic === 'all' ? location.pathname : location.pathname + '?topic=' + topic;
+      history.replaceState(null, '', url);
+    }
+
+    function render() {
+      topicsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.topic === topic ? 'true' : 'false'));
+      const active = topicsEl.querySelector('[aria-pressed="true"]');
+      if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+
+      let verses;
+      if (topic === 'saved') {
+        const favs = U.getFavorites();
+        verses = versesData.filter(v => favs.includes(v.ref));
+      } else {
+        verses = U.versesForMood(topic === 'all' ? null : topic);
+      }
+      const q = searchEl.value.trim().toLowerCase();
+      if (q) verses = verses.filter(v => (v.text + ' ' + v.ref).toLowerCase().includes(q));
+
+      const accent = U.moods[topic] ? U.moods[topic].accent : '';
+      countEl.textContent = verses.length + ' verse' + (verses.length === 1 ? '' : 's');
+
+      if (!verses.length) {
+        list.innerHTML = topic === 'saved' && !q
+          ? '<div class="empty" style="grid-column:1/-1"><i class="far fa-heart"></i>No saved verses yet. Tap the heart on any verse to keep it here.</div>'
+          : '<div class="empty" style="grid-column:1/-1"><i class="fas fa-feather"></i>No verses match that search. Try another word.</div>';
+        return;
+      }
+
+      list.innerHTML = verses.map((v, i) => {
+        const fav = U.isFavorite(v.ref);
+        return '<article class="verse-item" style="animation-delay:' + Math.min(i * 30, 400) + 'ms;' + (accent ? '--accent:' + accent : '') + '">' +
+          '<p>“' + U.escapeHtml(v.text) + '”</p>' +
+          '<div class="verse-foot"><span class="ref">— ' + U.escapeHtml(v.ref) + '</span><span>' +
+            '<button class="icon-btn fav' + (fav ? ' on' : '') + '" data-ref="' + U.escapeHtml(v.ref) + '" aria-pressed="' + fav + '" aria-label="Save ' + U.escapeHtml(v.ref) + '" title="Save"><i class="' + (fav ? 'fas' : 'far') + ' fa-heart"></i></button>' +
+            '<button class="icon-btn copy" data-ref="' + U.escapeHtml(v.ref) + '" aria-label="Copy ' + U.escapeHtml(v.ref) + '" title="Copy"><i class="far fa-copy"></i></button>' +
+          '</span></div></article>';
+      }).join('');
+    }
+
+    list.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const v = versesData.find(x => x.ref === btn.dataset.ref);
+      if (!v) return;
+      if (btn.classList.contains('copy')) { U.copyVerse(v); return; }
+      const added = U.toggleFavorite(v.ref);
+      U.toast(added ? 'Saved 💗' : 'Removed from saved');
+      if (topic === 'saved') { render(); return; }
+      btn.classList.toggle('on', added);
+      btn.setAttribute('aria-pressed', added);
+      btn.innerHTML = '<i class="' + (added ? 'fas' : 'far') + ' fa-heart"></i>';
+    });
+
+    searchEl.addEventListener('input', render);
+    render();
   });
 </script>
 </body>

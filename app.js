@@ -1,11 +1,90 @@
 (function () {
+  /* ---------- helpers ---------- */
   function escapeHtml(unsafe) {
     return String(unsafe)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#039;');
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+  }
+
+  function readStore(key, fallback) {
+    try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+    catch (e) { return fallback; }
+  }
+  function writeStore(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; }
+  }
+
+  function todayKey(d) {
+    d = d || new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  let toastTimer;
+  function toast(msg) {
+    let el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toast'; el.className = 'toast'; el.setAttribute('role', 'status'); el.setAttribute('aria-live', 'polite');
+      document.body.appendChild(el);
+    }
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  /* ---------- moods ---------- */
+  const moods = {
+    anxious:  { label: 'Anxious',  emoji: '😰', accent: 'var(--m-anxious)',
+      keywords: ['anxiety', 'anxious', 'worry', 'afraid', 'trust', 'still', 'peace'],
+      tip: 'Try slowing your breath: breathe in for 4, out for 6. A longer exhale tells your body it is safe.',
+      action: { href: 'relax.html', label: 'Breathe with me', icon: 'fa-wind' } },
+    sad:      { label: 'Sad',      emoji: '😔', accent: 'var(--m-sad)',
+      keywords: ['brokenhearted', 'downcast', 'weep', 'comfort', 'crushed', 'heals'],
+      tip: 'Sadness is not weakness. Name the feeling, drink some water, and let one trusted person know how you are.',
+      action: { href: 'self-love.html?prompt=1', label: 'Write it out', icon: 'fa-feather' } },
+    lonely:   { label: 'Lonely',   emoji: '🫂', accent: 'var(--m-lonely)',
+      keywords: ['lonely', 'forsake', 'with you', 'families', 'always'],
+      tip: 'Send one small text today — even just “thinking of you.” Connection often starts with one tiny step.',
+      action: { href: 'self-love.html?prompt=10', label: 'Reflect on it', icon: 'fa-feather' } },
+    tired:    { label: 'Tired',    emoji: '😴', accent: 'var(--m-tired)',
+      keywords: ['weary', 'rest', 'renew', 'faint', 'give up', 'burdened'],
+      tip: 'Rest is holy, not lazy. A 20-minute nap or an earlier bedtime tonight can change tomorrow.',
+      action: { href: 'relax.html', label: 'Take a pause', icon: 'fa-moon' } },
+    grateful: { label: 'Grateful', emoji: '🙏', accent: 'var(--m-grateful)',
+      keywords: ['joy', 'thank', 'rejoice', 'cheerful', 'faithfulness'],
+      tip: 'Write down three specific things you are thankful for. Gratitude grows when you notice it.',
+      action: { href: 'self-love.html?prompt=0', label: 'Capture it', icon: 'fa-feather' } },
+    hopeful:  { label: 'Hopeful',  emoji: '🌱', accent: 'var(--m-hopeful)',
+      keywords: ['hope', 'future', 'anchor', 'plans', 'new every morning', 'new creation'],
+      tip: 'Hold onto this! Write down what you are hoping for so you can look back on it on harder days.',
+      action: { href: 'self-love.html?prompt=4', label: 'Save the hope', icon: 'fa-feather' } },
+    loved:    { label: 'Loved',    emoji: '💗', accent: 'var(--m-loved)',
+      keywords: ['love', 'children of god', 'wonderfully made', 'delight', 'handiwork'],
+      tip: 'Pass it on — tell someone what they mean to you today.',
+      action: { href: 'verses.html?topic=loved', label: 'More verses on love', icon: 'fa-book-open' } },
+    grieving: { label: 'Grieving', emoji: '🕊️', accent: 'var(--m-grieving)',
+      keywords: ['mourn', 'wipe every tear', 'jesus wept', 'bind up', 'brokenhearted'],
+      tip: 'Grief has no timeline. Be gentle with yourself, and consider talking with a counselor or pastor.',
+      action: { href: 'help.html', label: 'Find support', icon: 'fa-hands-holding' } },
+    weak:     { label: 'Weak',     emoji: '🫶', accent: 'var(--m-weak)',
+      keywords: ['weak', 'grace', 'sufficient', 'strength', 'power'],
+      tip: 'You do not have to carry everything at once. Pick one small thing to do next, and let the rest wait.',
+      action: { href: 'self-love.html?prompt=7', label: 'Reflect on it', icon: 'fa-feather' } },
+    fearful:  { label: 'Fearful',  emoji: '😨', accent: 'var(--m-fearful)',
+      keywords: ['fear', 'courageous', 'not be afraid', 'refuge', 'fight for you'],
+      tip: 'Try grounding: name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste.',
+      action: { href: 'relax.html#grounding', label: 'Ground yourself', icon: 'fa-seedling' } }
+  };
+
+  function versesForMood(mood) {
+    if (typeof versesData === 'undefined') return [];
+    const m = moods[mood];
+    if (!m) return versesData.slice();
+    return versesData.filter(v => {
+      const hay = (v.text + ' ' + v.ref).toLowerCase();
+      return m.keywords.some(k => hay.includes(k.toLowerCase()));
+    });
   }
 
   function getRandomVerse() {
@@ -13,31 +92,20 @@
     return versesData[Math.floor(Math.random() * versesData.length)];
   }
 
-  const moodKeywords = {
-    anxious: ['anxiety', 'worry', 'afraid', 'fear', 'trust', 'still'],
-    sad: ['brokenhearted', 'mourn', 'weep', 'downcast', 'comfort', 'hope'],
-    lonely: ['lonely', 'forsake', 'leave you', 'with you', 'family'],
-    tired: ['weary', 'rest', 'strength', 'renew', 'faint', 'give up'],
-    grateful: ['joy', 'thank', 'rejoice', 'peace', 'cheerful'],
-    hopeful: ['hope', 'future', 'anchor', 'plans', 'new every morning'],
-    loved: ['love', 'children of God', 'wonderfully made', 'delight', 'beloved'],
-    grieving: ['mourn', 'wipe every tear', 'Jesus wept', 'bind up'],
-    weak: ['weak', 'grace', 'sufficient', 'strength', 'power'],
-    fearful: ['fear', 'courageous', 'strong', 'not be afraid', 'with you']
-  };
+  function getVerseByMood(mood, avoidRef) {
+    let list = versesForMood(mood);
+    if (avoidRef && list.length > 1) list = list.filter(v => v.ref !== avoidRef);
+    if (!list.length) return getRandomVerse();
+    return list[Math.floor(Math.random() * list.length)];
+  }
 
-  function getVerseByMood(mood) {
+  // Same verse for everyone all day, changes at midnight
+  function getVerseOfTheDay() {
     if (typeof versesData === 'undefined' || !versesData.length) return null;
-    const keywords = moodKeywords[mood];
-    if (!keywords) return getRandomVerse();
-
-    const matches = versesData.filter(v => {
-      const haystack = (v.text + ' ' + v.ref).toLowerCase();
-      return keywords.some(k => haystack.includes(k.toLowerCase()));
-    });
-
-    if (matches.length === 0) return getRandomVerse();
-    return matches[Math.floor(Math.random() * matches.length)];
+    const k = todayKey();
+    let h = 0;
+    for (let i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) >>> 0;
+    return versesData[h % versesData.length];
   }
 
   function renderVerseInto(textId, refId, verse) {
@@ -45,25 +113,89 @@
     if (!v) return;
     const textEl = document.getElementById(textId);
     const refEl = document.getElementById(refId);
-    if (textEl) textEl.textContent = '"' + v.text + '"';
+    if (textEl) {
+      textEl.textContent = '“' + v.text + '”';
+      textEl.classList.remove('fade-swap'); void textEl.offsetWidth; textEl.classList.add('fade-swap');
+    }
     if (refEl) refEl.textContent = '— ' + v.ref;
   }
 
-  function renderDailyVerse(textId, refId) {
-    renderVerseInto(textId, refId, getRandomVerse());
+  /* ---------- favorites ---------- */
+  const FAV_KEY = 'wellnessFavoriteVerses';
+  function getFavorites() { return readStore(FAV_KEY, []); }
+  function isFavorite(ref) { return getFavorites().includes(ref); }
+  function toggleFavorite(ref) {
+    const favs = getFavorites();
+    const i = favs.indexOf(ref);
+    if (i >= 0) favs.splice(i, 1); else favs.unshift(ref);
+    writeStore(FAV_KEY, favs);
+    return i < 0;
   }
 
-  window.wellnessUtils = {
-    escapeHtml: escapeHtml,
-    getRandomVerse: getRandomVerse,
-    getVerseByMood: getVerseByMood,
-    renderVerseInto: renderVerseInto,
-    renderDailyVerse: renderDailyVerse,
-
-    showMoodVerse: function (mood, textId, refId) {
-      const verse = getVerseByMood(mood);
-      renderVerseInto(textId, refId, verse);
-      return verse;
+  function copyVerse(v) {
+    const text = '“' + v.text + '” — ' + v.ref;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => toast('Verse copied ✨'), () => toast('Could not copy'));
+    } else {
+      toast('Copy is not supported in this browser');
     }
+  }
+
+  /* ---------- mood log ---------- */
+  const MOOD_KEY = 'wellnessMoodLog';
+  function logMood(mood) {
+    const log = readStore(MOOD_KEY, {});
+    log[todayKey()] = mood;
+    // keep about 60 days
+    const keys = Object.keys(log).sort();
+    while (keys.length > 60) delete log[keys.shift()];
+    writeStore(MOOD_KEY, log);
+  }
+  function getMoodLog() { return readStore(MOOD_KEY, {}); }
+
+  /* ---------- shared nav + footer ---------- */
+  const navItems = [
+    { href: 'index.html',     icon: '🏡', label: 'Home' },
+    { href: 'verses.html',    icon: '📖', label: 'Verses' },
+    { href: 'relax.html',     icon: '🌬️', label: 'Relax' },
+    { href: 'self-love.html', icon: '💗', label: 'Journal' },
+    { href: 'help.html',      icon: '🆘', label: 'Get help', cls: 'help-link' }
+  ];
+
+  function renderChrome() {
+    const page = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
+    const nav = document.getElementById('site-nav');
+    if (nav) {
+      nav.className = 'nav-container';
+      nav.innerHTML =
+        '<a class="skip-link" href="#main">Skip to content</a>' +
+        '<nav class="nav-links" aria-label="Main">' +
+          '<a class="logo" href="index.html"><i class="fas fa-leaf" aria-hidden="true"></i> wellness hub</a>' +
+          '<div class="nav-menu">' +
+            navItems.map(n => {
+              const active = page === n.href || (page === '' && n.href === 'index.html');
+              return '<a href="' + n.href + '" class="' + (n.cls || '') + (active ? ' active' : '') + '"' +
+                (active ? ' aria-current="page"' : '') + '><span class="nav-ico" aria-hidden="true">' + n.icon + '</span>' + n.label + '</a>';
+            }).join('') +
+          '</div>' +
+        '</nav>';
+    }
+    const foot = document.getElementById('site-footer');
+    if (foot) {
+      foot.innerHTML =
+        '<div><i class="fas fa-leaf" aria-hidden="true"></i> Student Wellness Source · made with care · everything you save stays in your browser</div>' +
+        '<div class="footer-crisis">In crisis? Call or text <a href="tel:988">988</a> · Text HOME to <a href="sms:741741">741741</a> · <a href="help.html">More help</a></div>';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', renderChrome);
+
+  window.wellnessUtils = {
+    escapeHtml, readStore, writeStore, todayKey, toast,
+    moods, versesForMood, getRandomVerse, getVerseByMood, getVerseOfTheDay, renderVerseInto,
+    renderDailyVerse: (t, r) => renderVerseInto(t, r, getVerseOfTheDay()),
+    showMoodVerse: (mood, t, r) => { const v = getVerseByMood(mood); renderVerseInto(t, r, v); return v; },
+    getFavorites, isFavorite, toggleFavorite, copyVerse,
+    logMood, getMoodLog
   };
 })();

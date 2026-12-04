@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Wellness Source — Get Help</title>
+  <meta name="description" content="Free, confidential crisis and mental health support for students — call or text 988, text HOME to 741741, and more.">
+  <meta name="theme-color" content="#1a2a2a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .urgent {
+      background: linear-gradient(135deg, rgba(120,60,60,0.55), rgba(60,45,45,0.6));
+      border: 1px solid rgba(240,170,150,0.45); border-radius: var(--radius); padding: 1.8rem; margin: 1rem 0 1.8rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6);
+    }
+    .urgent h2 { margin-bottom: .4rem; }
+    .urgent p { color: #f3e2da; }
+    .big-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }
+    .big-actions .btn { font-size: 1.05rem; padding: 1rem 1.5rem; }
+    .btn.red { background: linear-gradient(135deg, #d98b7a, #b5604f); color: #fff; border-color: #f2b8a8; }
+    .btn.red i { color: #fff; }
+
+    .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.3rem; }
+    .res h3 { font-size: 1.5rem; }
+    .res .how { font-weight: 700; color: var(--gold-bright); margin: .3rem 0 .6rem; font-size: 1.05rem; }
+    .res .btn { margin-top: 1rem; }
+    .note { margin-top: 2rem; }
+    .note ul { margin: .6rem 0 0 1.2rem; color: var(--text-soft); }
+    .note li { margin-bottom: .4rem; }
+  </style>
+</head>
+<body>
+<header id="site-nav"></header>
+
+<main class="main-content" id="main">
+  <h1><i class="fas fa-hands-holding-heart" aria-hidden="true"></i> You don't have to carry this alone.</h1>
+  <p class="subhead">Reaching out is a brave and strong thing to do. These services are free, confidential, and available any time.</p>
+
+  <section class="urgent" aria-labelledby="urgentTitle">
+    <h2 id="urgentTitle">If you are in crisis or thinking about suicide</h2>
+    <p>Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline, US) to talk with a trained counselor right now. If you are in immediate danger, call <strong>911</strong>.</p>
+    <div class="big-actions">
+      <a class="btn red" href="tel:988"><i class="fas fa-phone" aria-hidden="true"></i> Call 988</a>
+      <a class="btn red" href="sms:988"><i class="fas fa-comment" aria-hidden="true"></i> Text 988</a>
+      <a class="btn" href="https://988lifeline.org/chat/" target="_blank" rel="noopener"><i class="fas fa-comments" aria-hidden="true"></i> Chat online</a>
+      <a class="btn" href="tel:911"><i class="fas fa-truck-medical" aria-hidden="true"></i> Call 911</a>
+    </div>
+  </section>
+
+  <div class="res-grid">
+    <article class="wellness-card res">
+      <h3>💬 Crisis Text Line</h3>
+      <p class="how">Text HOME to 741741</p>
+      <p>Prefer texting? A trained crisis counselor will text back, 24/7.</p>
+      <a class="btn small" href="sms:741741?&body=HOME"><i class="fas fa-message" aria-hidden="true"></i> Text now</a>
+    </article>
+    <article class="wellness-card res">
+      <h3>🏫 Your campus counseling center</h3>
+      <p class="how">Free for most students</p>
+      <p>Most colleges offer free, confidential counseling. Look for "Counseling Services" or "Student Wellness" on your school's website, or ask your RA or advisor.</p>
+    </article>
+    <article class="wellness-card res">
+      <h3>🌈 The Trevor Project</h3>
+      <p class="how">Call 1-866-488-7386</p>
+      <p>24/7 crisis support for LGBTQ+ young people, by phone, text, or chat.</p>
+      <a class="btn small" href="https://www.thetrevorproject.org/get-help/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Get help</a>
+    </article>
+    <article class="wellness-card res">
+      <h3>🧭 SAMHSA National Helpline</h3>
+      <p class="how">Call 1-800-662-4357</p>
+      <p>Free, confidential treatment referrals for mental health and substance use, 24/7.</p>
+      <a class="btn small" href="tel:18006624357"><i class="fas fa-phone" aria-hidden="true"></i> Call</a>
+    </article>
+    <article class="wellness-card res">
+      <h3>🌍 Outside the US?</h3>
+      <p class="how">Find a helpline near you</p>
+      <p>Find A Helpline lists free, confidential support in many countries.</p>
+      <a class="btn small" href="https://findahelpline.com/" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i> Find a helpline</a>
+    </article>
+    <article class="wellness-card res">
+      <h3>🙏 Someone you trust</h3>
+      <p class="how">A friend, family member, pastor, or mentor</p>
+      <p>You don't need the perfect words. "I'm not okay and I need to talk" is enough.</p>
+    </article>
+  </div>
+
+  <section class="wellness-card note">
+    <h3>Worried about a friend?</h3>
+    <ul>
+      <li>Ask directly and kindly: "Are you thinking about hurting yourself?" Asking does not put the idea in their head.</li>
+      <li>Listen without judging, and stay with them if they are in danger.</li>
+      <li>Help them call or text 988, or contact campus safety or 911 in an emergency.</li>
+    </ul>
+  </section>
+
+  <div class="verse-display" style="margin-top:2rem">
+    <span class="verse-text">“The Lord is close to the brokenhearted and saves those who are crushed in spirit.”</span>
+    <span class="verse-ref">— Psalm 34:18</span>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="verses-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

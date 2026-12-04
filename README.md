@@ -4,17 +4,16 @@ Welcome to the Student Wellness Source! This is a gentle, Scripture-rooted web a
 
 *(Note: This is currently a front-end demo project built to practice HTML/CSS/JS and deployment. A more robust version is in the works!)*
 
-**Live Demo:** [Your-Custom-Domain.com](https://your-custom-domain.com) 
+**Live site:** [studentwellness.devs.li](https://studentwellness.devs.li) 
 
 ## ✨ Features
 
-*   **🏡 Home & Daily Encouragement:** A calming landing page with a rotating daily Bible verse. You can also click on different moods (Anxious, Tired, Hopeful, etc.) to instantly get a verse tailored to how you're feeling.
-*   **📖 Verse Library:** A curated collection of verses specifically chosen to offer comfort for anxiety, depression, loneliness, and grief.
-*   **🌬️ Relax & Rest:** 
-    *   A fully automated **Breathing Buddy** (4-second inhale, hold, and exhale) to help calm your nervous system.
-    *   A gentle visual reminder to simply smile.
-*   **💗 Self-Love Journal:** A private journaling space where you can pick a prompt, write your thoughts, and save them. 
-*   **🆘 Help Link:** A quick link in the navigation bar to FindAHelpline.com for anyone in immediate need of real-world support.
+*   **🏡 Home:** A verse of the day (the same for everyone, changes at midnight) with save and copy buttons, a time-of-day greeting, and mood buttons. Tap how you feel to get a matching verse, a practical tip, and a link to the right tool. Your check-ins build a private "Your week" view.
+*   **📖 Verse Library:** Filter verses by feeling, search by word or reference, and save favorites with ♡ to a "Saved" tab.
+*   **🌬️ Relax:** A Breathing Buddy with four patterns (Calm 4-4-4, Box, Sleepy 4-7-8, Slow 5-5), 1/3/5-minute sessions, start/pause, and a progress bar. Plus an interactive 5-4-3-2-1 grounding exercise.
+*   **💗 Self-Love Journal:** 14 prompts (pick one or tap "New prompt"), optional mood tags, draft autosave, search, and a Download button to keep a copy of your entries.
+*   **🆘 Get Help page:** Call or text 988, Crisis Text Line, The Trevor Project, SAMHSA, campus counseling, Find A Helpline, and tips for helping a friend. Crisis numbers are also in every page footer.
+*   **📱 Mobile friendly:** A bottom tab bar on phones, large tap targets, and support for reduced motion.
 
 ## 🛠️ Tech Stack
 
@@ -23,11 +22,11 @@ This project is intentionally lightweight—no frameworks, no build tools, just 
 *   **CSS3** (Custom styling with a hand-painted, "oil painting" aesthetic using CSS gradients and blend modes)
 *   **Vanilla JavaScript** (DOM manipulation, timers, and `localStorage` for the journal)
 *   **Font Awesome** (Icons)
-*   **Google Fonts** (Cormorant Garamond)
+*   **Google Fonts** (Cormorant Garamond for headings and verses, Nunito for body text)
 
 ## 🔒 Privacy Note
 
-The Self-Love Journal uses your browser's `localStorage`. **No data is ever sent to a server or database.** Everything you write stays completely private and local to your device. If you clear your browser data, the entries will be deleted.
+The journal, saved verses, and mood check-ins use your browser's `localStorage`. **No data is ever sent to a server or database.** Everything you write stays completely private and local to your device. If you clear your browser data, the entries will be deleted.
 
 ## 🚀 Deployment
 
