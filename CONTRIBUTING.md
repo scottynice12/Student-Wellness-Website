@@ -2,7 +2,7 @@
 
 Thank you for wanting to help! Student Wellness Source is a free, private, faith-rooted space for students to breathe, reflect, and find encouragement.
 
-**Right now, the most valuable thing you can give is your honest opinion.** You don't need to know how to code. If you're a student, your experience with the site is exactly what we need.
+**For most people, the most valuable thing you can give is your honest opinion.** You don't need to know how to code. If you're a student, your experience with the site is exactly what we need.
 
 ## How you can help
 
@@ -11,7 +11,8 @@ Thank you for wanting to help! Student Wellness Source is a free, private, faith
 | 🧪 **A student** | Use the site for a week and tell us what helped, what confused you, and what's missing. |
 | ✍️ **Someone with ideas** | Suggest journal prompts, verses, tips, or features you wish the site had. |
 | 🏫 **Connected to a campus or ministry** | Tell us about counseling services or student resources at your school that would be good to include. |
-| 🩺 **A counselor, chaplain, or pastor** | Review the wellness and crisis content and tell us what should change. |
+| 🩺 **A counselor, chaplain, or pastor** | Become an advisor and review the wellness and crisis content. See [Advisors](#advisors). |
+| 💻 **A developer** | Apply for one of two coding contributor spots. See [Coding contributors](#coding-contributors-2-spots). |
 
 ## How to share feedback
 
@@ -26,11 +27,65 @@ Thank you for wanting to help! Student Wellness Source is a free, private, faith
 - What you were trying to do, and what happened
 - How the site made you feel. Was it calming? Confusing? Encouraging?
 
-## What we're *not* accepting right now
+## Coding contributors (2 spots)
 
-**Code contributions are not being accepted at this time.** The site is built and maintained by a small, closed team. Pull requests from outside contributors will be closed without review. This isn't personal. It keeps the site safe and consistent while it's still young.
+The code is maintained by a small team: **the project maintainer plus up to two coding contributors.** These spots are filled by the maintainer's choice, not first come, first served.
 
-If you have a feature idea, please share it as an issue instead. That's just as helpful!
+### Interested?
+
+Open an issue titled **"Coding contributor interest"** and include:
+- Your name and school
+- What you've built before (a link to your GitHub or a past project helps)
+- Why this project matters to you
+- How many hours a week you could realistically give
+
+The maintainer will reach out if it's a good fit. Please don't be discouraged if you're not chosen. Feedback is always welcome!
+
+> **Pull requests from people who aren't on the team will be closed without review.** If you have an idea, share it as an issue instead.
+
+### For team members: running the site locally
+
+No build tools, no installs. It's plain HTML, CSS, and JavaScript.
+
+1. Clone the repository (team members are added as collaborators):
+   ```bash
+   git clone https://github.com/scottynice12/Student-Wellness-Website.git
+   cd Student-Wellness-Website
+   ```
+2. Open `index.html` in your browser. That's it. (Optional: the VS Code **Live Server** extension reloads as you edit.)
+
+| File | What it does |
+|---|---|
+| `index.html` | Home: verse of the day, mood check-ins, "Your week" |
+| `verses.html` / `verses-data.js` | Verse library and the verse list |
+| `relax.html` | Breathing Buddy and 5-4-3-2-1 grounding |
+| `self-love.html` | Self-Love Journal |
+| `help.html` | Crisis and support resources |
+| `app.js` | Shared helpers, moods, navigation, and footer for every page |
+| `styles.css` | Shared styles |
+
+### For team members: making a change
+
+1. Create a branch from `main` (for example `git checkout -b add-dark-mode`). You can't push to `main` directly.
+2. Keep each pull request focused on one thing.
+3. Test on a desktop browser **and** at phone size (dev tools → device toolbar).
+4. If you change `app.js`, `verses-data.js`, or `styles.css`, update the `?v=` version on their links in all five HTML files so browsers load the new files.
+5. Open a pull request to `main` with a short description and a screenshot for anything visual.
+6. **The maintainer reviews and approves every pull request before it goes live.**
+
+### Project principles
+
+- **🔒 Privacy first.** No accounts, tracking, cookies, or servers. Everything users write stays in their browser (`localStorage`).
+- **🆘 Crisis content is handled carefully.** Never remove the crisis links from the footer. Changes to `help.html` or crisis numbers need extra care.
+- **🩺 We are not therapy.** No diagnosing, medical advice, or presenting the site as a replacement for professional care.
+- **📖 Scripture accuracy.** Quote verses accurately, with the reference.
+- **🧱 Keep it simple.** Plain HTML/CSS/JS with no frameworks or build steps.
+- **♿ Accessible to everyone.** Semantic HTML, labeled buttons, good contrast, and respect for `prefers-reduced-motion`.
+- **🧹 Clean code.** 2-space indents, clear names, reuse the helpers in `app.js` (`readStore`, `writeStore`, `toast`, `escapeHtml`), and always escape user text.
+
+## Advisors
+
+Licensed counselors, chaplains, pastors, and campus ministry leaders can help by reviewing the site's wellness tips, crisis resources, and use of Scripture. Advisors share recommendations; the maintainer decides what changes. If you'd like to advise, open an issue titled **"Advisor interest"** with your role and organization.
 
 ## Please keep in mind
 
@@ -40,7 +95,7 @@ If you have a feature idea, please share it as an issue instead. That's just as 
 
 ## Who decides what changes
 
-All feedback is read by the project maintainer, who decides what gets added to the site. Not every suggestion can be used, but every one is appreciated and helps shape what comes next.
+All feedback, advice, and code is reviewed by the project maintainer, who decides what gets added to the site. Not every suggestion can be used, but every one is appreciated and helps shape what comes next.
 
 Thank you for helping make this a gentle corner of the internet for students. 💛
 

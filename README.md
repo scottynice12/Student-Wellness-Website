@@ -30,7 +30,7 @@ The journal, saved verses, and mood check-ins use your browser's `localStorage`.
 
 ## 🤝 Contributing
 
-Students: your honest feedback is the most helpful thing right now, and no coding is needed! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to share your thoughts. Code contributions are not being accepted at this time.
+Students: your honest feedback is the most helpful thing right now, and no coding is needed! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to share your thoughts. The project also has **two coding contributor spots** (chosen by the maintainer) and welcomes counselors, chaplains, and ministry leaders as advisors.
 
 > This site offers encouragement and simple wellness tools. It is not a substitute for professional counseling, medical care, or emergency help. If you're struggling, call or text **988**.
 
