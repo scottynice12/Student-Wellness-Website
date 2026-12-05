@@ -45,6 +45,12 @@
     }
     .day .d-remove:hover, .day .d-remove:focus-visible { opacity: 1; background: rgba(120,60,60,0.7); color: #fff; }
     .week-hint { margin-top: .4rem; color: var(--text-muted); font-size: .85rem; }
+    .day.pickable { cursor: pointer; transition: background .2s, border-color .2s, transform .15s; }
+    .day.pickable:hover { background: rgba(255,245,230,0.09); }
+    .day.pickable:focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 2px; }
+    .day.selected { border-color: var(--gold-bright); background: rgba(212,175,110,0.16); transform: translateY(-2px); }
+    .picking-for { display: none; align-items: center; gap: .7rem; flex-wrap: wrap; margin: -.4rem 0 1rem; color: var(--gold-bright); font-weight: 700; }
+    .picking-for.show { display: flex; }
     .week-summary { margin-top: .8rem; color: var(--text-soft); font-size: .95rem; }
 
     .card-grid .btn { margin-top: 1.1rem; }
@@ -72,6 +78,10 @@
 
   <section class="wellness-card mood-panel" aria-labelledby="moodTitle">
     <h2 id="moodTitle">How are you feeling right now?</h2>
+    <div class="picking-for" id="pickingFor" aria-live="polite">
+      <span id="pickingText"></span>
+      <button type="button" class="btn small ghost" id="backToToday"><i class="fas fa-rotate-left" aria-hidden="true"></i> Back to today</button>
+    </div>
     <div class="chip-row" id="moodChips" role="group" aria-label="Choose a feeling"></div>
     <div class="mood-response" id="moodResponse" aria-live="polite"></div>
   </section>
@@ -81,7 +91,7 @@
     <p style="font-size:.95rem;">Each feeling you tap is saved here, privately on this device.</p>
     <div class="week" id="week"></div>
     <p class="week-summary" id="weekSummary"></p>
-    <p class="week-hint">Tapped the wrong feeling? Press <i class="fas fa-xmark" aria-hidden="true"></i> on a day to remove it, then tap a new one. Tapping a new feeling also replaces today's.</p>
+    <p class="week-hint">Tap any day to add or change its feeling. Press <i class="fas fa-xmark" aria-hidden="true"></i> to remove one.</p>
   </section>
 
   <div class="card-grid">
@@ -150,12 +160,51 @@
       b.dataset.mood = key;
       b.setAttribute('aria-pressed', 'false');
       b.innerHTML = '<span aria-hidden="true">' + m.emoji + '</span> ' + m.label;
-      b.addEventListener('click', () => selectMood(key));
+      b.addEventListener('click', () => chooseMood(key));
       chips.appendChild(b);
     });
 
     let lastRef = null;
-    function selectMood(key) {
+    const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    let pickDate = null; // null = today
+    function dayLabel(key) {
+      const [y, mo, da] = key.split('-').map(Number);
+      return DAY_NAMES[new Date(y, mo - 1, da).getDay()];
+    }
+    function setPickDate(key) {
+      pickDate = key && key !== U.todayKey() ? key : null;
+      const title = document.getElementById('moodTitle');
+      const bar = document.getElementById('pickingFor');
+      const current = U.getMoodLog()[pickDate || U.todayKey()];
+      chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.mood === current ? 'true' : 'false'));
+      if (pickDate) resp.classList.remove('show');
+      if (pickDate) {
+        title.textContent = 'How were you feeling on ' + dayLabel(pickDate) + '?';
+        document.getElementById('pickingText').textContent = 'Choosing a feeling for ' + dayLabel(pickDate);
+        bar.classList.add('show');
+      } else {
+        title.textContent = 'How are you feeling right now?';
+        bar.classList.remove('show');
+      }
+      renderWeek();
+    }
+    document.getElementById('backToToday').addEventListener('click', () => setPickDate(null));
+
+    function chooseMood(key) {
+      if (pickDate) {
+        const label = dayLabel(pickDate);
+        U.logMood(key, pickDate);
+        setPickDate(null);
+        U.toast(U.moods[key].emoji + ' Saved for ' + label);
+        document.getElementById('week').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      U.logMood(key);
+      showMood(key);
+      renderWeek();
+    }
+
+    function showMood(key) {
       const m = U.moods[key];
       chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.mood === key ? 'true' : 'false'));
       const v = U.getVerseByMood(key, lastRef);
@@ -170,9 +219,7 @@
           '<button type="button" class="btn small ghost" id="anotherVerse"><i class="fas fa-rotate" aria-hidden="true"></i> Another verse</button>' +
         '</div>';
       resp.classList.remove('show'); void resp.offsetWidth; resp.classList.add('show');
-      document.getElementById('anotherVerse').addEventListener('click', () => selectMood(key));
-      U.logMood(key);
-      renderWeek();
+      document.getElementById('anotherVerse').addEventListener('click', () => showMood(key));
     }
 
     // Week strip
@@ -188,7 +235,13 @@
         const m = mood && U.moods[mood];
         if (m) counts[mood] = (counts[mood] || 0) + 1;
         const dayName = i === 0 ? 'Today' : names[d.getDay()];
-        html += '<div class="day' + (i === 0 ? ' today' : '') + '" title="' + (m ? m.label : 'No check-in') + '">' +
+        const dk = U.todayKey(d);
+        const isSel = pickDate === dk;
+        const full = i === 0 ? 'today' : DAY_NAMES[d.getDay()];
+        html += '<div class="day pickable' + (i === 0 ? ' today' : '') + (isSel ? ' selected' : '') + '" role="button" tabindex="0" data-pick="' + dk + '"' +
+          ' aria-pressed="' + (isSel ? 'true' : 'false') + '"' +
+          ' aria-label="' + (m ? 'Change ' : 'Add a feeling for ') + full + (m ? ' (' + m.label + ')' : '') + '"' +
+          ' title="' + (m ? m.label + ' · tap to change' : 'Tap to add a feeling') + '">' +
           (m ? '<button type="button" class="d-remove" data-date="' + U.todayKey(d) + '" aria-label="Remove ' +
             (i === 0 ? "today's" : dayName + "'s") + ' check-in (' + m.label + ')"><i class="fas fa-xmark" aria-hidden="true"></i></button>' : '') +
           '<div class="d-name">' + dayName + '</div>' +
@@ -207,14 +260,25 @@
     }
     document.getElementById('week').addEventListener('click', e => {
       const btn = e.target.closest('.d-remove');
-      if (!btn) return;
+      if (!btn) {
+        const day = e.target.closest('.day[data-pick]');
+        if (!day) return;
+        if (day.dataset.pick === pickDate) { setPickDate(null); return; }
+        setPickDate(day.dataset.pick);
+        if (pickDate) document.querySelector('.mood-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        return;
+      }
       U.clearMood(btn.dataset.date);
       if (btn.dataset.date === U.todayKey()) {
         chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
         resp.classList.remove('show');
       }
       renderWeek();
-      U.toast('Check-in removed. Tap a feeling to add a new one.');
+      U.toast('Check-in removed. Tap the day to add a new one.');
+    });
+    document.getElementById('week').addEventListener('keydown', e => {
+      const day = e.target.closest('.day[data-pick]');
+      if (day && e.target === day && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); day.click(); }
     });
     renderWeek();
   });

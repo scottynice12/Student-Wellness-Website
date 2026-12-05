@@ -151,9 +151,9 @@
 
   /* ---------- mood log ---------- */
   const MOOD_KEY = 'wellnessMoodLog';
-  function logMood(mood) {
+  function logMood(mood, dateKey) {
     const log = readStore(MOOD_KEY, {});
-    log[todayKey()] = mood;
+    log[dateKey || todayKey()] = mood;
     // keep about 60 days
     const keys = Object.keys(log).sort();
     while (keys.length > 60) delete log[keys.shift()];
