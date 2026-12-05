@@ -58,5 +58,22 @@ const versesData = [
   { text: "Blessed are those who mourn, for they will be comforted.", ref: "Matthew 5:4" },
   { text: "He will wipe every tear from their eyes. There will be no more death or mourning or crying or pain, for the old order of things has passed away.", ref: "Revelation 21:4" },
   { text: "Jesus wept.", ref: "John 11:35" },
-  { text: "The Spirit of the Sovereign Lord is on me, because the Lord has anointed me to proclaim good news to the poor. He has sent me to bind up the brokenhearted.", ref: "Isaiah 61:1" }
+  { text: "The Spirit of the Sovereign Lord is on me, because the Lord has anointed me to proclaim good news to the poor. He has sent me to bind up the brokenhearted.", ref: "Isaiah 61:1" },
+  { text: "My dear brothers and sisters, take note of this: Everyone should be quick to listen, slow to speak and slow to become angry, because human anger does not produce the righteousness that God desires.", ref: "James 1:19-20" },
+  { text: "In your anger do not sin: Do not let the sun go down while you are still angry, and do not give the devil a foothold.", ref: "Ephesians 4:26-27" },
+  { text: "A gentle answer turns away wrath, but a harsh word stirs up anger.", ref: "Proverbs 15:1" },
+  { text: "Refrain from anger and turn from wrath; do not fret—it leads only to evil.", ref: "Psalm 37:8" },
+  { text: "Get rid of all bitterness, rage and anger, brawling and slander, along with every form of malice. Be kind and compassionate to one another, forgiving each other, just as in Christ God forgave you.", ref: "Ephesians 4:31-32" },
+  { text: "The Lord is compassionate and gracious, slow to anger, abounding in love.", ref: "Psalm 103:8" },
+  { text: "Whoever is patient has great understanding, but one who is quick-tempered displays folly.", ref: "Proverbs 14:29" },
+  { text: "The Lord has done it this very day; let us rejoice today and be glad.", ref: "Psalm 118:24" },
+  { text: "You make known to me the path of life; you will fill me with joy in your presence, with eternal pleasures at your right hand.", ref: "Psalm 16:11" },
+  { text: "Rejoice in the Lord always. I will say it again: Rejoice!", ref: "Philippians 4:4" },
+  { text: "The Lord has done great things for us, and we are filled with joy.", ref: "Psalm 126:3" },
+  { text: "Every good and perfect gift is from above, coming down from the Father of the heavenly lights, who does not change like shifting shadows.", ref: "James 1:17" },
+  { text: "Worship the Lord with gladness; come before him with joyful songs.", ref: "Psalm 100:2" },
+  { text: "Give thanks to the Lord, for he is good; his love endures forever.", ref: "Psalm 107:1" },
+  { text: "In peace I will lie down and sleep, for you alone, Lord, make me dwell in safety.", ref: "Psalm 4:8" },
+  { text: "So do not fear, for I am with you; do not be dismayed, for I am your God. I will strengthen you and help you and uphold you with my righteous right hand.", ref: "Isaiah 41:10" },
+  { text: "And we know that in all things God works for the good of those who love him, who have been called according to his purpose.", ref: "Romans 8:28" }
 ];

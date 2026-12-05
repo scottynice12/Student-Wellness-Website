@@ -9,9 +9,9 @@ Welcome to the Student Wellness Source! This is a gentle, Scripture-rooted web a
 ## ✨ Features
 
 *   **🏡 Home:** A verse of the day (the same for everyone, changes at midnight) with save and copy buttons, a time-of-day greeting, and mood buttons. Tap how you feel to get a matching verse, a practical tip, and a link to the right tool. Your check-ins build a private "Your week" view.
-*   **📖 Verse Library:** Filter verses by feeling, search by word or reference, and save favorites with ♡ to a "Saved" tab.
+*   **📖 Verse Library:** Filter verses by feeling (now including angry and happy), search by word or reference, and save favorites with ♡ to a "Saved" tab.
 *   **🌬️ Relax:** A Breathing Buddy with four patterns (Calm 4-4-4, Box, Sleepy 4-7-8, Slow 5-5), 1/3/5-minute sessions, start/pause, and a progress bar. Plus an interactive 5-4-3-2-1 grounding exercise.
-*   **💗 Self-Love Journal:** 14 prompts (pick one or tap "New prompt"), optional mood tags, draft autosave, search, and a Download button to keep a copy of your entries.
+*   **💗 Self-Love Journal:** 16 prompts (pick one or tap "New prompt"), optional mood tags, draft autosave, search, and a Download button to keep a copy of your entries.
 *   **🆘 Get Help page:** Call or text 988, Crisis Text Line, The Trevor Project, SAMHSA, campus counseling, Find A Helpline, and tips for helping a friend. Crisis numbers are also in every page footer.
 *   **📱 Mobile friendly:** A bottom tab bar on phones, large tap targets, and support for reduced motion.
 

@@ -26,6 +26,8 @@
   --m-grieving: #c9c3d9;
   --m-weak: #e8c9a0;
   --m-fearful: #9fd3cf;
+  --m-angry: #e6a19c;
+  --m-happy: #f2dc8f;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }

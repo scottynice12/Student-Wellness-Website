@@ -48,7 +48,7 @@
       tip: 'Send one small text today — even just “thinking of you.” Connection often starts with one tiny step.',
       action: { href: 'self-love.html?prompt=10', label: 'Reflect on it', icon: 'fa-feather' } },
     tired:    { label: 'Tired',    emoji: '😴', accent: 'var(--m-tired)',
-      keywords: ['weary', 'rest', 'renew', 'faint', 'give up', 'burdened'],
+      keywords: ['weary', 'rest', 'renew', 'faint', 'give up', 'burdened', 'sleep'],
       tip: 'Rest is holy, not lazy. A 20-minute nap or an earlier bedtime tonight can change tomorrow.',
       action: { href: 'relax.html', label: 'Take a pause', icon: 'fa-moon' } },
     grateful: { label: 'Grateful', emoji: '🙏', accent: 'var(--m-grateful)',
@@ -74,7 +74,15 @@
     fearful:  { label: 'Fearful',  emoji: '😨', accent: 'var(--m-fearful)',
       keywords: ['fear', 'courageous', 'not be afraid', 'refuge', 'fight for you'],
       tip: 'Try grounding: name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste.',
-      action: { href: 'relax.html#grounding', label: 'Ground yourself', icon: 'fa-seedling' } }
+      action: { href: 'relax.html#grounding', label: 'Ground yourself', icon: 'fa-seedling' } },
+    angry:    { label: 'Angry',    emoji: '😠', accent: 'var(--m-angry)',
+      keywords: ['anger', 'angry', 'wrath', 'slow to', 'quick-tempered', 'gentle answer', 'patient'],
+      tip: 'Anger is a normal feeling, not a sin. Before you respond, step away for a few minutes, unclench your hands, and take five slow breaths.',
+      action: { href: 'relax.html', label: 'Cool down', icon: 'fa-wind' } },
+    happy:    { label: 'Happy',    emoji: '😊', accent: 'var(--m-happy)',
+      keywords: ['rejoice', 'glad', 'filled with joy', 'joyful', 'fill me with joy', 'good and perfect gift', 'cheerful'],
+      tip: 'Soak it in! Notice what made today good, and share the joy with someone else.',
+      action: { href: 'self-love.html?prompt=15', label: 'Remember this day', icon: 'fa-feather' } }
   };
 
   function versesForMood(mood) {
@@ -152,6 +160,11 @@
     writeStore(MOOD_KEY, log);
   }
   function getMoodLog() { return readStore(MOOD_KEY, {}); }
+  function clearMood(dateKey) {
+    const log = readStore(MOOD_KEY, {});
+    delete log[dateKey];
+    writeStore(MOOD_KEY, log);
+  }
 
   /* ---------- shared nav + footer ---------- */
   const navItems = [
@@ -197,6 +210,6 @@
     renderDailyVerse: (t, r) => renderVerseInto(t, r, getVerseOfTheDay()),
     showMoodVerse: (mood, t, r) => { const v = getVerseByMood(mood); renderVerseInto(t, r, v); return v; },
     getFavorites, isFavorite, toggleFavorite, copyVerse,
-    logMood, getMoodLog
+    logMood, getMoodLog, clearMood
   };
 })();
