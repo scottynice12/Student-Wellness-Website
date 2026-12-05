@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-05d">
+  <link rel="stylesheet" href="styles.css?v=2026-12-05e">
   <style>
     .hero { margin-bottom: 0.5rem; }
     .verse-actions { position: absolute; top: 1rem; right: 1rem; display: flex; gap: .2rem; }
@@ -66,6 +66,10 @@
     }
 
     .card-grid .btn { margin-top: 1.1rem; }
+    .involve-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1rem; }
+    .involve-cta .involve-text { flex: 1 1 280px; }
+    .involve-cta h2 { margin-bottom: .3rem; display: flex; align-items: center; gap: .5rem; }
+    .involve-actions { display: flex; flex-wrap: wrap; gap: .7rem; }
   </style>
 </head>
 <body>
@@ -126,12 +130,23 @@
       <a href="self-love.html" class="btn"><i class="fas fa-feather" aria-hidden="true"></i> Open journal</a>
     </div>
   </div>
+
+  <section class="wellness-card involve-cta" aria-labelledby="involveTitle">
+    <div class="involve-text">
+      <h2 id="involveTitle" style="font-size:1.6rem;"><i class="fas fa-seedling" aria-hidden="true" style="color:var(--sage);font-size:.85em;"></i> Help shape this space</h2>
+      <p>Tell us what helps, or join the small team that builds it.</p>
+    </div>
+    <div class="involve-actions">
+      <a href="get-involved.html#feedback" class="btn gold"><i class="fas fa-comment-dots" aria-hidden="true"></i> Share feedback</a>
+      <a href="get-involved.html#contribute" class="btn"><i class="fas fa-people-group" aria-hidden="true"></i> Join the team</a>
+    </div>
+  </section>
 </main>
 
 <footer id="site-footer"></footer>
 
-<script src="verses-data.js?v=2026-12-05d"></script>
-<script src="app.js?v=2026-12-05d"></script>
+<script src="verses-data.js?v=2026-12-05e"></script>
+<script src="app.js?v=2026-12-05e"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const U = window.wellnessUtils;

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Wellness Source — Get Involved</title>
+  <meta name="description" content="Share feedback on Student Wellness Source, or apply to help as a coding contributor or advisor.">
+  <meta name="theme-color" content="#1a2a2a">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026-12-05e">
+  <style>
+    .involve-section { margin: 2rem 0; }
+    .involve-section > h2 { display: flex; align-items: center; gap: .6rem; }
+    .involve-section > h2 i { color: var(--gold); font-size: .8em; }
+    .feedback-card { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; align-items: center; justify-content: space-between; }
+    .feedback-card .fb-text { flex: 1 1 320px; }
+    .feedback-card ul { margin: .6rem 0 0 1.2rem; color: var(--text-soft); }
+    .feedback-card li { margin-bottom: .3rem; }
+    .role-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 1.4rem; }
+    .role-card { display: flex; flex-direction: column; }
+    .role-card .spots { display: inline-block; align-self: flex-start; font-size: .82rem; font-weight: 700; letter-spacing: .5px; color: var(--gold-bright); background: rgba(212,175,110,0.14); border: 1px solid rgba(212,175,110,0.4); border-radius: 999px; padding: .2rem .8rem; margin-bottom: .6rem; }
+    .role-card ul { margin: .7rem 0 1.2rem 1.2rem; color: var(--text-soft); }
+    .role-card li { margin-bottom: .35rem; }
+    .role-card .btn { margin-top: auto; align-self: flex-start; }
+    .form-note { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; color: var(--text-muted); margin-top: 1.2rem; }
+  </style>
+</head>
+<body>
+<header id="site-nav"></header>
+
+<main class="main-content" id="main">
+  <h1><i class="fas fa-seedling" aria-hidden="true"></i> Get Involved</h1>
+  <p class="subhead">This space is built for students, with students. Tell us what helps, or help us make it better.</p>
+
+  <section class="involve-section" id="feedback" aria-labelledby="feedbackTitle">
+    <h2 id="feedbackTitle"><i class="fas fa-comment-dots" aria-hidden="true"></i> Share your feedback</h2>
+    <div class="wellness-card feedback-card">
+      <div class="fb-text">
+        <p>Tried the site? Your honest thoughts, good and bad, shape what comes next. It takes about 2 minutes, and no name is required.</p>
+        <ul>
+          <li>What helped, and what was confusing</li>
+          <li>Feelings, verses, or journal prompts you'd like added</li>
+          <li>How it worked on your phone</li>
+        </ul>
+      </div>
+      <a class="btn gold" href="https://docs.google.com/forms/d/e/1FAIpQLSf8siu7ZU8ewd1QFOzWRR7V7w_CsBPpKk49DJHUonmQxcGfYg/viewform" target="_blank" rel="noopener">
+        <i class="fas fa-pen-to-square" aria-hidden="true"></i> Give feedback
+      </a>
+    </div>
+  </section>
+
+  <section class="involve-section" id="contribute" aria-labelledby="contributeTitle">
+    <h2 id="contributeTitle"><i class="fas fa-people-group" aria-hidden="true"></i> Join the team</h2>
+    <p style="color:var(--text-soft); margin-bottom:1.2rem; max-width:720px;">We're a small team on purpose. Every application is read personally. Not everyone will be selected, but thank you for caring about this space.</p>
+    <div class="role-grid">
+      <article class="wellness-card role-card" aria-labelledby="codeTitle">
+        <span class="spots">2 spots</span>
+        <h3 id="codeTitle"><i class="fas fa-code" aria-hidden="true"></i> Coding contributor</h3>
+        <p>For students who want to help build a free, private wellness tool. It's plain HTML, CSS, and JavaScript, so it's a great first real-world project.</p>
+        <ul>
+          <li>Build new features and fix bugs</li>
+          <li>Improve accessibility and phone layouts</li>
+          <li>Every change is reviewed before it goes live</li>
+        </ul>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSeKjDDUx20bnH7cxKzLpBpMGtecDjDMYkow91BlvAz9xx9hyw/viewform" target="_blank" rel="noopener">
+          <i class="fas fa-laptop-code" aria-hidden="true"></i> Apply to contribute
+        </a>
+      </article>
+      <article class="wellness-card role-card" aria-labelledby="advisorTitle">
+        <span class="spots">Counselors · chaplains · pastors</span>
+        <h3 id="advisorTitle"><i class="fas fa-hands-praying" aria-hidden="true"></i> Advisor</h3>
+        <p>For counselors, chaplains, pastors, and campus ministry or student-life leaders who'd share their expertise to keep this space safe and trustworthy.</p>
+        <ul>
+          <li>Review wellness tips and crisis resources</li>
+          <li>Review use of Scripture</li>
+          <li>Pilot the site with a group you lead</li>
+        </ul>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfUC5ZT9pIaWggBP1bjmI-qj3cqegLiHa0SIJuNRFJ5TACKEA/viewform" target="_blank" rel="noopener">
+          <i class="fas fa-handshake-angle" aria-hidden="true"></i> Become an advisor
+        </a>
+      </article>
+    </div>
+    <p class="form-note"><i class="fas fa-circle-info" aria-hidden="true" style="margin-top:.25rem"></i>
+      These forms open in Google Forms, which is separate from this site. Please don't share personal details about your mental health in them. Your journal and check-ins on this site always stay on your device.</p>
+  </section>
+
+  <div class="verse-display" style="margin-top:2rem">
+    <span class="verse-text">“Carry each other's burdens, and in this way you will fulfill the law of Christ.”</span>
+    <span class="verse-ref">— Galatians 6:2</span>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="verses-data.js?v=2026-12-05e"></script>
+<script src="app.js?v=2026-12-05e"></script>
+</body>
+</html>

@@ -195,6 +195,8 @@ footer a:hover { color: #f5ede2; }
   display: inline-flex; align-items: center; min-height: 44px; padding: 0 .55rem;
   border-bottom: none; text-decoration: underline dotted var(--gold-deep); text-underline-offset: 4px; font-weight: 700;
 }
+.footer-links { margin-top: .3rem; }
+.footer-links a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .4rem; }
 .footer-disclaimer { margin: .5rem auto 0; max-width: 640px; font-size: .85rem; font-style: italic; }
 .backup-reminder {
   display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;

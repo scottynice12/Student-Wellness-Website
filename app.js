@@ -197,6 +197,7 @@
     if (foot) {
       foot.innerHTML =
         '<div><i class="fas fa-leaf" aria-hidden="true"></i> Student Wellness Source · made with care · everything you save stays in your browser</div>' +
+        '<div class="footer-links"><a href="get-involved.html#feedback">Share feedback</a> · <a href="get-involved.html#contribute">Join the team</a></div>' +
         '<div class="footer-disclaimer">This site offers encouragement and simple wellness tools. It is not a substitute for professional counseling, medical care, or emergency help.</div>' +
         '<div class="footer-crisis">In crisis? Call or text <a href="tel:988">988</a> · Text HOME to <a href="sms:741741">741741</a> · <a href="help.html">More help</a></div>';
     }

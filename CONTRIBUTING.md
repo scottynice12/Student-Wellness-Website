@@ -16,6 +16,10 @@ Thank you for wanting to help! Student Wellness Source is a free, private, faith
 
 ## How to share feedback
 
+**The easiest way:** fill out the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSf8siu7ZU8ewd1QFOzWRR7V7w_CsBPpKk49DJHUonmQxcGfYg/viewform). It takes about 2 minutes, needs no account, and no name is required.
+
+**Prefer GitHub?** You can also open an issue:
+
 1. Go to the [Issues tab](https://github.com/scottynice12/Student-Wellness-Website/issues) and click **New issue**. (You'll need a free GitHub account.)
 2. Give it a short title, like "Breathing timer was hard to find" or "Idea: prayer request page."
 3. Write what you think in plain words. Screenshots are welcome, especially from your phone.
@@ -33,11 +37,7 @@ The code is maintained by a small team: **the project maintainer plus up to two 
 
 ### Interested?
 
-Open an issue titled **"Coding contributor interest"** and include:
-- Your name and school
-- What you've built before (a link to your GitHub or a past project helps)
-- Why this project matters to you
-- How many hours a week you could realistically give
+Fill out the **[coding contributor application](https://docs.google.com/forms/d/e/1FAIpQLSeKjDDUx20bnH7cxKzLpBpMGtecDjDMYkow91BlvAz9xx9hyw/viewform)**. It asks for your school, what you've built before (a GitHub or project link), why this project matters to you, and how many hours a week you could give.
 
 The maintainer will reach out if it's a good fit. Please don't be discouraged if you're not chosen. Feedback is always welcome!
 
@@ -61,6 +61,7 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 | `relax.html` | Breathing Buddy and 5-4-3-2-1 grounding |
 | `self-love.html` | Self-Love Journal |
 | `help.html` | Crisis and support resources |
+| `get-involved.html` | Feedback and team application links |
 | `app.js` | Shared helpers, moods, navigation, and footer for every page |
 | `styles.css` | Shared styles |
 
@@ -69,7 +70,7 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 1. Create a branch from `main` (for example `git checkout -b add-dark-mode`). You can't push to `main` directly.
 2. Keep each pull request focused on one thing.
 3. Test on a desktop browser **and** at phone size (dev tools → device toolbar).
-4. If you change `app.js`, `verses-data.js`, or `styles.css`, update the `?v=` version on their links in all five HTML files so browsers load the new files.
+4. If you change `app.js`, `verses-data.js`, or `styles.css`, update the `?v=` version on their links in all six HTML files so browsers load the new files.
 5. Open a pull request to `main` with a short description and a screenshot for anything visual.
 6. **The maintainer reviews and approves every pull request before it goes live.**
 
@@ -85,7 +86,7 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 
 ## Advisors
 
-Licensed counselors, chaplains, pastors, and campus ministry leaders can help by reviewing the site's wellness tips, crisis resources, and use of Scripture. Advisors share recommendations; the maintainer decides what changes. If you'd like to advise, open an issue titled **"Advisor interest"** with your role and organization.
+Licensed counselors, chaplains, pastors, and campus ministry leaders can help by reviewing the site's wellness tips, crisis resources, and use of Scripture. Advisors share recommendations; the maintainer decides what changes. If you'd like to advise, fill out the **[advisor interest form](https://docs.google.com/forms/d/e/1FAIpQLSfUC5ZT9pIaWggBP1bjmI-qj3cqegLiHa0SIJuNRFJ5TACKEA/viewform)**.
 
 ## Please keep in mind
 
