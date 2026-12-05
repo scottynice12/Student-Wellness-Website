@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-05b">
+  <link rel="stylesheet" href="styles.css?v=2026-12-05d">
   <style>
     .hero { margin-bottom: 0.5rem; }
     .verse-actions { position: absolute; top: 1rem; right: 1rem; display: flex; gap: .2rem; }
@@ -30,7 +30,7 @@
     .mood-response .mr-tip i { color: var(--gold-bright); margin-top: .3rem; }
     .mr-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
 
-    .week { display: grid; grid-template-columns: repeat(7, 1fr); gap: .5rem; margin-top: 1rem; }
+    .week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; margin-top: 1rem; }
     .day { text-align: center; padding: .6rem .2rem; border-radius: 16px; background: rgba(255,245,230,0.04); border: 1px solid rgba(220,200,170,0.15); }
     .day.today { border-color: var(--gold); }
     .day .d-name { font-size: .75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
@@ -52,6 +52,18 @@
     .picking-for { display: none; align-items: center; gap: .7rem; flex-wrap: wrap; margin: -.4rem 0 1rem; color: var(--gold-bright); font-weight: 700; }
     .picking-for.show { display: flex; }
     .week-summary { margin-top: .8rem; color: var(--text-soft); font-size: .95rem; }
+    .day .dn-short { display: none; }
+    .picking-for .remove-day { display: none; }
+    .picking-for .remove-day.show { display: inline-flex; }
+    @media (max-width: 560px) {
+      .week { gap: .3rem; }
+      .day { padding: .55rem 0; border-radius: 12px; }
+      .day .d-name { font-size: .68rem; letter-spacing: .3px; }
+      .day .dn-long { display: none; }
+      .day .dn-short { display: inline; }
+      .day .d-emoji { font-size: 1.35rem; }
+      .day .d-remove { display: none; } /* on phones, tap the day and use "Remove" instead */
+    }
 
     .card-grid .btn { margin-top: 1.1rem; }
   </style>
@@ -80,7 +92,8 @@
     <h2 id="moodTitle">How are you feeling right now?</h2>
     <div class="picking-for" id="pickingFor" aria-live="polite">
       <span id="pickingText"></span>
-      <button type="button" class="btn small ghost" id="backToToday"><i class="fas fa-rotate-left" aria-hidden="true"></i> Back to today</button>
+      <button type="button" class="btn small ghost remove-day" id="removeDay"><i class="far fa-trash-alt" aria-hidden="true"></i> Remove feeling</button>
+      <button type="button" class="btn small ghost" id="backToToday"><i class="fas fa-rotate-left" aria-hidden="true"></i> Cancel</button>
     </div>
     <div class="chip-row" id="moodChips" role="group" aria-label="Choose a feeling"></div>
     <div class="mood-response" id="moodResponse" aria-live="polite"></div>
@@ -91,7 +104,7 @@
     <p style="font-size:.95rem;">Each feeling you tap is saved here, privately on this device.</p>
     <div class="week" id="week"></div>
     <p class="week-summary" id="weekSummary"></p>
-    <p class="week-hint">Tap any day to add or change its feeling. Press <i class="fas fa-xmark" aria-hidden="true"></i> to remove one.</p>
+    <p class="week-hint">Tap any day to add, change, or remove its feeling.</p>
   </section>
 
   <div class="card-grid">
@@ -117,8 +130,8 @@
 
 <footer id="site-footer"></footer>
 
-<script src="verses-data.js?v=2026-12-05b"></script>
-<script src="app.js?v=2026-12-05b"></script>
+<script src="verses-data.js?v=2026-12-05d"></script>
+<script src="app.js?v=2026-12-05d"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const U = window.wellnessUtils;
@@ -166,21 +179,23 @@
 
     let lastRef = null;
     const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    let pickDate = null; // null = today
+    let pickDate = null; // null = not picking; otherwise the date being edited (can be today)
     function dayLabel(key) {
       const [y, mo, da] = key.split('-').map(Number);
       return DAY_NAMES[new Date(y, mo - 1, da).getDay()];
     }
     function setPickDate(key) {
-      pickDate = key && key !== U.todayKey() ? key : null;
+      pickDate = key || null;
+      const isToday = pickDate === U.todayKey();
       const title = document.getElementById('moodTitle');
       const bar = document.getElementById('pickingFor');
       const current = U.getMoodLog()[pickDate || U.todayKey()];
       chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.mood === current ? 'true' : 'false'));
       if (pickDate) resp.classList.remove('show');
+      document.getElementById('removeDay').classList.toggle('show', !!(pickDate && current));
       if (pickDate) {
-        title.textContent = 'How were you feeling on ' + dayLabel(pickDate) + '?';
-        document.getElementById('pickingText').textContent = 'Choosing a feeling for ' + dayLabel(pickDate);
+        title.textContent = isToday ? 'How are you feeling today?' : 'How were you feeling on ' + dayLabel(pickDate) + '?';
+        document.getElementById('pickingText').textContent = 'Choosing a feeling for ' + (isToday ? 'today' : dayLabel(pickDate));
         bar.classList.add('show');
       } else {
         title.textContent = 'How are you feeling right now?';
@@ -189,8 +204,19 @@
       renderWeek();
     }
     document.getElementById('backToToday').addEventListener('click', () => setPickDate(null));
+    document.getElementById('removeDay').addEventListener('click', () => removeDay(pickDate));
+    function removeDay(dk) {
+      if (!dk) return;
+      const label = dk === U.todayKey() ? 'today' : dayLabel(dk);
+      U.clearMood(dk);
+      if (dk === U.todayKey()) resp.classList.remove('show');
+      setPickDate(null);
+      U.toast('Removed the feeling for ' + label);
+      document.getElementById('week').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 
     function chooseMood(key) {
+      if (pickDate === U.todayKey()) setPickDate(null); // today: save and show the verse as usual
       if (pickDate) {
         const label = dayLabel(pickDate);
         if (U.logMood.length >= 2) U.logMood(key, pickDate);
@@ -203,6 +229,9 @@
       U.logMood(key);
       showMood(key);
       renderWeek();
+      // on phones the response appears below the screen; bring it up
+      const r = resp.getBoundingClientRect();
+      if (r.top > innerHeight * 0.6) resp.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function showMood(key) {
@@ -244,8 +273,8 @@
           ' aria-label="' + (m ? 'Change ' : 'Add a feeling for ') + full + (m ? ' (' + m.label + ')' : '') + '"' +
           ' title="' + (m ? m.label + ' · tap to change' : 'Tap to add a feeling') + '">' +
           (m ? '<button type="button" class="d-remove" data-date="' + U.todayKey(d) + '" aria-label="Remove ' +
-            (i === 0 ? "today's" : dayName + "'s") + ' check-in (' + m.label + ')"><i class="fas fa-xmark" aria-hidden="true"></i></button>' : '') +
-          '<div class="d-name">' + dayName + '</div>' +
+            (i === 0 ? "today's" : DAY_NAMES[d.getDay()] + "'s") + ' check-in (' + m.label + ')"><i class="fas fa-xmark" aria-hidden="true"></i></button>' : '') +
+          '<div class="d-name"><span class="dn-long">' + dayName + '</span><span class="dn-short">' + names[d.getDay()] + '</span></div>' +
           '<div class="d-emoji">' + (m ? m.emoji : '<span class="d-empty"></span>') + '</div></div>';
       }
       wrap.innerHTML = html;
@@ -266,16 +295,10 @@
         if (!day) return;
         if (day.dataset.pick === pickDate) { setPickDate(null); return; }
         setPickDate(day.dataset.pick);
-        if (pickDate) document.querySelector('.mood-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelector('.mood-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
         return;
       }
-      U.clearMood(btn.dataset.date);
-      if (btn.dataset.date === U.todayKey()) {
-        chips.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
-        resp.classList.remove('show');
-      }
-      renderWeek();
-      U.toast('Check-in removed. Tap the day to add a new one.');
+      removeDay(btn.dataset.date);
     });
     document.getElementById('week').addEventListener('keydown', e => {
       const day = e.target.closest('.day[data-pick]');

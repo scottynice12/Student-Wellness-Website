@@ -57,6 +57,8 @@ body::before {
 
 a { color: var(--gold); }
 :focus-visible { outline: 2px solid var(--gold-bright); outline-offset: 3px; border-radius: 8px; }
+/* keep scrolled-to sections clear of the sticky header and bottom tab bar */
+section, [id] { scroll-margin-top: 84px; scroll-margin-bottom: 96px; }
 
 .skip-link { position: absolute; left: -999px; top: 0; background: #2d4a40; color: #fff; padding: .6rem 1rem; z-index: 100; border-radius: 0 0 12px 0; }
 .skip-link:focus { left: 0; }
@@ -104,7 +106,7 @@ h2 { font-size: 1.9rem; font-style: italic; font-weight: 500; color: #f5ede2; ma
 }
 
 /* ===== Cards ===== */
-.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.6rem; margin: 2rem 0; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.6rem; margin: 2rem 0; }
 .wellness-card {
   background: var(--card); backdrop-filter: blur(8px); border-radius: var(--radius); padding: 1.8rem;
   border: 1px solid var(--line);
@@ -145,7 +147,7 @@ h2 { font-size: 1.9rem; font-style: italic; font-weight: 500; color: #f5ede2; ma
 .btn i { color: #d4c2a8; }
 .btn:hover { background: rgba(90,120,105,0.95); border-color: #d4c2a8; transform: translateY(-1px); }
 .btn.ghost { background: transparent; box-shadow: none; }
-.btn.small { padding: 0.45rem 1rem; min-height: 38px; font-size: .9rem; }
+.btn.small { padding: 0.45rem 1rem; min-height: 44px; font-size: .9rem; }
 .btn.gold { background: linear-gradient(135deg, #c9ae7d, #a88b5e); color: #1f2b28; border-color: #e6d3ac; }
 .btn.gold i { color: #1f2b28; }
 
@@ -165,7 +167,7 @@ h2 { font-size: 1.9rem; font-style: italic; font-weight: 500; color: #f5ede2; ma
 
 .icon-btn {
   background: transparent; border: 1px solid transparent; color: var(--gold); cursor: pointer;
-  width: 40px; height: 40px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
   font-size: 1.05rem; transition: .2s;
 }
 .icon-btn:hover { background: rgba(255,245,230,0.08); border-color: rgba(203,184,155,0.4); }
@@ -175,7 +177,8 @@ h2 { font-size: 1.9rem; font-style: italic; font-weight: 500; color: #f5ede2; ma
 .toast {
   position: fixed; left: 50%; bottom: 1.5rem; transform: translate(-50%, 20px); opacity: 0;
   background: rgba(45,70,62,0.97); border: 1px solid var(--gold-deep); color: #fff5e8;
-  padding: .75rem 1.3rem; border-radius: 999px; z-index: 60; pointer-events: none;
+  padding: .75rem 1.3rem; border-radius: 22px; z-index: 60; pointer-events: none;
+  width: max-content; max-width: calc(100vw - 32px); text-align: center;
   transition: .3s; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,0.5);
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
@@ -187,7 +190,11 @@ footer {
 }
 footer a { color: #d4c2a8; text-decoration: none; border-bottom: 1px dotted var(--gold-deep); }
 footer a:hover { color: #f5ede2; }
-.footer-crisis { margin-top: .5rem; font-size: .88rem; }
+.footer-crisis { margin-top: .5rem; font-size: .92rem; }
+.footer-crisis a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .55rem;
+  border-bottom: none; text-decoration: underline dotted var(--gold-deep); text-underline-offset: 4px; font-weight: 700;
+}
 .footer-disclaimer { margin: .5rem auto 0; max-width: 640px; font-size: .85rem; font-style: italic; }
 .backup-reminder {
   display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
@@ -209,11 +216,13 @@ footer a:hover { color: #f5ede2; }
     border-top: 1px solid rgba(220,200,170,0.25);
     padding: 0.35rem 0.25rem calc(0.35rem + env(safe-area-inset-bottom));
   }
-  .nav-menu a { flex-direction: column; gap: 0.1rem; font-size: 0.72rem; padding: 0.35rem 0.5rem; border-radius: 14px; min-width: 60px; }
+  .nav-menu a { flex-direction: column; gap: 0.1rem; font-size: 0.8rem; padding: 0.35rem 0.5rem; border-radius: 14px; min-width: 60px; }
   .nav-menu a .nav-ico { font-size: 1.3rem; }
   .nav-menu a.help-link { border: none; background: rgba(180,80,80,0.25); }
   .toast { bottom: 90px; }
   .verse-display { padding: 1.5rem 1.4rem; }
+  .main-content { padding: 0 1rem; margin-top: 1.8rem; }
+  .wellness-card { padding: 1.4rem 1.15rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

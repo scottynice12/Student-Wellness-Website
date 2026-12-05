@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-05b">
+  <link rel="stylesheet" href="styles.css?v=2026-12-05d">
   <style>
     .toolbar { position: sticky; top: 72px; z-index: 10; background: rgba(26,42,42,0.85); backdrop-filter: blur(10px); padding: 1rem 0; margin-bottom: 1rem; }
     .search { position: relative; margin-bottom: .9rem; }
@@ -22,6 +22,9 @@
     .search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(180,160,120,0.25); }
     .chip-row.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; scrollbar-width: thin; }
     .chip-row.scroll .chip { flex: 0 0 auto; }
+    .chip-row.scroll.more-right { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+    .swipe-hint { display: none; font-size: .85rem; color: var(--text-muted); margin-top: .35rem; }
+    .swipe-hint.show { display: block; }
     .count { color: var(--text-muted); font-size: .9rem; margin: .2rem 0 1rem; }
 
     .verse-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.3rem; }
@@ -51,6 +54,7 @@
       <input type="search" id="search" placeholder="Search verses, e.g. “peace” or “Psalm”" aria-label="Search verses">
     </div>
     <div class="chip-row scroll" id="topics" role="group" aria-label="Filter by topic"></div>
+    <p class="swipe-hint" id="swipeHint" aria-hidden="true">Swipe for more feelings <i class="fas fa-arrow-right"></i></p>
   </div>
 
   <p class="count" id="count" aria-live="polite"></p>
@@ -59,8 +63,8 @@
 
 <footer id="site-footer"></footer>
 
-<script src="verses-data.js?v=2026-12-05b"></script>
-<script src="app.js?v=2026-12-05b"></script>
+<script src="verses-data.js?v=2026-12-05d"></script>
+<script src="app.js?v=2026-12-05d"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const U = window.wellnessUtils;
@@ -83,6 +87,17 @@
       b.addEventListener('click', () => { topic = t.key; render(); syncUrl(); });
       topicsEl.appendChild(b);
     });
+
+    // Show a fade + "swipe" hint when more topics are hidden to the right
+    const swipeHint = document.getElementById('swipeHint');
+    function updateSwipeHint() {
+      const more = topicsEl.scrollWidth - topicsEl.clientWidth - topicsEl.scrollLeft > 8;
+      topicsEl.classList.toggle('more-right', more);
+      swipeHint.classList.toggle('show', more && topicsEl.scrollLeft < 8);
+    }
+    topicsEl.addEventListener('scroll', updateSwipeHint, { passive: true });
+    addEventListener('resize', updateSwipeHint);
+    updateSwipeHint();
 
     function syncUrl() {
       const url = topic === 'all' ? location.pathname : location.pathname + '?topic=' + topic;

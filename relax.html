@@ -10,9 +10,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-05b">
+  <link rel="stylesheet" href="styles.css?v=2026-12-05d">
   <style>
-    .relax-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.6rem; margin: 1.5rem 0; align-items: start; }
+    .relax-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.6rem; margin: 1.5rem 0; align-items: start; }
     .center { display: flex; flex-direction: column; align-items: center; text-align: center; }
     .label-sm { font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: 1rem 0 .5rem; }
 
@@ -48,6 +48,11 @@
     .g-tap { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(220,200,170,0.4); background: rgba(70,90,80,0.4); color: var(--text); cursor: pointer; font-size: 1.1rem; transition: .2s; }
     .g-tap.on { background: var(--sage); color: #1f2b28; border-color: var(--sage); transform: scale(1.06); }
 
+    @media (max-width: 480px) {
+      .breath-stage { height: 220px; margin: 1rem 0; }
+      .breath-ring { width: 200px; height: 200px; }
+      .breath-circle { width: 132px; height: 132px; }
+    }
     .smile-strip { display: flex; align-items: center; gap: 1.2rem; margin-top: 1.6rem; }
     .smile-icon { font-size: 3.5rem; animation: gentle-pulse 4s infinite; flex-shrink: 0; }
     @keyframes gentle-pulse { 50% { transform: scale(1.08); } }
@@ -112,8 +117,8 @@
 
 <footer id="site-footer"></footer>
 
-<script src="verses-data.js?v=2026-12-05b"></script>
-<script src="app.js?v=2026-12-05b"></script>
+<script src="verses-data.js?v=2026-12-05d"></script>
+<script src="app.js?v=2026-12-05d"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const U = window.wellnessUtils;
@@ -200,6 +205,11 @@
       if (elapsed === 0) { phaseIdx = 0; enterPhase(); }
       tick = setInterval(step, 1000);
       startBtn.innerHTML = '<i class="fas fa-pause" aria-hidden="true"></i> Pause';
+      // on small screens, bring the whole breathing circle into view
+      const stage = document.querySelector('.breath-stage').getBoundingClientRect();
+      if (stage.top < 80 || stage.bottom > innerHeight - 90) {
+        document.querySelector('.breath-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
     }
     function pause() {
       running = false; clearInterval(tick);
