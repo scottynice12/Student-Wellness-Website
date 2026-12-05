@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=2026-12-05b">
   <style>
     .hero { margin-bottom: 0.5rem; }
     .verse-actions { position: absolute; top: 1rem; right: 1rem; display: flex; gap: .2rem; }
@@ -117,8 +117,8 @@
 
 <footer id="site-footer"></footer>
 
-<script src="verses-data.js"></script>
-<script src="app.js"></script>
+<script src="verses-data.js?v=2026-12-05b"></script>
+<script src="app.js?v=2026-12-05b"></script>
 <script>
   document.addEventListener('DOMContentLoaded', function () {
     const U = window.wellnessUtils;
@@ -193,7 +193,8 @@
     function chooseMood(key) {
       if (pickDate) {
         const label = dayLabel(pickDate);
-        U.logMood(key, pickDate);
+        if (U.logMood.length >= 2) U.logMood(key, pickDate);
+        else { const log = U.getMoodLog(); log[pickDate] = key; U.writeStore('wellnessMoodLog', log); } // older cached app.js
         setPickDate(null);
         U.toast(U.moods[key].emoji + ' Saved for ' + label);
         document.getElementById('week').scrollIntoView({ behavior: 'smooth', block: 'center' });
