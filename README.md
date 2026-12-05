@@ -30,7 +30,7 @@ The journal, saved verses, and mood check-ins use your browser's `localStorage`.
 
 ## 🤝 Contributing
 
-Students, developers, designers, and writers are welcome to help! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the site locally and submit changes. All changes are reviewed by the maintainer before they go live.
+Students: your honest feedback is the most helpful thing right now, and no coding is needed! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to share your thoughts. Code contributions are not being accepted at this time.
 
 > This site offers encouragement and simple wellness tools. It is not a substitute for professional counseling, medical care, or emergency help. If you're struggling, call or text **988**.
 

@@ -1,78 +1,46 @@
-# Contributing to Student Wellness Source 🌿
+# Helping Student Wellness Source 🌿
 
-Thank you for wanting to help! This project is built by students, for students: a free, private, faith-rooted space to breathe, reflect, and find encouragement. Every kind of help is welcome, whether that's code, design, writing, or honest feedback.
+Thank you for wanting to help! Student Wellness Source is a free, private, faith-rooted space for students to breathe, reflect, and find encouragement.
 
-## Ways to help
+**Right now, the most valuable thing you can give is your honest opinion.** You don't need to know how to code. If you're a student, your experience with the site is exactly what we need.
+
+## How you can help
 
 | You are… | You can… |
 |---|---|
-| 🧪 **A tester** | Use the site for a week and open an issue with what helped, what confused you, or what's missing. |
-| 💻 **A developer** | Pick an issue labeled `good first issue` and open a pull request. |
-| 🎨 **A designer** | Suggest layout, color, or accessibility improvements (mockups and screenshots welcome). |
-| ✍️ **A writer** | Suggest journal prompts, verses, or tips by opening an issue. No code needed. |
-| 🤝 **A ministry or student-life leader** | Open an issue to talk about piloting the site with your group. |
+| 🧪 **A student** | Use the site for a week and tell us what helped, what confused you, and what's missing. |
+| ✍️ **Someone with ideas** | Suggest journal prompts, verses, tips, or features you wish the site had. |
+| 🏫 **Connected to a campus or ministry** | Tell us about counseling services or student resources at your school that would be good to include. |
+| 🩺 **A counselor, chaplain, or pastor** | Review the wellness and crisis content and tell us what should change. |
 
-## Running the site locally
+## How to share feedback
 
-No build tools, no installs. It's plain HTML, CSS, and JavaScript.
+1. Go to the [Issues tab](https://github.com/scottynice12/Student-Wellness-Website/issues) and click **New issue**. (You'll need a free GitHub account.)
+2. Give it a short title, like "Breathing timer was hard to find" or "Idea: prayer request page."
+3. Write what you think in plain words. Screenshots are welcome, especially from your phone.
 
-1. Fork this repository and clone your fork:
-   ```bash
-   git clone https://github.com/<your-username>/Student-Wellness-Website.git
-   cd Student-Wellness-Website
-   ```
-2. Open `index.html` in your browser. That's it.
-   (Optional: use the VS Code **Live Server** extension to reload automatically as you edit.)
+### Helpful things to tell us
 
-### Project layout
+- Which page you were on (Home, Verses, Relax, Journal, or Get Help)
+- Whether you were on a phone or a computer
+- What you were trying to do, and what happened
+- How the site made you feel. Was it calming? Confusing? Encouraging?
 
-| File | What it does |
-|---|---|
-| `index.html` | Home: verse of the day, mood check-ins, "Your week" |
-| `verses.html` / `verses-data.js` | Verse library and the verse list |
-| `relax.html` | Breathing Buddy and 5-4-3-2-1 grounding |
-| `self-love.html` | Self-Love Journal |
-| `help.html` | Crisis and support resources |
-| `app.js` | Shared helpers, navigation, and footer for every page |
-| `styles.css` | Shared styles |
+## What we're *not* accepting right now
 
-## Making a change
+**Code contributions are not being accepted at this time.** The site is built and maintained by a small, closed team. Pull requests from outside contributors will be closed without review. This isn't personal. It keeps the site safe and consistent while it's still young.
 
-1. **Find or open an issue first** so we can agree on the idea before you put work into it. Comment "I'd like to take this" to claim one.
-2. **Create a branch** from `main` in your fork:
-   ```bash
-   git checkout -b add-dark-mode
-   ```
-3. **Make your change.** Keep each pull request focused on one thing.
-4. **Test it** in a desktop browser *and* at phone size (browser dev tools → device toolbar). Most visitors are on phones.
-5. **Open a pull request** to `main`. Describe what changed and why, and add a screenshot for anything visual.
-6. **The maintainer reviews every pull request.** You may be asked for changes. That's normal and not a judgment of you! Nothing goes live until it's approved and merged.
+If you have a feature idea, please share it as an issue instead. That's just as helpful!
 
-## Project principles (please read)
+## Please keep in mind
 
-These keep the site safe and trustworthy for students:
+- **🔒 Don't share private information** in issues. Issues are public. Never post your journal entries, personal struggles, or anyone's contact details.
+- **🆘 This is not a place to ask for help in a crisis.** If you are struggling or thinking about suicide, call or text **988** (US), text **HOME to 741741**, or call **911** if you are in immediate danger. More resources are on the [Get Help page](https://studentwellness.devs.li/help.html).
+- **💛 Be kind.** Honest feedback is welcome. Disrespect is not.
 
-- **🔒 Privacy first.** No accounts, analytics that track individuals, cookies, or servers. Everything a user writes stays in their own browser (`localStorage`). Pull requests that send user data anywhere will not be accepted.
-- **🆘 Crisis content is reviewed carefully.** Changes to `help.html`, crisis phone numbers, or anything about suicide, self-harm, or emergencies need the maintainer's review. Never remove the crisis links from the footer.
-- **🩺 We are not therapy.** Don't add content that diagnoses, gives medical advice, or presents the site as a replacement for professional care.
-- **📖 Scripture accuracy.** Quote verses accurately and include the reference and translation.
-- **🧱 Keep it simple.** Plain HTML/CSS/JS with no frameworks or build steps, so anyone can contribute.
-- **♿ Accessible to everyone.** Use semantic HTML, alt text, labels on buttons, good color contrast, and respect `prefers-reduced-motion`.
+## Who decides what changes
 
-## Code style
-
-- Indent with 2 spaces.
-- Use clear, descriptive names (`saveEntry`, not `se`).
-- Reuse the shared helpers in `app.js` (`readStore`, `writeStore`, `toast`, `escapeHtml`) instead of rewriting them.
-- Always escape user text with `escapeHtml` before putting it into the page.
-
-## Be kind
-
-This project is about care, and that includes how we treat each other. Be patient, respectful, and encouraging, especially with first-time contributors. Harassment or disrespect of any kind won't be tolerated.
-
-## Questions?
-
-Open an issue with the `question` label and the maintainer will get back to you.
+All feedback is read by the project maintainer, who decides what gets added to the site. Not every suggestion can be used, but every one is appreciated and helps shape what comes next.
 
 Thank you for helping make this a gentle corner of the internet for students. 💛
 
