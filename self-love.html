@@ -90,6 +90,10 @@
       </div>
     </div>
     <input type="search" class="entry-search" id="entrySearch" placeholder="Search your reflections…" aria-label="Search your reflections" style="display:none">
+    <div id="backupReminder" class="backup-reminder" role="note" style="display:none">
+      <p><i class="fas fa-floppy-disk" aria-hidden="true"></i> <strong>Back up your journal.</strong> <span id="backupText">Your entries live only in this browser. Clearing browser data or switching devices erases them.</span></p>
+      <button type="button" id="backupBtn" class="btn small gold"><i class="fas fa-download" aria-hidden="true"></i> Download a copy</button>
+    </div>
     <div id="entriesContainer"></div>
     <p class="privacy"><i class="fas fa-lock" aria-hidden="true" style="margin-top:.25rem"></i>
       Entries are stored only in this browser — never sent anywhere. Clearing your browser data deletes them, so use Download to keep a copy.</p>
@@ -193,6 +197,7 @@
       const entries = getEntries();
       const has = entries.length > 0;
       clearAllBtn.style.display = exportBtn.style.display = has ? 'inline-flex' : 'none';
+      updateBackupReminder(has);
       searchEl.style.display = entries.length > 3 ? 'block' : 'none';
       if (!has) {
         entriesContainer.innerHTML = '<div class="empty-state"><span class="e-ico" aria-hidden="true">🌱</span>No entries yet. Your first reflection will appear here.</div>';
@@ -251,6 +256,19 @@
       loadEntries();
     });
 
+    const BACKUP_KEY = 'journalLastBackup';
+    const backupReminder = document.getElementById('backupReminder');
+    function updateBackupReminder(has) {
+      const last = U.readStore(BACKUP_KEY, null);
+      const days = last ? (Date.now() - last) / 86400000 : Infinity;
+      backupReminder.style.display = has && days >= 7 ? 'flex' : 'none';
+      if (last && days >= 7) {
+        document.getElementById('backupText').textContent =
+          'Your last backup was ' + Math.floor(days) + ' days ago. Entries live only in this browser, so download a fresh copy now and then.';
+      }
+    }
+    document.getElementById('backupBtn').addEventListener('click', () => exportBtn.click());
+
     exportBtn.addEventListener('click', () => {
       const entries = getEntries();
       const body = entries.map(e =>
@@ -262,6 +280,9 @@
       a.download = 'my-journal-' + U.todayKey() + '.txt';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      U.writeStore(BACKUP_KEY, Date.now());
+      updateBackupReminder(true);
+      U.toast && U.toast('Backup downloaded. Keep it somewhere safe.');
     });
 
     searchEl.addEventListener('input', loadEntries);

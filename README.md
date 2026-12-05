@@ -28,6 +28,12 @@ This project is intentionally lightweight—no frameworks, no build tools, just 
 
 The journal, saved verses, and mood check-ins use your browser's `localStorage`. **No data is ever sent to a server or database.** Everything you write stays completely private and local to your device. If you clear your browser data, the entries will be deleted.
 
+## 🤝 Contributing
+
+Students, developers, designers, and writers are welcome to help! See [CONTRIBUTING.md](CONTRIBUTING.md) for how to run the site locally and submit changes. All changes are reviewed by the maintainer before they go live.
+
+> This site offers encouragement and simple wellness tools. It is not a substitute for professional counseling, medical care, or emergency help. If you're struggling, call or text **988**.
+
 ## 🚀 Deployment
 
 This site is hosted using **GitHub Pages**. If you are using a free custom domain like **DEVS.LI**, you can route it by adding a `CNAME` record to your repository and pointing the DNS target to your GitHub Pages URL (`username.github.io`).

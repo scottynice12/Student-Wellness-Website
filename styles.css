@@ -186,6 +186,13 @@ footer {
 footer a { color: #d4c2a8; text-decoration: none; border-bottom: 1px dotted var(--gold-deep); }
 footer a:hover { color: #f5ede2; }
 .footer-crisis { margin-top: .5rem; font-size: .88rem; }
+.footer-disclaimer { margin: .5rem auto 0; max-width: 640px; font-size: .85rem; font-style: italic; }
+.backup-reminder {
+  display: flex; align-items: center; gap: .8rem; flex-wrap: wrap;
+  margin: .8rem 0 1rem; padding: .8rem 1rem; border-radius: 12px;
+  background: rgba(212,175,110,0.12); border: 1px solid rgba(212,175,110,0.4); color: var(--text-soft);
+}
+.backup-reminder p { margin: 0; flex: 1 1 220px; font-size: .95rem; }
 
 /* ===== Mobile: bottom tab bar ===== */
 @media (max-width: 760px) {
