@@ -172,6 +172,7 @@
     { href: 'verses.html',    icon: '📖', label: 'Verses' },
     { href: 'relax.html',     icon: '🌬️', label: 'Relax' },
     { href: 'self-love.html', icon: '💗', label: 'Journal' },
+    { href: 'get-involved.html', icon: '🌱', label: 'Join in' },
     { href: 'help.html',      icon: '🆘', label: 'Get help', cls: 'help-link' }
   ];
 
