@@ -38,7 +38,7 @@
     anxious:  { label: 'Anxious',  emoji: '😰', accent: 'var(--m-anxious)',
       keywords: ['anxiety', 'anxious', 'worry', 'afraid', 'trust', 'be still', 'peace'],
       tip: 'Try slowing your breath: breathe in for 4, out for 6. A longer exhale tells your body it is safe.',
-      action: { href: 'relax.html', label: 'Breathe with me', icon: 'fa-wind' } },
+      action: { href: 'be-still.html#breathe', label: 'Breathe with me', icon: 'fa-wind' } },
     sad:      { label: 'Sad',      emoji: '😔', accent: 'var(--m-sad)',
       keywords: ['brokenhearted', 'downcast', 'weep', 'comfort', 'crushed', 'heals'],
       tip: 'Sadness is not weakness. Name the feeling, drink some water, and let one trusted person know how you are.',
@@ -50,7 +50,7 @@
     tired:    { label: 'Tired',    emoji: '😴', accent: 'var(--m-tired)',
       keywords: ['weary', 'rest', 'renew', 'faint', 'give up', 'burdened', 'sleep'],
       tip: 'Rest is holy, not lazy. A 20-minute nap or an earlier bedtime tonight can change tomorrow.',
-      action: { href: 'relax.html', label: 'Take a pause', icon: 'fa-moon' } },
+      action: { href: 'be-still.html#breathe', label: 'Take a pause', icon: 'fa-moon' } },
     grateful: { label: 'Grateful', emoji: '🙏', accent: 'var(--m-grateful)',
       keywords: ['joy', 'thank', 'rejoice', 'cheerful', 'faithfulness'],
       tip: 'Write down three specific things you are thankful for. Gratitude grows when you notice it.',
@@ -62,7 +62,7 @@
     loved:    { label: 'Loved',    emoji: '💗', accent: 'var(--m-loved)',
       keywords: ['love', 'children of god', 'wonderfully made', 'delight', 'handiwork'],
       tip: 'Pass it on — tell someone what they mean to you today.',
-      action: { href: 'verses.html?topic=loved', label: 'More verses on love', icon: 'fa-book-open' } },
+      action: { href: 'be-still.html?topic=loved#verses', label: 'More verses on love', icon: 'fa-book-open' } },
     grieving: { label: 'Grieving', emoji: '🕊️', accent: 'var(--m-grieving)',
       keywords: ['mourn', 'wipe every tear', 'jesus wept', 'bind up', 'brokenhearted'],
       tip: 'Grief has no timeline. Be gentle with yourself, and consider talking with a counselor or pastor.',
@@ -74,11 +74,11 @@
     fearful:  { label: 'Fearful',  emoji: '😨', accent: 'var(--m-fearful)',
       keywords: ['fear no', 'do not fear', 'courageous', 'not be afraid', 'refuge', 'fight for you'],
       tip: 'Try grounding: name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste.',
-      action: { href: 'relax.html#grounding', label: 'Ground yourself', icon: 'fa-seedling' } },
+      action: { href: 'be-still.html#grounding', label: 'Ground yourself', icon: 'fa-seedling' } },
     angry:    { label: 'Angry',    emoji: '😠', accent: 'var(--m-angry)',
       keywords: ['anger', 'angry', 'wrath', 'slow to', 'quick-tempered', 'gentle answer', 'patient'],
       tip: 'Anger is a normal feeling, not a sin. Before you respond, step away for a few minutes, unclench your hands, and take five slow breaths.',
-      action: { href: 'relax.html', label: 'Cool down', icon: 'fa-wind' } },
+      action: { href: 'be-still.html#breathe', label: 'Cool down', icon: 'fa-wind' } },
     happy:    { label: 'Happy',    emoji: '😊', accent: 'var(--m-happy)',
       keywords: ['rejoice', 'glad', 'filled with joy', 'joyful', 'fill me with joy', 'good and perfect gift', 'cheerful'],
       tip: 'Soak it in! Notice what made today good, and share the joy with someone else.',
@@ -169,7 +169,7 @@
   /* ---------- shared nav + footer ---------- */
   const navItems = [
     { href: 'index.html',     icon: '🏡', label: 'Home' },
-    { href: 'relax.html',     icon: '🕊️', label: 'Be Still', also: ['verses.html'] },
+    { href: 'be-still.html',  icon: '🕊️', label: 'Be Still' },
     { href: 'self-love.html', icon: '💗', label: 'Journal' },
     { href: 'get-involved.html', icon: '🌱', label: 'Join in' },
     { href: 'help.html',      icon: '🆘', label: 'Get help', cls: 'help-link' }
@@ -186,7 +186,7 @@
           '<a class="logo" href="index.html"><i class="fas fa-leaf" aria-hidden="true"></i> wellness hub</a>' +
           '<div class="nav-menu">' +
             navItems.map(n => {
-              const active = page === n.href || (page === '' && n.href === 'index.html') || (n.also || []).includes(page);
+              const active = page === n.href || (page === '' && n.href === 'index.html');
               return '<a href="' + n.href + '" class="' + (n.cls || '') + (active ? ' active' : '') + '"' +
                 (active ? ' aria-current="page"' : '') + '><span class="nav-ico" aria-hidden="true">' + n.icon + '</span>' + n.label + '</a>';
             }).join('') +
@@ -194,19 +194,6 @@
           '<button type="button" class="theme-toggle" id="themeToggle"></button>' +
         '</nav>';
       setupThemeToggle();
-    }
-    // "Be Still" holds two pages: breathing tools and the verse library
-    const stillPages = [
-      { href: 'relax.html',  icon: 'fa-wind',      label: 'Breathe' },
-      { href: 'verses.html', icon: 'fa-book-open', label: 'Verses' }
-    ];
-    const main = document.getElementById('main');
-    if (main && stillPages.some(p => p.href === page)) {
-      main.insertAdjacentHTML('afterbegin',
-        '<nav class="section-switch" aria-label="Be Still">' +
-          stillPages.map(p => '<a href="' + p.href + '"' + (p.href === page ? ' class="active" aria-current="page"' : '') +
-            '><i class="fas ' + p.icon + '" aria-hidden="true"></i> ' + p.label + '</a>').join('') +
-        '</nav>');
     }
     const foot = document.getElementById('site-footer');
     if (foot) {

@@ -2,163 +2,18 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Wellness Source — Verses</title>
-  <meta name="description" content="A curated collection of Bible verses for anxiety, depression, loneliness, grief, and hope — words to steady your heart on hard days.">
-  <meta name="theme-color" content="#1a2a2a">
-  <meta name="color-scheme" content="dark light">
-  <script>/* set theme before paint to avoid a flash */(function(){var t;try{t=localStorage.getItem('sw-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f4eee4':'#1a2a2a'})();</script>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2026-12-08a">
-  <style>
-    .toolbar { position: sticky; top: 72px; z-index: 10; background: rgba(26,42,42,0.85); backdrop-filter: blur(10px); padding: 1rem 0; margin-bottom: 1rem; }
-    .search { position: relative; margin-bottom: .9rem; }
-    .search i { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); color: var(--gold); }
-    .search input {
-      width: 100%; padding: .85rem 1rem .85rem 2.8rem; border-radius: 999px; border: 1px solid rgba(210,190,160,0.4);
-      background: rgba(30,45,40,0.85); color: #f0e7db; font-family: var(--sans); font-size: 1rem;
-    }
-    .search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(180,160,120,0.25); }
-    .chip-row.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; scrollbar-width: thin; }
-    .chip-row.scroll .chip { flex: 0 0 auto; }
-    .chip-row.scroll.more-right { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
-    .swipe-hint { display: none; font-size: .85rem; color: var(--text-muted); margin-top: .35rem; }
-    .swipe-hint.show { display: block; }
-    .count { color: var(--text-muted); font-size: .9rem; margin: .2rem 0 1rem; }
-
-    .verse-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.3rem; }
-    .verse-item {
-      background: rgba(40,55,50,0.6); backdrop-filter: blur(6px); border-radius: 24px; padding: 1.5rem 1.6rem 1rem;
-      border-left: 6px solid var(--accent, var(--gold-deep)); box-shadow: 0 16px 28px -10px rgba(0,0,0,0.5);
-      display: flex; flex-direction: column; animation: fadeIn .4s ease both;
-    }
-    .verse-item p { font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: #f0e7db; flex: 1; }
-    .verse-foot { display: flex; align-items: center; justify-content: space-between; margin-top: .8rem; }
-    .verse-item .ref { color: var(--gold); font-weight: 600; font-size: .95rem; }
-    .empty { text-align: center; padding: 2.5rem 1rem; color: var(--text-soft); }
-    .empty i { font-size: 2rem; color: var(--gold); margin-bottom: .6rem; display: block; }
-    @media (max-width: 760px) { .toolbar { top: 60px; } .verse-list { grid-template-columns: 1fr; } }
-  </style>
+  <title>Moved to Be Still — Student Wellness Source</title>
+  <meta name="robots" content="noindex">
+  <!-- verses.html is now part of be-still.html; this keeps old links and bookmarks working -->
+  <script>
+    (function () {
+      var hash = location.hash || '#verses';
+      location.replace('be-still.html' + location.search + hash);
+    })();
+  </script>
+  <meta http-equiv="refresh" content="0; url=be-still.html#verses">
 </head>
 <body>
-<header id="site-nav"></header>
-
-<main class="main-content" id="main">
-  <h1><i class="fas fa-book-open" aria-hidden="true"></i> Verses for Your Heart</h1>
-  <p class="subhead">Words of hope and strength for anxiety, sadness, loneliness, grief, and every hard day in between. Tap ♡ to save the ones that speak to you.</p>
-
-  <div class="toolbar">
-    <div class="search">
-      <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
-      <input type="search" id="search" placeholder="Search verses, e.g. “peace” or “Psalm”" aria-label="Search verses">
-    </div>
-    <div class="chip-row scroll" id="topics" role="group" aria-label="Filter by topic"></div>
-    <p class="swipe-hint" id="swipeHint" aria-hidden="true">Swipe for more feelings <i class="fas fa-arrow-right"></i></p>
-  </div>
-
-  <p class="count" id="count" aria-live="polite"></p>
-  <div id="versesList" class="verse-list"></div>
-</main>
-
-<footer id="site-footer"></footer>
-
-<script src="verses-data.js?v=2026-12-08a"></script>
-<script src="app.js?v=2026-12-08a"></script>
-<script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const U = window.wellnessUtils;
-    const list = document.getElementById('versesList');
-    const topicsEl = document.getElementById('topics');
-    const searchEl = document.getElementById('search');
-    const countEl = document.getElementById('count');
-
-    const params = new URLSearchParams(location.search);
-    let topic = params.get('topic') || 'all';
-    if (topic !== 'all' && topic !== 'saved' && !U.moods[topic]) topic = 'all';
-
-    const topics = [{ key: 'all', label: '✨ All' }, { key: 'saved', label: '💗 Saved' }]
-      .concat(Object.keys(U.moods).map(k => ({ key: k, label: U.moods[k].emoji + ' ' + U.moods[k].label, accent: U.moods[k].accent })));
-
-    topics.forEach(t => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip'; b.dataset.topic = t.key; b.textContent = t.label;
-      if (t.accent) b.style.setProperty('--accent', t.accent);
-      b.addEventListener('click', () => { topic = t.key; render(); syncUrl(); });
-      topicsEl.appendChild(b);
-    });
-
-    // Show a fade + "swipe" hint when more topics are hidden to the right
-    const swipeHint = document.getElementById('swipeHint');
-    function updateSwipeHint() {
-      const more = topicsEl.scrollWidth - topicsEl.clientWidth - topicsEl.scrollLeft > 8;
-      topicsEl.classList.toggle('more-right', more);
-      swipeHint.classList.toggle('show', more && topicsEl.scrollLeft < 8);
-    }
-    topicsEl.addEventListener('scroll', updateSwipeHint, { passive: true });
-    addEventListener('resize', updateSwipeHint);
-    updateSwipeHint();
-
-    function syncUrl() {
-      const url = topic === 'all' ? location.pathname : location.pathname + '?topic=' + topic;
-      history.replaceState(null, '', url);
-    }
-
-    function render() {
-      topicsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.topic === topic ? 'true' : 'false'));
-      const active = topicsEl.querySelector('[aria-pressed="true"]');
-      if (active) active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
-
-      let verses;
-      if (topic === 'saved') {
-        const favs = U.getFavorites();
-        verses = versesData.filter(v => favs.includes(v.ref));
-      } else {
-        verses = U.versesForMood(topic === 'all' ? null : topic);
-      }
-      const q = searchEl.value.trim().toLowerCase();
-      if (q) verses = verses.filter(v => (v.text + ' ' + v.ref).toLowerCase().includes(q));
-
-      const accent = U.moods[topic] ? U.moods[topic].accent : '';
-      countEl.textContent = verses.length + ' verse' + (verses.length === 1 ? '' : 's');
-
-      if (!verses.length) {
-        list.innerHTML = topic === 'saved' && !q
-          ? '<div class="empty" style="grid-column:1/-1"><i class="far fa-heart"></i>No saved verses yet. Tap the heart on any verse to keep it here.</div>'
-          : '<div class="empty" style="grid-column:1/-1"><i class="fas fa-feather"></i>No verses match that search. Try another word.</div>';
-        return;
-      }
-
-      list.innerHTML = verses.map((v, i) => {
-        const fav = U.isFavorite(v.ref);
-        return '<article class="verse-item" style="animation-delay:' + Math.min(i * 30, 400) + 'ms;' + (accent ? '--accent:' + accent : '') + '">' +
-          '<p>“' + U.escapeHtml(v.text) + '”</p>' +
-          '<div class="verse-foot"><span class="ref">— ' + U.escapeHtml(v.ref) + '</span><span>' +
-            '<button class="icon-btn fav' + (fav ? ' on' : '') + '" data-ref="' + U.escapeHtml(v.ref) + '" aria-pressed="' + fav + '" aria-label="Save ' + U.escapeHtml(v.ref) + '" title="Save"><i class="' + (fav ? 'fas' : 'far') + ' fa-heart"></i></button>' +
-            '<button class="icon-btn copy" data-ref="' + U.escapeHtml(v.ref) + '" aria-label="Copy ' + U.escapeHtml(v.ref) + '" title="Copy"><i class="far fa-copy"></i></button>' +
-          '</span></div></article>';
-      }).join('');
-    }
-
-    list.addEventListener('click', e => {
-      const btn = e.target.closest('button');
-      if (!btn) return;
-      const v = versesData.find(x => x.ref === btn.dataset.ref);
-      if (!v) return;
-      if (btn.classList.contains('copy')) { U.copyVerse(v); return; }
-      const added = U.toggleFavorite(v.ref);
-      U.toast(added ? 'Saved 💗' : 'Removed from saved');
-      if (topic === 'saved') { render(); return; }
-      btn.classList.toggle('on', added);
-      btn.setAttribute('aria-pressed', added);
-      btn.innerHTML = '<i class="' + (added ? 'fas' : 'far') + ' fa-heart"></i>';
-    });
-
-    searchEl.addEventListener('input', render);
-    render();
-  });
-</script>
+  <p>This page moved. <a href="be-still.html#verses">Go to Be Still</a>.</p>
 </body>
 </html>

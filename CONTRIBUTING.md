@@ -57,8 +57,9 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 | File | What it does |
 |---|---|
 | `index.html` | Home: verse of the day, mood check-ins, "Your week" |
-| `relax.html` | Be Still → Breathe: Breathing Buddy and 5-4-3-2-1 grounding |
-| `verses.html` / `verses-data.js` | Be Still → Verses: verse library and the verse list |
+| `be-still.html` | Be Still: Breathing Buddy, 5-4-3-2-1 grounding, and the verse library |
+| `verses-data.js` | The verse list |
+| `relax.html` / `verses.html` | Redirects only, so old links still work. Don't add content here. |
 | `self-love.html` | Self-Love Journal |
 | `help.html` | Crisis and support resources |
 | `get-involved.html` | Feedback and team application links |
@@ -70,7 +71,7 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 1. Create a branch from `main` (for example `git checkout -b add-dark-mode`). You can't push to `main` directly.
 2. Keep each pull request focused on one thing.
 3. Test on a desktop browser **and** at phone size (dev tools → device toolbar), in **both light and dark mode**.
-4. If you change `app.js`, `verses-data.js`, or `styles.css`, update the `?v=` version on their links in all six HTML files so browsers load the new files.
+4. If you change `app.js`, `verses-data.js`, or `styles.css`, update the `?v=` version on their links in all five page files (`index`, `be-still`, `self-love`, `get-involved`, `help`) so browsers load the new files.
 5. Open a pull request to `main` with a short description and a screenshot for anything visual.
 6. **The maintainer reviews and approves every pull request before it goes live.**
 

@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Wellness Source — Be Still</title>
+  <meta name="description" content="Be still: guided breathing, a 5-4-3-2-1 grounding exercise, and Bible verses for anxiety, sadness, loneliness, grief, and hope.">
+  <meta name="theme-color" content="#1a2a2a">
+  <meta name="color-scheme" content="dark light">
+  <script>/* set theme before paint to avoid a flash */(function(){var t;try{t=localStorage.getItem('sw-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f4eee4':'#1a2a2a'})();</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026-12-08b">
+  <style>
+    .relax-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); gap: 1.6rem; margin: 1.5rem 0; align-items: start; }
+    .center { display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .label-sm { font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: 1rem 0 .5rem; }
+
+    .breath-stage { display: flex; justify-content: center; align-items: center; margin: 1.5rem 0; height: 260px; width: 100%; position: relative; }
+    .breath-ring { position: absolute; width: 230px; height: 230px; border-radius: 50%; border: 1px dashed rgba(203,184,155,0.35); }
+    .breath-circle {
+      width: 150px; height: 150px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #8fb7a3, #2d4a40);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      color: #f2ede4; text-shadow: 1px 1px 4px black;
+      box-shadow: 0 0 40px rgba(150,190,160,0.45), inset 0 0 20px rgba(0,0,0,0.4);
+      border: 1px solid rgba(230,210,180,0.5); transform: scale(1);
+      transition-property: transform, box-shadow; transition-timing-function: ease-in-out;
+      z-index: 2;
+    }
+    .breath-circle.big { transform: scale(1.45); box-shadow: 0 0 70px rgba(170,207,187,0.7), inset 0 0 20px rgba(0,0,0,0.3); }
+    #breathLabel { font-family: var(--serif); font-style: italic; font-size: 1.35rem; }
+    .breath-timer { font-size: 2rem; font-weight: 700; line-height: 1; margin-top: 4px; color: #fff; }
+    .controls { display: flex; gap: .6rem; flex-wrap: wrap; justify-content: center; margin-top: .4rem; }
+    .progress { width: 100%; height: 6px; border-radius: 99px; background: rgba(255,245,230,0.08); overflow: hidden; margin-top: 1rem; }
+    .progress > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--sage), var(--gold)); transition: width 1s linear; }
+    .session-note { font-size: .9rem; color: var(--text-muted); margin-top: .5rem; min-height: 1.4em; }
+
+    /* grounding */
+    .g-steps { display: flex; gap: .4rem; justify-content: center; margin: 1rem 0 1.3rem; }
+    .g-dot { width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; background: rgba(255,245,230,0.06); border: 1px solid rgba(220,200,170,0.25); color: var(--text-muted); transition: .3s; }
+    .g-dot.done { background: rgba(168,216,168,0.25); border-color: var(--m-hopeful); color: #fff; }
+    .g-dot.now { border-color: var(--gold-bright); color: var(--gold-bright); box-shadow: 0 0 0 4px rgba(242,217,139,0.18); }
+    .g-big { font-size: 3.2rem; line-height: 1; margin-bottom: .4rem; }
+    .g-title { font-family: var(--serif); font-style: italic; font-size: 1.7rem; color: #f5ede2; }
+    .g-hint { color: var(--text-soft); margin: .4rem 0 1rem; }
+    .g-taps { display: flex; gap: .5rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1.2rem; }
+    .g-tap { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(220,200,170,0.4); background: rgba(70,90,80,0.4); color: var(--text); cursor: pointer; font-size: 1.1rem; transition: .2s; }
+    .g-tap.on { background: var(--sage); color: #1f2b28; border-color: var(--sage); transform: scale(1.06); }
+
+    @media (max-width: 480px) {
+      .breath-stage { height: 220px; margin: 1rem 0; }
+      .breath-ring { width: 200px; height: 200px; }
+      .breath-circle { width: 132px; height: 132px; }
+    }
+    .smile-strip { display: flex; align-items: center; gap: 1.2rem; margin-top: 1.6rem; }
+    .smile-icon { font-size: 3.5rem; animation: gentle-pulse 4s infinite; flex-shrink: 0; }
+    @keyframes gentle-pulse { 50% { transform: scale(1.08); } }
+
+    .toolbar { position: sticky; top: 72px; z-index: 10; background: rgba(26,42,42,0.85); backdrop-filter: blur(10px); padding: 1rem 0; margin-bottom: 1rem; }
+    .search { position: relative; margin-bottom: .9rem; }
+    .search i { position: absolute; left: 1.1rem; top: 50%; transform: translateY(-50%); color: var(--gold); }
+    .search input {
+      width: 100%; padding: .85rem 1rem .85rem 2.8rem; border-radius: 999px; border: 1px solid rgba(210,190,160,0.4);
+      background: rgba(30,45,40,0.85); color: #f0e7db; font-family: var(--sans); font-size: 1rem;
+    }
+    .search input:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgba(180,160,120,0.25); }
+    .chip-row.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; scrollbar-width: thin; }
+    .chip-row.scroll .chip { flex: 0 0 auto; }
+    .chip-row.scroll.more-right { -webkit-mask-image: linear-gradient(90deg, #000 82%, transparent); mask-image: linear-gradient(90deg, #000 82%, transparent); }
+    .swipe-hint { display: none; font-size: .85rem; color: var(--text-muted); margin-top: .35rem; }
+    .swipe-hint.show { display: block; }
+    .count { color: var(--text-muted); font-size: .9rem; margin: .2rem 0 1rem; }
+
+    .verse-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.3rem; }
+    .verse-item {
+      background: rgba(40,55,50,0.6); backdrop-filter: blur(6px); border-radius: 24px; padding: 1.5rem 1.6rem 1rem;
+      border-left: 6px solid var(--accent, var(--gold-deep)); box-shadow: 0 16px 28px -10px rgba(0,0,0,0.5);
+      display: flex; flex-direction: column; animation: fadeIn .4s ease both;
+    }
+    .verse-item p { font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.45; color: #f0e7db; flex: 1; }
+    .verse-foot { display: flex; align-items: center; justify-content: space-between; margin-top: .8rem; }
+    .verse-item .ref { color: var(--gold); font-weight: 600; font-size: .95rem; }
+    .empty { text-align: center; padding: 2.5rem 1rem; color: var(--text-soft); }
+    .empty i { font-size: 2rem; color: var(--gold); margin-bottom: .6rem; display: block; }
+    @media (max-width: 760px) { .toolbar { top: 60px; } .verse-list { grid-template-columns: 1fr; } }
+
+    /* in-page Breathe / Verses jump links */
+    .still-section { margin-top: 2.2rem; }
+    .still-section > h2 { display: flex; align-items: center; gap: .6rem; }
+    .still-section > h2 i { color: var(--gold); font-size: .8em; }
+    .still-section .relax-grid { margin-top: .4rem; }
+    .section-switch { margin-bottom: 0; }
+    .section-switch a { background: rgba(255,245,230,0.06); }
+    html[data-theme="light"] .section-switch a { background: rgba(255,255,255,0.7); }
+  </style>
+</head>
+<body>
+<header id="site-nav"></header>
+
+<main class="main-content" id="main">
+  <h1><i class="fas fa-dove" aria-hidden="true"></i> Be Still</h1>
+  <p class="subhead">Slow your breathing, come back to the present, and rest in words of hope. “Be still, and know that I am God.” (Psalm 46:10)</p>
+
+  <nav class="section-switch" aria-label="Jump to">
+    <a href="#breathe"><i class="fas fa-wind" aria-hidden="true"></i> Breathe</a>
+    <a href="#verses"><i class="fas fa-book-open" aria-hidden="true"></i> Verses</a>
+  </nav>
+
+  <section class="still-section" id="breathe" aria-labelledby="breatheTitle">
+    <h2 id="breatheTitle"><i class="fas fa-wind" aria-hidden="true"></i> Breathe &amp; ground</h2>
+    <div class="relax-grid">
+    <section class="wellness-card center" aria-labelledby="breathTitle">
+      <h3 id="breathTitle"><i class="fas fa-lungs" aria-hidden="true"></i> Breathing buddy</h3>
+
+      <div class="label-sm">Pattern</div>
+      <div class="chip-row" id="patterns" role="group" aria-label="Breathing pattern" style="justify-content:center"></div>
+      <p id="patternDesc" style="font-size:.92rem; margin-top:.6rem;"></p>
+
+      <div class="breath-stage">
+        <div class="breath-ring" aria-hidden="true"></div>
+        <div id="breathCircle" class="breath-circle" aria-live="polite">
+          <span id="breathLabel">Ready</span>
+          <span id="breathTimer" class="breath-timer"></span>
+        </div>
+      </div>
+
+      <div class="label-sm" style="margin-top:0">Session</div>
+      <div class="chip-row" id="lengths" role="group" aria-label="Session length" style="justify-content:center"></div>
+
+      <div class="controls" style="margin-top:1rem">
+        <button type="button" class="btn gold" id="startBtn"><i class="fas fa-play" aria-hidden="true"></i> Start</button>
+        <button type="button" class="btn ghost" id="resetBtn"><i class="fas fa-rotate-left" aria-hidden="true"></i> Reset</button>
+      </div>
+      <div class="progress" aria-hidden="true"><div id="progressBar"></div></div>
+      <p class="session-note" id="sessionNote"></p>
+
+      <div class="verse-companion" style="margin-top:1rem">
+        <i class="fas fa-quote-left" style="color:var(--gold); margin-right:6px;" aria-hidden="true"></i>
+        <span id="breathVerseText">Be still, and know that I am God.</span>
+        <span class="vref" id="breathVerseRef">— Psalm 46:10</span>
+      </div>
+    </section>
+
+    <section class="wellness-card center" id="grounding" aria-labelledby="groundTitle">
+      <h3 id="groundTitle"><i class="fas fa-seedling" aria-hidden="true"></i> 5-4-3-2-1 grounding</h3>
+      <p style="font-size:.95rem">When your thoughts are racing, use your senses to come back to right now.</p>
+      <div class="g-steps" id="gSteps" aria-hidden="true"></div>
+      <div id="gBody" aria-live="polite"></div>
+
+      <div class="smile-strip">
+        <div class="smile-icon" aria-hidden="true">😊</div>
+        <div class="verse-companion" style="margin:0">
+          <span id="smileVerseText">A cheerful heart is good medicine.</span>
+          <span class="vref" id="smileVerseRef">— Proverbs 17:22</span>
+        </div>
+      </div>
+    </section>
+  </div>
+  </section>
+
+  <section class="still-section" id="verses" aria-labelledby="versesTitle">
+    <h2 id="versesTitle"><i class="fas fa-book-open" aria-hidden="true"></i> Verses for your heart</h2>
+    <p style="color:var(--text-soft); margin-bottom:.4rem; max-width:720px;">Words of hope for every hard day. Tap ♡ to save the ones that speak to you.</p>
+    <div class="toolbar">
+    <div class="search">
+      <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" id="search" placeholder="Search verses, e.g. “peace” or “Psalm”" aria-label="Search verses">
+    </div>
+    <div class="chip-row scroll" id="topics" role="group" aria-label="Filter by topic"></div>
+    <p class="swipe-hint" id="swipeHint" aria-hidden="true">Swipe for more feelings <i class="fas fa-arrow-right"></i></p>
+  </div>
+
+  <p class="count" id="count" aria-live="polite"></p>
+  <div id="versesList" class="verse-list"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="verses-data.js?v=2026-12-08b"></script>
+<script src="app.js?v=2026-12-08b"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const U = window.wellnessUtils;
+
+    function setVerse(textId, refId, v) {
+      if (!v) return;
+      document.getElementById(textId).textContent = v.text;
+      document.getElementById(refId).textContent = '— ' + v.ref;
+    }
+    setVerse('breathVerseText', 'breathVerseRef', U.getVerseByMood('anxious'));
+    setVerse('smileVerseText', 'smileVerseRef', U.getVerseByMood('grateful'));
+
+    /* ---------- Breathing ---------- */
+    const patterns = {
+      calm:  { name: 'Calm 4-4-4', desc: 'Inhale 4s → hold 4s → exhale 4s. A steady, easy rhythm.',
+               phases: [['Inhale', 4, true], ['Hold', 4, true], ['Exhale', 4, false]] },
+      box:   { name: 'Box 4-4-4-4', desc: 'Inhale, hold, exhale, hold — 4s each. Great before a test.',
+               phases: [['Inhale', 4, true], ['Hold', 4, true], ['Exhale', 4, false], ['Hold', 4, false]] },
+      sleep: { name: 'Sleepy 4-7-8', desc: 'Inhale 4s → hold 7s → exhale 8s. Helps you wind down at night.',
+               phases: [['Inhale', 4, true], ['Hold', 7, true], ['Exhale', 8, false]] },
+      slow:  { name: 'Slow 5-5', desc: 'Inhale 5s → exhale 5s. Simple and soothing.',
+               phases: [['Inhale', 5, true], ['Exhale', 5, false]] }
+    };
+    const lengths = [1, 3, 5];
+    let patternKey = 'calm', minutes = 3;
+    let running = false, phaseIdx = 0, phaseLeft = 0, elapsed = 0, tick = null;
+
+    const circle = document.getElementById('breathCircle');
+    const label = document.getElementById('breathLabel');
+    const timer = document.getElementById('breathTimer');
+    const startBtn = document.getElementById('startBtn');
+    const bar = document.getElementById('progressBar');
+    const note = document.getElementById('sessionNote');
+
+    function makeChips(el, items, isActive, onPick) {
+      el.innerHTML = '';
+      items.forEach(it => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.textContent = it.label;
+        b.setAttribute('aria-pressed', isActive(it.key) ? 'true' : 'false');
+        b.addEventListener('click', () => { onPick(it.key); makeChips(el, items, isActive, onPick); });
+        el.appendChild(b);
+      });
+    }
+    function drawChips() {
+      makeChips(document.getElementById('patterns'),
+        Object.keys(patterns).map(k => ({ key: k, label: patterns[k].name })),
+        k => k === patternKey, k => { patternKey = k; reset(); drawChips(); });
+      makeChips(document.getElementById('lengths'),
+        lengths.map(m => ({ key: m, label: m + ' min' })),
+        k => k === minutes, k => { minutes = k; reset(); drawChips(); });
+      document.getElementById('patternDesc').textContent = patterns[patternKey].desc;
+    }
+
+    function enterPhase() {
+      const [name, secs, big] = patterns[patternKey].phases[phaseIdx];
+      phaseLeft = secs;
+      label.textContent = name + '…';
+      timer.textContent = secs;
+      circle.style.transitionDuration = (name === 'Hold' ? 0.4 : secs) + 's';
+      circle.classList.toggle('big', big);
+      if (navigator.vibrate && name !== 'Hold') navigator.vibrate(30);
+      if (name === 'Exhale' && phaseIdx > 0 && Math.random() < 0.35) setVerse('breathVerseText', 'breathVerseRef', U.getVerseByMood('anxious'));
+    }
+
+    function step() {
+      elapsed++;
+      phaseLeft--;
+      const total = minutes * 60;
+      bar.style.width = Math.min(100, (elapsed / total) * 100) + '%';
+      const left = total - elapsed;
+      note.textContent = Math.floor(left / 60) + ':' + String(Math.max(0, left % 60)).padStart(2, '0') + ' left';
+      if (elapsed >= total) { finish(); return; }
+      if (phaseLeft <= 0) {
+        phaseIdx = (phaseIdx + 1) % patterns[patternKey].phases.length;
+        enterPhase();
+      } else {
+        timer.textContent = phaseLeft;
+      }
+    }
+
+    function start() {
+      running = true;
+      if (elapsed === 0) { phaseIdx = 0; enterPhase(); }
+      tick = setInterval(step, 1000);
+      startBtn.innerHTML = '<i class="fas fa-pause" aria-hidden="true"></i> Pause';
+      // on small screens, bring the whole breathing circle into view
+      const stage = document.querySelector('.breath-stage').getBoundingClientRect();
+      if (stage.top < 80 || stage.bottom > innerHeight - 90) {
+        document.querySelector('.breath-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+    function pause() {
+      running = false; clearInterval(tick);
+      startBtn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i> Resume';
+      label.textContent = 'Paused';
+    }
+    function reset() {
+      running = false; clearInterval(tick); elapsed = 0; phaseIdx = 0;
+      circle.style.transitionDuration = '0.8s'; circle.classList.remove('big');
+      label.textContent = 'Ready'; timer.textContent = '';
+      bar.style.width = '0'; note.textContent = '';
+      startBtn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i> Start';
+    }
+    function finish() {
+      reset();
+      label.textContent = 'Well done';
+      timer.textContent = '🤍';
+      note.textContent = 'You gave yourself ' + minutes + ' calm minute' + (minutes > 1 ? 's' : '') + '. Be proud of that.';
+      U.toast('Session complete 🤍');
+    }
+
+    startBtn.addEventListener('click', () => running ? pause() : start());
+    document.getElementById('resetBtn').addEventListener('click', reset);
+    drawChips();
+
+    /* ---------- Grounding ---------- */
+    const senses = [
+      { n: 5, icon: '👀', title: 'See', hint: 'Name 5 things you can see around you.' },
+      { n: 4, icon: '✋', title: 'Touch', hint: 'Notice 4 things you can feel — your chair, your clothes, the floor.' },
+      { n: 3, icon: '👂', title: 'Hear', hint: 'Listen for 3 sounds, near or far.' },
+      { n: 2, icon: '👃', title: 'Smell', hint: 'Find 2 things you can smell (or 2 smells you love).' },
+      { n: 1, icon: '👅', title: 'Taste', hint: 'Notice 1 thing you can taste, or take a sip of water.' }
+    ];
+    let gIdx = 0, gCount = 0;
+    const gSteps = document.getElementById('gSteps');
+    const gBody = document.getElementById('gBody');
+
+    function drawGround() {
+      gSteps.innerHTML = senses.map((s, i) =>
+        '<div class="g-dot' + (i < gIdx ? ' done' : '') + (i === gIdx ? ' now' : '') + '">' + s.n + '</div>').join('');
+      if (gIdx >= senses.length) {
+        gBody.innerHTML = '<div class="g-big">🌿</div><div class="g-title">You are here, right now.</div>' +
+          '<p class="g-hint">Take one more slow breath. You came back to the present — that is a real skill.</p>' +
+          '<button type="button" class="btn small" id="gAgain"><i class="fas fa-rotate-left" aria-hidden="true"></i> Start again</button>';
+        document.getElementById('gAgain').addEventListener('click', () => { gIdx = 0; gCount = 0; drawGround(); });
+        return;
+      }
+      const s = senses[gIdx];
+      let taps = '';
+      for (let i = 0; i < s.n; i++) taps += '<button type="button" class="g-tap' + (i < gCount ? ' on' : '') + '" data-i="' + i + '" aria-label="Thing ' + (i + 1) + '">' + (i < gCount ? '✓' : i + 1) + '</button>';
+      gBody.innerHTML = '<div class="g-big">' + s.icon + '</div><div class="g-title">' + s.n + ' things you can ' + s.title.toLowerCase() + '</div>' +
+        '<p class="g-hint">' + s.hint + ' Tap a circle for each one.</p><div class="g-taps">' + taps + '</div>';
+      gBody.querySelectorAll('.g-tap').forEach(b => b.addEventListener('click', () => {
+        if (gCount >= s.n) return;
+        gCount = Math.max(gCount, Number(b.dataset.i) + 1);
+        gBody.querySelectorAll('.g-tap').forEach((t, i) => {
+          const on = i < gCount; t.classList.toggle('on', on); t.textContent = on ? '✓' : i + 1;
+        });
+        if (gCount >= s.n) setTimeout(() => { gIdx++; gCount = 0; drawGround(); }, 450);
+      }));
+    }
+    drawGround();
+
+    /* ---------- Verse library ---------- */
+    const list = document.getElementById('versesList');
+    const topicsEl = document.getElementById('topics');
+    const searchEl = document.getElementById('search');
+    const countEl = document.getElementById('count');
+
+    const params = new URLSearchParams(location.search);
+    let topic = params.get('topic') || 'all';
+    if (topic !== 'all' && topic !== 'saved' && !U.moods[topic]) topic = 'all';
+
+    const topics = [{ key: 'all', label: '✨ All' }, { key: 'saved', label: '💗 Saved' }]
+      .concat(Object.keys(U.moods).map(k => ({ key: k, label: U.moods[k].emoji + ' ' + U.moods[k].label, accent: U.moods[k].accent })));
+
+    topics.forEach(t => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b.dataset.topic = t.key; b.textContent = t.label;
+      if (t.accent) b.style.setProperty('--accent', t.accent);
+      b.addEventListener('click', () => { topic = t.key; render(); syncUrl(); });
+      topicsEl.appendChild(b);
+    });
+
+    // Show a fade + "swipe" hint when more topics are hidden to the right
+    const swipeHint = document.getElementById('swipeHint');
+    function updateSwipeHint() {
+      const more = topicsEl.scrollWidth - topicsEl.clientWidth - topicsEl.scrollLeft > 8;
+      topicsEl.classList.toggle('more-right', more);
+      swipeHint.classList.toggle('show', more && topicsEl.scrollLeft < 8);
+    }
+    topicsEl.addEventListener('scroll', updateSwipeHint, { passive: true });
+    addEventListener('resize', updateSwipeHint);
+    updateSwipeHint();
+
+    function syncUrl() {
+      const url = (topic === 'all' ? location.pathname : location.pathname + '?topic=' + topic) + location.hash;
+      history.replaceState(null, '', url);
+    }
+
+    function render() {
+      topicsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.topic === topic ? 'true' : 'false'));
+      const active = topicsEl.querySelector('[aria-pressed="true"]');
+      // scroll only the chip row sideways, never the whole page
+      if (active) {
+        const left = active.offsetLeft - topicsEl.offsetLeft, right = left + active.offsetWidth;
+        if (left < topicsEl.scrollLeft) topicsEl.scrollLeft = left - 8;
+        else if (right > topicsEl.scrollLeft + topicsEl.clientWidth) topicsEl.scrollLeft = right - topicsEl.clientWidth + 8;
+      }
+
+      let verses;
+      if (topic === 'saved') {
+        const favs = U.getFavorites();
+        verses = versesData.filter(v => favs.includes(v.ref));
+      } else {
+        verses = U.versesForMood(topic === 'all' ? null : topic);
+      }
+      const q = searchEl.value.trim().toLowerCase();
+      if (q) verses = verses.filter(v => (v.text + ' ' + v.ref).toLowerCase().includes(q));
+
+      const accent = U.moods[topic] ? U.moods[topic].accent : '';
+      countEl.textContent = verses.length + ' verse' + (verses.length === 1 ? '' : 's');
+
+      if (!verses.length) {
+        list.innerHTML = topic === 'saved' && !q
+          ? '<div class="empty" style="grid-column:1/-1"><i class="far fa-heart"></i>No saved verses yet. Tap the heart on any verse to keep it here.</div>'
+          : '<div class="empty" style="grid-column:1/-1"><i class="fas fa-feather"></i>No verses match that search. Try another word.</div>';
+        return;
+      }
+
+      list.innerHTML = verses.map((v, i) => {
+        const fav = U.isFavorite(v.ref);
+        return '<article class="verse-item" style="animation-delay:' + Math.min(i * 30, 400) + 'ms;' + (accent ? '--accent:' + accent : '') + '">' +
+          '<p>“' + U.escapeHtml(v.text) + '”</p>' +
+          '<div class="verse-foot"><span class="ref">— ' + U.escapeHtml(v.ref) + '</span><span>' +
+            '<button class="icon-btn fav' + (fav ? ' on' : '') + '" data-ref="' + U.escapeHtml(v.ref) + '" aria-pressed="' + fav + '" aria-label="Save ' + U.escapeHtml(v.ref) + '" title="Save"><i class="' + (fav ? 'fas' : 'far') + ' fa-heart"></i></button>' +
+            '<button class="icon-btn copy" data-ref="' + U.escapeHtml(v.ref) + '" aria-label="Copy ' + U.escapeHtml(v.ref) + '" title="Copy"><i class="far fa-copy"></i></button>' +
+          '</span></div></article>';
+      }).join('');
+    }
+
+    list.addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const v = versesData.find(x => x.ref === btn.dataset.ref);
+      if (!v) return;
+      if (btn.classList.contains('copy')) { U.copyVerse(v); return; }
+      const added = U.toggleFavorite(v.ref);
+      U.toast(added ? 'Saved 💗' : 'Removed from saved');
+      if (topic === 'saved') { render(); return; }
+      btn.classList.toggle('on', added);
+      btn.setAttribute('aria-pressed', added);
+      btn.innerHTML = '<i class="' + (added ? 'fas' : 'far') + ' fa-heart"></i>';
+    });
+
+    searchEl.addEventListener('input', render);
+    render();
+
+    // Links like be-still.html?topic=loved jump straight to the verses
+    if (params.get('topic') && !location.hash) document.getElementById('verses').scrollIntoView();
+  });
+</script>
+</body>
+</html>
