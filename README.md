@@ -2,6 +2,10 @@
 
 Welcome to the Student Wellness Source! This is a gentle, Scripture-rooted web application designed to give students a quiet corner of the internet to breathe, reflect, and find encouragement. 
 
+# 🌿 Student Wellness Source
+
+Welcome to the Student Wellness Source! This is a gentle, Scripture-rooted web application designed to give students a quiet corner of the internet to breathe, reflect, and find encouragement. 
+
 *(Note: This is currently a front-end demo project built to practice HTML/CSS/JS and deployment. A more robust version is in the works!)*
 
 **Live site:** [studentwellness.devs.li](https://studentwellness.devs.li) 
