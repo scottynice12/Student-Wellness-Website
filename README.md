@@ -1,6 +1,3 @@
-# 🌿 Student Wellness Source
-
-Welcome to the Student Wellness Source! This is a gentle, Scripture-rooted web application designed to give students a quiet corner of the internet to breathe, reflect, and find encouragement. 
 
 # 🌿 Student Wellness Source
 
