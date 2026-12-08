@@ -169,8 +169,7 @@
   /* ---------- shared nav + footer ---------- */
   const navItems = [
     { href: 'index.html',     icon: '🏡', label: 'Home' },
-    { href: 'verses.html',    icon: '📖', label: 'Verses' },
-    { href: 'relax.html',     icon: '🌬️', label: 'Relax' },
+    { href: 'relax.html',     icon: '🕊️', label: 'Be Still', also: ['verses.html'] },
     { href: 'self-love.html', icon: '💗', label: 'Journal' },
     { href: 'get-involved.html', icon: '🌱', label: 'Join in' },
     { href: 'help.html',      icon: '🆘', label: 'Get help', cls: 'help-link' }
@@ -187,12 +186,27 @@
           '<a class="logo" href="index.html"><i class="fas fa-leaf" aria-hidden="true"></i> wellness hub</a>' +
           '<div class="nav-menu">' +
             navItems.map(n => {
-              const active = page === n.href || (page === '' && n.href === 'index.html');
+              const active = page === n.href || (page === '' && n.href === 'index.html') || (n.also || []).includes(page);
               return '<a href="' + n.href + '" class="' + (n.cls || '') + (active ? ' active' : '') + '"' +
                 (active ? ' aria-current="page"' : '') + '><span class="nav-ico" aria-hidden="true">' + n.icon + '</span>' + n.label + '</a>';
             }).join('') +
           '</div>' +
+          '<button type="button" class="theme-toggle" id="themeToggle"></button>' +
         '</nav>';
+      setupThemeToggle();
+    }
+    // "Be Still" holds two pages: breathing tools and the verse library
+    const stillPages = [
+      { href: 'relax.html',  icon: 'fa-wind',      label: 'Breathe' },
+      { href: 'verses.html', icon: 'fa-book-open', label: 'Verses' }
+    ];
+    const main = document.getElementById('main');
+    if (main && stillPages.some(p => p.href === page)) {
+      main.insertAdjacentHTML('afterbegin',
+        '<nav class="section-switch" aria-label="Be Still">' +
+          stillPages.map(p => '<a href="' + p.href + '"' + (p.href === page ? ' class="active" aria-current="page"' : '') +
+            '><i class="fas ' + p.icon + '" aria-hidden="true"></i> ' + p.label + '</a>').join('') +
+        '</nav>');
     }
     const foot = document.getElementById('site-footer');
     if (foot) {
@@ -201,6 +215,40 @@
         '<div class="footer-links"><a href="get-involved.html#feedback">Share feedback</a> · <a href="get-involved.html#contribute">Join the team</a></div>' +
         '<div class="footer-disclaimer">This site offers encouragement and simple wellness tools. It is not a substitute for professional counseling, medical care, or emergency help.</div>' +
         '<div class="footer-crisis">In crisis? Call or text <a href="tel:988">988</a> · Text HOME to <a href="sms:741741">741741</a> · <a href="help.html">More help</a></div>';
+    }
+  }
+
+  /* ---------- light / dark theme ---------- */
+  // The page <head> sets data-theme before first paint; this keeps it in sync.
+  const THEME_KEY = 'sw-theme';
+  const themeColors = { dark: '#1a2a2a', light: '#f4eee4' };
+  function savedTheme() {
+    try { const t = localStorage.getItem(THEME_KEY); return t === 'light' || t === 'dark' ? t : null; } catch (e) { return null; }
+  }
+  const systemLight = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
+  function currentTheme() { return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'; }
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', themeColors[t]);
+    const btn = document.getElementById('themeToggle');
+    if (btn) {
+      const next = t === 'light' ? 'dark' : 'light';
+      btn.innerHTML = '<i class="fas ' + (t === 'light' ? 'fa-moon' : 'fa-sun') + '" aria-hidden="true"></i>';
+      btn.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+      btn.title = 'Switch to ' + next + ' mode';
+    }
+  }
+  function setupThemeToggle() {
+    applyTheme(savedTheme() || (systemLight && systemLight.matches ? 'light' : 'dark'));
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      const t = currentTheme() === 'light' ? 'dark' : 'light';
+      try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+      applyTheme(t);
+    });
+    // Follow the device setting until the person picks a theme themselves
+    if (systemLight && systemLight.addEventListener) {
+      systemLight.addEventListener('change', e => { if (!savedTheme()) applyTheme(e.matches ? 'light' : 'dark'); });
     }
   }
 
