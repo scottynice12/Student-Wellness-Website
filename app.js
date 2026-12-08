@@ -42,11 +42,11 @@
     sad:      { label: 'Sad',      emoji: '😔', accent: 'var(--m-sad)',
       keywords: ['brokenhearted', 'downcast', 'weep', 'comfort', 'crushed', 'heals'],
       tip: 'Sadness is not weakness. Name the feeling, drink some water, and let one trusted person know how you are.',
-      action: { href: 'self-love.html?prompt=1', label: 'Write it out', icon: 'fa-feather' } },
+      action: { href: 'thoughts.html?prompt=1#journal', label: 'Write it out', icon: 'fa-feather' } },
     lonely:   { label: 'Lonely',   emoji: '🫂', accent: 'var(--m-lonely)',
       keywords: ['lonely', 'forsake', 'with you', 'families'],
       tip: 'Send one small text today — even just “thinking of you.” Connection often starts with one tiny step.',
-      action: { href: 'self-love.html?prompt=10', label: 'Reflect on it', icon: 'fa-feather' } },
+      action: { href: 'thoughts.html?prompt=10#journal', label: 'Reflect on it', icon: 'fa-feather' } },
     tired:    { label: 'Tired',    emoji: '😴', accent: 'var(--m-tired)',
       keywords: ['weary', 'rest', 'renew', 'faint', 'give up', 'burdened', 'sleep'],
       tip: 'Rest is holy, not lazy. A 20-minute nap or an earlier bedtime tonight can change tomorrow.',
@@ -54,11 +54,11 @@
     grateful: { label: 'Grateful', emoji: '🙏', accent: 'var(--m-grateful)',
       keywords: ['joy', 'thank', 'rejoice', 'cheerful', 'faithfulness'],
       tip: 'Write down three specific things you are thankful for. Gratitude grows when you notice it.',
-      action: { href: 'self-love.html?prompt=0', label: 'Capture it', icon: 'fa-feather' } },
+      action: { href: 'thoughts.html?prompt=0#journal', label: 'Capture it', icon: 'fa-feather' } },
     hopeful:  { label: 'Hopeful',  emoji: '🌱', accent: 'var(--m-hopeful)',
       keywords: ['hope', 'future', 'anchor', 'plans', 'new every morning', 'new creation', 'works for the good'],
       tip: 'Hold onto this! Write down what you are hoping for so you can look back on it on harder days.',
-      action: { href: 'self-love.html?prompt=4', label: 'Save the hope', icon: 'fa-feather' } },
+      action: { href: 'thoughts.html?prompt=4#journal', label: 'Save the hope', icon: 'fa-feather' } },
     loved:    { label: 'Loved',    emoji: '💗', accent: 'var(--m-loved)',
       keywords: ['love', 'children of god', 'wonderfully made', 'delight', 'handiwork'],
       tip: 'Pass it on — tell someone what they mean to you today.',
@@ -66,11 +66,11 @@
     grieving: { label: 'Grieving', emoji: '🕊️', accent: 'var(--m-grieving)',
       keywords: ['mourn', 'wipe every tear', 'jesus wept', 'bind up', 'brokenhearted'],
       tip: 'Grief has no timeline. Be gentle with yourself, and consider talking with a counselor or pastor.',
-      action: { href: 'help.html', label: 'Find support', icon: 'fa-hands-holding' } },
+      action: { href: 'thoughts.html#help', label: 'Find support', icon: 'fa-hands-holding' } },
     weak:     { label: 'Weak',     emoji: '🫶', accent: 'var(--m-weak)',
       keywords: ['weak', 'grace', 'sufficient', 'strength', 'power'],
       tip: 'You do not have to carry everything at once. Pick one small thing to do next, and let the rest wait.',
-      action: { href: 'self-love.html?prompt=7', label: 'Reflect on it', icon: 'fa-feather' } },
+      action: { href: 'thoughts.html?prompt=7#journal', label: 'Reflect on it', icon: 'fa-feather' } },
     fearful:  { label: 'Fearful',  emoji: '😨', accent: 'var(--m-fearful)',
       keywords: ['fear no', 'do not fear', 'courageous', 'not be afraid', 'refuge', 'fight for you'],
       tip: 'Try grounding: name 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste.',
@@ -82,7 +82,7 @@
     happy:    { label: 'Happy',    emoji: '😊', accent: 'var(--m-happy)',
       keywords: ['rejoice', 'glad', 'filled with joy', 'joyful', 'fill me with joy', 'good and perfect gift', 'cheerful'],
       tip: 'Soak it in! Notice what made today good, and share the joy with someone else.',
-      action: { href: 'self-love.html?prompt=15', label: 'Remember this day', icon: 'fa-feather' } }
+      action: { href: 'thoughts.html?prompt=15#journal', label: 'Remember this day', icon: 'fa-feather' } }
   };
 
   function versesForMood(mood) {
@@ -170,9 +170,9 @@
   const navItems = [
     { href: 'index.html',     icon: '🏡', label: 'Home' },
     { href: 'be-still.html',  icon: '🕊️', label: 'Be Still' },
-    { href: 'self-love.html', icon: '💗', label: 'Journal' },
+    { href: 'thoughts.html',  icon: '💭', label: 'Thoughts' },
     { href: 'get-involved.html', icon: '🌱', label: 'Join in' },
-    { href: 'help.html',      icon: '🆘', label: 'Get help', cls: 'help-link' }
+    { href: 'thoughts.html#help', icon: '🆘', label: 'Get help', cls: 'help-link' }
   ];
 
   function renderChrome() {
@@ -201,7 +201,7 @@
         '<div><i class="fas fa-leaf" aria-hidden="true"></i> Student Wellness Source · made with care · everything you save stays in your browser</div>' +
         '<div class="footer-links"><a href="get-involved.html#feedback">Share feedback</a> · <a href="get-involved.html#contribute">Join the team</a></div>' +
         '<div class="footer-disclaimer">This site offers encouragement and simple wellness tools. It is not a substitute for professional counseling, medical care, or emergency help.</div>' +
-        '<div class="footer-crisis">In crisis? Call or text <a href="tel:988">988</a> · Text HOME to <a href="sms:741741">741741</a> · <a href="help.html">More help</a></div>';
+        '<div class="footer-crisis">In crisis? Call or text <a href="tel:988">988</a> · Text HOME to <a href="sms:741741">741741</a> · <a href="thoughts.html#help">More help</a></div>';
     }
   }
 

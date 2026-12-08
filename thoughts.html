@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Wellness Source — Thoughts</title>
+  <meta name="description" content="A private self-love journal, plus crisis lines and support resources for Grand Canyon University students.">
+  <meta name="theme-color" content="#1a2a2a">
+  <meta name="color-scheme" content="dark light">
+  <script>/* set theme before paint to avoid a flash */(function(){var t;try{t=localStorage.getItem('sw-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f4eee4':'#1a2a2a'})();</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026-12-08d">
+  <style>
+    .prompt-head { display: flex; align-items: flex-start; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; margin-bottom: .8rem; }
+    .prompt-text { font-family: var(--serif); font-size: clamp(1.5rem, 3.4vw, 1.9rem); font-style: italic; color: #f5ede2; line-height: 1.3; flex: 1; min-width: 220px; }
+    .prompt-text i { color: var(--gold-bright); font-size: .8em; margin-right: .4rem; }
+    .prompt-verse { font-size: .95rem; color: var(--gold); margin: 1.4rem 0 0; padding-top: 1.1rem; border-top: 1px solid rgba(220,200,170,0.15); }
+    .prompt-verse span:first-of-type { font-family: var(--serif); font-style: italic; font-size: 1.1rem; }
+    .prompt-verse .vref { color: var(--gold-deep); font-weight: 600; margin-left: .3rem; }
+    select {
+      width: 100%; padding: .75rem 1rem; border-radius: 16px; margin-bottom: 1rem;
+      background: rgba(30,45,40,0.85); color: #f0e7db; border: 1px solid rgba(210,190,160,0.4);
+      font-family: var(--sans); font-size: 1.05rem; min-height: 48px;
+    }
+    .label-sm { font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: .4rem 0 .5rem; display: block; }
+    .chip.sm { min-height: 44px; padding: .35rem .85rem; font-size: .9rem; }
+    .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    textarea {
+      width: 100%; border-radius: 20px; border: 1px solid #8a7f6c; padding: 1.2rem; font-size: 1.05rem; line-height: 1.7;
+      resize: vertical; background: rgba(30,45,40,0.85); color: #f0e7db; min-height: 170px; outline: none; transition: .2s;
+      font-family: var(--sans); margin-top: 1rem;
+    }
+    textarea:focus { border-color: #d4c2a8; box-shadow: 0 0 0 4px rgba(180,160,120,0.3); }
+    .write-foot { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between; margin-top: 1rem; }
+    .meta { color: var(--text-muted); font-size: .88rem; }
+    .meta.warn { color: #f2b8a0; }
+
+    .saved-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .saved-header h3 { margin: 0; }
+    .saved-tools { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .entry-search { width: 100%; padding: .7rem 1rem; border-radius: 999px; border: 1px solid rgba(210,190,160,0.35); background: rgba(30,45,40,0.85); color: #f0e7db; font-family: var(--sans); font-size: 1.05rem; margin-bottom: 1rem; }
+    .entry-item { background: rgba(50,70,60,0.6); border-radius: 18px; padding: 1.1rem 1.3rem; margin-bottom: 1rem; border-left: 5px solid var(--accent, var(--gold-deep)); word-break: break-word; animation: fadeIn .35s ease both; }
+    .entry-header { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-bottom: .4rem; }
+    .entry-date { font-size: .85rem; color: var(--gold); font-weight: 600; }
+    .entry-mood { font-size: .85rem; color: var(--text-soft); margin-left: .5rem; }
+    .entry-prompt { font-family: var(--serif); font-style: italic; font-size: 1.1rem; color: #a8c4b8; margin-bottom: .35rem; }
+    .entry-text { white-space: pre-wrap; color: #f2e8dc; }
+    .empty-state { text-align: center; padding: 1.5rem; color: var(--text-soft); }
+    .empty-state .e-ico { font-size: 2.4rem; display: block; margin-bottom: .4rem; }
+    .privacy { display: flex; gap: .6rem; align-items: flex-start; font-size: .88rem; color: var(--text-muted); margin-top: 1rem; }
+
+    .urgent {
+      background: linear-gradient(135deg, rgba(120,60,60,0.55), rgba(60,45,45,0.6));
+      border: 1px solid rgba(240,170,150,0.45); border-radius: var(--radius); padding: 1.8rem; margin: 1rem 0 1.8rem;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6);
+    }
+    .urgent h2 { margin-bottom: .4rem; }
+    .urgent p { color: #f3e2da; }
+    .big-actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.2rem; }
+    .big-actions .btn { font-size: 1.05rem; padding: 1rem 1.5rem; }
+    .btn.red { background: linear-gradient(135deg, #d98b7a, #b5604f); color: #fff; border-color: #f2b8a8; }
+    .btn.red i { color: #fff; }
+
+    .res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 1.3rem; }
+    .res h3 { font-size: 1.5rem; }
+    .res .how { font-weight: 700; color: var(--gold-bright); margin: .3rem 0 .6rem; font-size: 1.05rem; }
+    .res .btn { margin-top: 1rem; }
+    .note { margin-top: 2rem; }
+    .note ul { margin: .6rem 0 0 1.2rem; color: var(--text-soft); }
+    .note li { margin-bottom: .4rem; }
+
+    .thought-section { margin-top: 2.2rem; }
+    .thought-section > h2, .help-head h2 { display: flex; align-items: center; gap: .6rem; margin: 0; }
+    .thought-section > h2 i, .help-head h2 i { color: var(--gold); font-size: .8em; }
+    .thought-section > h2 { margin-bottom: 1rem; }
+    .help-head { display: flex; align-items: center; justify-content: space-between; gap: .8rem 1rem; flex-wrap: wrap; margin-bottom: .6rem; }
+    .section-switch a.to-help { color: #f6c9bd; }
+    .section-switch a.to-help i { color: #f2a28f; }
+    html[data-theme="light"] .section-switch a.to-help { color: #8f3a2b; }
+    html[data-theme="light"] .section-switch a.to-help i { color: #b5604f; }
+    .section-switch a { background: rgba(255,245,230,0.06); }
+    html[data-theme="light"] .section-switch a { background: rgba(255,255,255,0.7); }
+    .help-intro { color: var(--text-soft); max-width: 760px; margin-bottom: 1rem; }
+    .sub-title { font-size: 1.5rem; margin: 2rem 0 .8rem; display: flex; align-items: center; gap: .5rem; }
+    .res .where { color: var(--text-muted); font-size: .92rem; margin-top: .5rem; }
+    .res .where i { color: var(--gold); width: 1.1em; }
+    .res .btn-row { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+    .res .btn-row .btn { margin-top: 0; }
+    .res.gcu { border-top: 4px solid var(--gold-deep); }
+    .independent-note { display: flex; gap: .6rem; align-items: flex-start; font-size: .88rem; color: var(--text-muted); margin-top: 1.4rem; }
+  </style>
+</head>
+<body>
+<header id="site-nav"></header>
+
+<main class="main-content" id="main">
+  <h1><i class="fas fa-cloud" aria-hidden="true"></i> Thoughts</h1>
+  <p class="subhead">A private place to write it out, and real people to talk to when writing isn't enough.</p>
+
+  <nav class="section-switch" aria-label="Jump to">
+    <a href="#journal"><i class="fas fa-feather" aria-hidden="true"></i> Journal</a>
+    <a href="#help" class="to-help"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Get help</a>
+  </nav>
+
+  <section class="thought-section" id="journal" aria-labelledby="journalTitle">
+    <h2 id="journalTitle"><i class="fas fa-heart" aria-hidden="true"></i> Self-love journal</h2>
+  <section class="wellness-card" aria-labelledby="currentPrompt">
+    <div class="prompt-head">
+      <div class="prompt-text" id="currentPrompt"></div>
+      <button type="button" class="btn small" id="shuffleBtn"><i class="fas fa-dice" aria-hidden="true"></i> New prompt</button>
+    </div>
+    <label class="label-sm" for="promptSelect">Or choose a prompt</label>
+    <select id="promptSelect"></select>
+
+    <label for="journalInput" class="visually-hidden">Your reflection</label>
+    <textarea id="journalInput" placeholder="Write anything that comes to mind… there is no wrong answer." style="margin-top:0"></textarea>
+
+    <span class="label-sm" style="margin-top:1.1rem">How are you feeling? (optional)</span>
+    <div class="chip-row" id="moodTags" role="group" aria-label="Tag a feeling"></div>
+
+    <div class="write-foot">
+      <span class="meta" id="saveStatus" aria-live="polite">Your draft saves automatically.</span>
+      <button id="saveEntryBtn" class="btn gold"><i class="fas fa-bookmark" aria-hidden="true"></i> Save entry</button>
+    </div>
+    <div class="prompt-verse">
+      <i class="fas fa-book" aria-hidden="true" style="margin-right:4px;"></i>
+      <span id="promptVerseText"></span><span class="vref" id="promptVerseRef"></span>
+    </div>
+  </section>
+
+  <section class="wellness-card" style="margin-top:1.6rem" aria-labelledby="savedTitle">
+    <div class="saved-header">
+      <h3 id="savedTitle"><i class="fas fa-book-bookmark" aria-hidden="true"></i> Your saved reflections</h3>
+      <div class="saved-tools">
+        <button type="button" id="exportBtn" class="btn small ghost" style="display:none"><i class="fas fa-download" aria-hidden="true"></i> Download</button>
+        <button type="button" id="clearAllBtn" class="btn small ghost" style="display:none"><i class="far fa-trash-alt" aria-hidden="true"></i> Clear all</button>
+      </div>
+    </div>
+    <input type="search" class="entry-search" id="entrySearch" placeholder="Search your reflections…" aria-label="Search your reflections" style="display:none">
+    <div id="backupReminder" class="backup-reminder" role="note" style="display:none">
+      <p><i class="fas fa-floppy-disk" aria-hidden="true"></i> <strong>Back up your journal.</strong> <span id="backupText">Your entries live only in this browser. Clearing browser data or switching devices erases them.</span></p>
+      <button type="button" id="backupBtn" class="btn small gold"><i class="fas fa-download" aria-hidden="true"></i> Download a copy</button>
+    </div>
+    <div id="entriesContainer"></div>
+    <p class="privacy"><i class="fas fa-lock" aria-hidden="true" style="margin-top:.25rem"></i>
+      Entries are stored only in this browser — never sent anywhere. Clearing your browser data deletes them, so use Download to keep a copy.</p>
+  </section>
+  </section>
+
+  <section class="thought-section" id="help" aria-labelledby="helpTitle">
+    <div class="help-head">
+      <h2 id="helpTitle"><i class="fas fa-hand-holding-heart" aria-hidden="true"></i> Get help</h2>
+      <a href="#journal" class="btn small"><i class="fas fa-arrow-up" aria-hidden="true"></i> Back to journal</a>
+    </div>
+    <p class="help-intro">You don't have to carry this alone. Reaching out is a brave and strong thing to do, and help at GCU and beyond is free and confidential.</p>
+
+    <section class="urgent" aria-labelledby="urgentTitle">
+      <h3 id="urgentTitle" style="font-size:1.6rem">If you are in crisis or thinking about suicide</h3>
+      <p>Call or text <strong>988</strong> (Suicide &amp; Crisis Lifeline) to talk with a trained counselor right now. If you are in immediate danger, call <strong>911</strong>. On or near campus, <strong>GCU Public Safety</strong> answers 24/7 and can send someone to check on you or a friend.</p>
+      <div class="big-actions">
+        <a class="btn red" href="tel:988"><i class="fas fa-phone" aria-hidden="true"></i> Call 988</a>
+        <a class="btn red" href="sms:988"><i class="fas fa-comment" aria-hidden="true"></i> Text 988</a>
+        <a class="btn" href="tel:6026398100"><i class="fas fa-shield-halved" aria-hidden="true"></i> GCU Public Safety</a>
+        <a class="btn" href="tel:911"><i class="fas fa-truck-medical" aria-hidden="true"></i> Call 911</a>
+      </div>
+    </section>
+
+    <h3 class="sub-title"><i class="fas fa-building-columns" aria-hidden="true" style="color:var(--gold)"></i> Help at GCU</h3>
+    <div class="res-grid">
+      <article class="wellness-card res gcu">
+        <h3>🧠 Office of Student Care</h3>
+        <p class="how">Free counseling · 602-639-7007</p>
+        <p>Short-term individual, group, and crisis counseling with licensed therapists, free for traditional full-time, on-campus students. Start by stopping by to fill out paperwork.</p>
+        <p class="where"><i class="fas fa-location-dot" aria-hidden="true"></i> Building 26, 2nd floor<br><i class="far fa-clock" aria-hidden="true"></i> Mon–Fri, 8 am–5 pm (closed noon–1 pm)</p>
+        <div class="btn-row">
+          <a class="btn small" href="tel:6026397007"><i class="fas fa-phone" aria-hidden="true"></i> Call</a>
+          <a class="btn small ghost" href="https://students.gcu.edu/student-affairs/office-of-student-care" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Website</a>
+        </div>
+      </article>
+      <article class="wellness-card res gcu">
+        <h3>🛡️ GCU Public Safety</h3>
+        <p class="how">24/7 · 602-639-8100</p>
+        <p>Call any time, day or night: after-hours crises, wellness checks for a friend, or a safety escort across campus.</p>
+        <p class="where"><i class="fas fa-location-dot" aria-hidden="true"></i> Grove Garage, Building 80</p>
+        <div class="btn-row">
+          <a class="btn small" href="tel:6026398100"><i class="fas fa-phone" aria-hidden="true"></i> Call</a>
+          <a class="btn small ghost" href="https://emergency.gcu.edu/resources/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Website</a>
+        </div>
+      </article>
+      <article class="wellness-card res gcu">
+        <h3>🙏 Spiritual Life &amp; Pastoral Office</h3>
+        <p class="how">Prayer and biblical guidance</p>
+        <p>Talk with someone from a faith perspective, send a prayer request, or find quiet time in the Prayer Chapel. Your floor's Life Leader is also someone you can talk to.</p>
+        <p class="where"><i class="fas fa-location-dot" aria-hidden="true"></i> Building 26, 1st floor · Prayer Chapel connected to Building 6</p>
+        <div class="btn-row">
+          <a class="btn small ghost" href="https://spirituallife.gcu.edu/updates/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Website</a>
+        </div>
+      </article>
+      <article class="wellness-card res gcu">
+        <h3>🩺 Canyon Health &amp; Wellness Clinic</h3>
+        <p class="how">Medical care · 602-639-6215</p>
+        <p>Can't sleep, can't eat, feeling sick from stress? The campus clinic takes walk-ins. After hours and weekends, a nurse advice line is available at 877-602-7217.</p>
+        <p class="where"><i class="fas fa-location-dot" aria-hidden="true"></i> Papago Apartments, Building 47<br><i class="far fa-clock" aria-hidden="true"></i> Mon–Fri, 7:45 am–5:30 pm</p>
+        <div class="btn-row">
+          <a class="btn small" href="tel:6026396215"><i class="fas fa-phone" aria-hidden="true"></i> Call</a>
+          <a class="btn small ghost" href="https://campushealth.gcu.edu/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Website</a>
+        </div>
+      </article>
+      <article class="wellness-card res gcu">
+        <h3>🏠 Your RA or Life Leader</h3>
+        <p class="how">Right down the hall</p>
+        <p>If you live on campus, your RA or Life Leader can listen and connect you with your Residence Director or Student Care. You don't need the perfect words. "I'm not okay" is enough.</p>
+      </article>
+      <article class="wellness-card res gcu">
+        <h3>⚖️ Harassment or assault</h3>
+        <p class="how">Title IX Office · 602-639-5900</p>
+        <p>If you've experienced sexual harassment, assault, or discrimination, GCU's Title IX Office can explain your options and support you. You can also report online.</p>
+        <div class="btn-row">
+          <a class="btn small" href="tel:6026395900"><i class="fas fa-phone" aria-hidden="true"></i> Call</a>
+          <a class="btn small ghost" href="https://www.gcu.edu/academics/academic-policies/title-ix.php" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Website</a>
+        </div>
+      </article>
+      <article class="wellness-card res gcu">
+        <h3>💻 Online or part-time student?</h3>
+        <p class="how">Help is still here for you</p>
+        <p>Student Care counseling is for full-time campus students, but its website lists off-campus counselors you can reach out to. In a crisis, call or text 988 or 911 wherever you are.</p>
+        <div class="btn-row">
+          <a class="btn small ghost" href="https://students.gcu.edu/student-affairs/office-of-student-care" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Find a counselor</a>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="sub-title"><i class="fas fa-phone-volume" aria-hidden="true" style="color:var(--gold)"></i> 24/7 support lines</h3>
+    <div class="res-grid">
+      <article class="wellness-card res">
+        <h3>💬 Crisis Text Line</h3>
+        <p class="how">Text HOME to 741741</p>
+        <p>Prefer texting? A trained crisis counselor will text back, 24/7.</p>
+        <a class="btn small" href="sms:741741?&body=HOME"><i class="fas fa-message" aria-hidden="true"></i> Text now</a>
+      </article>
+      <article class="wellness-card res">
+        <h3>🌵 Arizona lines</h3>
+        <p class="how">EMPACT: 480-736-4950</p>
+        <p>EMPACT is a 24/7 suicide prevention line. If you just need to talk and it isn't an emergency, the Warm Line connects you with peer specialists at 602-347-1100.</p>
+        <div class="btn-row">
+          <a class="btn small" href="tel:4807364950"><i class="fas fa-phone" aria-hidden="true"></i> EMPACT</a>
+          <a class="btn small ghost" href="tel:6023471100"><i class="fas fa-phone" aria-hidden="true"></i> Warm Line</a>
+        </div>
+      </article>
+      <article class="wellness-card res">
+        <h3>🌈 The Trevor Project</h3>
+        <p class="how">Call 1-866-488-7386</p>
+        <p>24/7 crisis support for LGBTQ+ young people, by phone, text, or chat.</p>
+        <a class="btn small" href="https://www.thetrevorproject.org/get-help/" target="_blank" rel="noopener"><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i> Get help</a>
+      </article>
+      <article class="wellness-card res">
+        <h3>🧭 SAMHSA National Helpline</h3>
+        <p class="how">Call 1-800-662-4357</p>
+        <p>Free, confidential treatment referrals for mental health and substance use, 24/7.</p>
+        <a class="btn small" href="tel:18006624357"><i class="fas fa-phone" aria-hidden="true"></i> Call</a>
+      </article>
+      <article class="wellness-card res">
+        <h3>🌍 International student?</h3>
+        <p class="how">Help from home, too</p>
+        <p>In the US, 988 works for everyone. Find A Helpline lists free, confidential support in many other countries.</p>
+        <a class="btn small" href="https://findahelpline.com/" target="_blank" rel="noopener"><i class="fas fa-globe" aria-hidden="true"></i> Find a helpline</a>
+      </article>
+    </div>
+
+    <section class="wellness-card note">
+      <h3>Worried about a friend?</h3>
+      <ul>
+        <li>Ask directly and kindly: "Are you thinking about hurting yourself?" Asking does not put the idea in their head.</li>
+        <li>Listen without judging, and stay with them if they are in danger.</li>
+        <li>Help them call or text 988. If you're on campus and worried for their safety, call GCU Public Safety at <a href="tel:6026398100">602-639-8100</a> for a wellness check, or 911 in an emergency.</li>
+        <li>Let your RA, Life Leader, or Student Care know, so your friend isn't carrying this alone, and neither are you.</li>
+      </ul>
+    </section>
+
+    <p class="independent-note"><i class="fas fa-circle-info" aria-hidden="true" style="margin-top:.25rem"></i>
+      <span>Student Wellness Source is an independent student project, not run by Grand Canyon University. GCU contact details were taken from GCU's websites in December 2026. Hours and numbers can change, so check the linked GCU pages for the latest.</span></p>
+
+    <div class="verse-display" style="margin-top:2rem">
+      <span class="verse-text">“The Lord is close to the brokenhearted and saves those who are crushed in spirit.”</span>
+      <span class="verse-ref">— Psalm 34:18</span>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="verses-data.js?v=2026-12-08d"></script>
+<script src="app.js?v=2026-12-08d"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const U = window.wellnessUtils;
+    const KEY = 'wellnessJournalEntries';
+    const DRAFT_KEY = 'wellnessJournalDraft';
+
+    const prompts = [
+      { text: "Today, I am proud of...", mood: 'grateful' },
+      { text: "Something I'm anxious about that I can hand to God...", mood: 'anxious' },
+      { text: "A hard feeling I'm carrying right now...", mood: 'sad' },
+      { text: "Someone or something that made me feel loved...", mood: 'loved' },
+      { text: "A small hope I'm holding onto...", mood: 'hopeful' },
+      { text: "A way I showed myself kindness today...", mood: 'loved' },
+      { text: "A loss or grief I need to sit with...", mood: 'grieving' },
+      { text: "A place where I feel weak, and what I need...", mood: 'weak' },
+      { text: "Something I can let go of tonight...", mood: 'tired' },
+      { text: "A fear I want to bring into the light...", mood: 'fearful' },
+      { text: "A moment of loneliness, and who I can reach out to...", mood: 'lonely' },
+      { text: "Three small things that went right this week...", mood: 'grateful' },
+      { text: "What I would tell a friend who felt the way I feel...", mood: 'loved' },
+      { text: "One thing I can do tomorrow to take care of myself...", mood: 'hopeful' },
+      { text: "Something that made me angry, and what I need to let go of...", mood: 'angry' },
+      { text: "What made me smile today, and why it mattered...", mood: 'happy' }
+    ];
+
+    const promptEl = document.getElementById('currentPrompt');
+    const select = document.getElementById('promptSelect');
+    const input = document.getElementById('journalInput');
+    const status = document.getElementById('saveStatus');
+    const entriesContainer = document.getElementById('entriesContainer');
+    const clearAllBtn = document.getElementById('clearAllBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const searchEl = document.getElementById('entrySearch');
+
+    let current = 0, moodTag = null;
+
+    prompts.forEach((p, i) => {
+      const o = document.createElement('option');
+      o.value = i; o.textContent = p.text;
+      select.appendChild(o);
+    });
+
+    function selectPrompt(i) {
+      current = i;
+      const p = prompts[i];
+      promptEl.innerHTML = '<i class="fas fa-lightbulb" aria-hidden="true"></i>' + U.escapeHtml(p.text);
+      promptEl.classList.remove('fade-swap'); void promptEl.offsetWidth; promptEl.classList.add('fade-swap');
+      select.value = i;
+      const v = U.getVerseByMood(p.mood);
+      if (v) {
+        document.getElementById('promptVerseText').textContent = v.text;
+        document.getElementById('promptVerseRef').textContent = '— ' + v.ref;
+      }
+    }
+    select.addEventListener('change', () => selectPrompt(Number(select.value)));
+    document.getElementById('shuffleBtn').addEventListener('click', () => {
+      let n; do { n = Math.floor(Math.random() * prompts.length); } while (n === current && prompts.length > 1);
+      selectPrompt(n);
+    });
+
+    // mood tags
+    const tags = document.getElementById('moodTags');
+    function drawTags() {
+      tags.innerHTML = '';
+      Object.keys(U.moods).forEach(k => {
+        const m = U.moods[k];
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip sm';
+        b.style.setProperty('--accent', m.accent);
+        b.setAttribute('aria-pressed', moodTag === k ? 'true' : 'false');
+        b.innerHTML = '<span aria-hidden="true">' + m.emoji + '</span> ' + m.label;
+        b.addEventListener('click', () => { moodTag = moodTag === k ? null : k; drawTags(); });
+        tags.appendChild(b);
+      });
+    }
+
+    // draft autosave
+    input.value = localStorage.getItem(DRAFT_KEY) || '';
+    let draftTimer;
+    input.addEventListener('input', () => {
+      clearTimeout(draftTimer);
+      draftTimer = setTimeout(() => {
+        try { localStorage.setItem(DRAFT_KEY, input.value); } catch (e) {}
+        const words = input.value.trim() ? input.value.trim().split(/\s+/).length : 0;
+        status.className = 'meta';
+        status.textContent = words ? words + ' word' + (words > 1 ? 's' : '') + ' · draft saved' : 'Your draft saves automatically.';
+      }, 400);
+    });
+
+    function getEntries() { const e = U.readStore(KEY, []); return Array.isArray(e) ? e : []; }
+
+    function loadEntries() {
+      const entries = getEntries();
+      const has = entries.length > 0;
+      clearAllBtn.style.display = exportBtn.style.display = has ? 'inline-flex' : 'none';
+      updateBackupReminder(has);
+      searchEl.style.display = entries.length > 3 ? 'block' : 'none';
+      if (!has) {
+        entriesContainer.innerHTML = '<div class="empty-state"><span class="e-ico" aria-hidden="true">🌱</span>No entries yet. Your first reflection will appear here.</div>';
+        return;
+      }
+      const q = searchEl.value.trim().toLowerCase();
+      const shown = entries.map((e, i) => ({ e, i }))
+        .filter(x => !q || ((x.e.text || '') + ' ' + (x.e.prompt || '')).toLowerCase().includes(q));
+      if (!shown.length) { entriesContainer.innerHTML = '<div class="empty-state">No reflections match that search.</div>'; return; }
+      entriesContainer.innerHTML = shown.map(({ e, i }) => {
+        const m = e.mood && U.moods[e.mood];
+        return '<article class="entry-item"' + (m ? ' style="--accent:' + m.accent + '"' : '') + '>' +
+          '<div class="entry-header"><div><span class="entry-date"><i class="far fa-calendar" aria-hidden="true"></i> ' + U.escapeHtml(e.date) + '</span>' +
+          (m ? '<span class="entry-mood">' + m.emoji + ' ' + m.label + '</span>' : '') + '</div>' +
+          '<button type="button" class="icon-btn delete-entry-btn" data-index="' + i + '" aria-label="Delete entry" title="Delete"><i class="far fa-trash-alt"></i></button></div>' +
+          (e.prompt ? '<div class="entry-prompt">' + U.escapeHtml(e.prompt) + '</div>' : '') +
+          '<div class="entry-text">' + U.escapeHtml(e.text) + '</div></article>';
+      }).join('');
+    }
+
+    function saveEntry() {
+      const text = input.value.trim();
+      if (!text) {
+        status.className = 'meta warn';
+        status.textContent = 'Write something first — even one sentence counts 💭';
+        input.focus();
+        return;
+      }
+      let entries = getEntries();
+      const dateStr = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+      entries.unshift({ text, date: dateStr, prompt: prompts[current].text, mood: moodTag || undefined });
+      if (entries.length > 200) entries = entries.slice(0, 200);
+      if (!U.writeStore(KEY, entries)) { status.className = 'meta warn'; status.textContent = 'Could not save — your browser storage may be full.'; return; }
+      input.value = '';
+      try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+      moodTag = null; drawTags();
+      status.className = 'meta'; status.textContent = 'Your draft saves automatically.';
+      U.toast('Saved 🤍 Be proud of yourself for showing up.');
+      loadEntries();
+    }
+
+    entriesContainer.addEventListener('click', e => {
+      const btn = e.target.closest('.delete-entry-btn');
+      if (!btn) return;
+      const index = Number(btn.dataset.index);
+      if (Number.isNaN(index) || !confirm('Delete this reflection?')) return;
+      const entries = getEntries();
+      entries.splice(index, 1);
+      U.writeStore(KEY, entries);
+      loadEntries();
+    });
+
+    clearAllBtn.addEventListener('click', () => {
+      if (!confirm('Delete all saved reflections? This cannot be undone. Tip: use Download first to keep a copy.')) return;
+      localStorage.removeItem(KEY);
+      loadEntries();
+    });
+
+    const BACKUP_KEY = 'journalLastBackup';
+    const backupReminder = document.getElementById('backupReminder');
+    function updateBackupReminder(has) {
+      const last = U.readStore(BACKUP_KEY, null);
+      const days = last ? (Date.now() - last) / 86400000 : Infinity;
+      backupReminder.style.display = has && days >= 7 ? 'flex' : 'none';
+      if (last && days >= 7) {
+        document.getElementById('backupText').textContent =
+          'Your last backup was ' + Math.floor(days) + ' days ago. Entries live only in this browser, so download a fresh copy now and then.';
+      }
+    }
+    document.getElementById('backupBtn').addEventListener('click', () => exportBtn.click());
+
+    exportBtn.addEventListener('click', () => {
+      const entries = getEntries();
+      const body = entries.map(e =>
+        e.date + (e.mood && U.moods[e.mood] ? '  ·  ' + U.moods[e.mood].label : '') + '\n' +
+        (e.prompt ? e.prompt + '\n' : '') + '\n' + e.text + '\n').join('\n————————————\n\n');
+      const blob = new Blob(['My Self-Love Journal\n\n' + body], { type: 'text/plain' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'my-journal-' + U.todayKey() + '.txt';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      U.writeStore(BACKUP_KEY, Date.now());
+      updateBackupReminder(true);
+      U.toast && U.toast('Backup downloaded. Keep it somewhere safe.');
+    });
+
+    searchEl.addEventListener('input', loadEntries);
+    document.getElementById('saveEntryBtn').addEventListener('click', saveEntry);
+    input.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') saveEntry(); });
+
+    const startPrompt = Number(new URLSearchParams(location.search).get('prompt'));
+    selectPrompt(startPrompt >= 0 && startPrompt < prompts.length ? startPrompt : 0);
+    drawTags();
+    loadEntries();
+  });
+</script>
+</body>
+</html>

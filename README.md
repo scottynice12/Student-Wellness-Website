@@ -12,8 +12,9 @@ Welcome to the Student Wellness Source! This is a gentle, Scripture-rooted web a
 *   **🕊️ Be Still:** One page for calming down, with quick links to jump between its two parts:
     *   **Breathe:** A Breathing Buddy with four patterns (Calm 4-4-4, Box, Sleepy 4-7-8, Slow 5-5), 1/3/5-minute sessions, start/pause, and a progress bar. Plus an interactive 5-4-3-2-1 grounding exercise.
     *   **Verses:** Filter verses by feeling (including angry and happy), search by word or reference, and save favorites with ♡ to a "Saved" tab.
-*   **💗 Self-Love Journal:** 16 prompts (pick one or tap "New prompt"), optional mood tags, draft autosave, search, and a Download button to keep a copy of your entries.
-*   **🆘 Get Help page:** Call or text 988, Crisis Text Line, The Trevor Project, SAMHSA, campus counseling, Find A Helpline, and tips for helping a friend. Crisis numbers are also in every page footer.
+*   **💭 Thoughts:** One page with quick links to its two parts, plus a "Back to journal" button:
+    *   **Self-love journal:** 16 prompts (pick one or tap "New prompt"), optional mood tags, draft autosave, search, and a Download button to keep a copy of your entries.
+    *   **Get help:** Crisis options first (988, 911, GCU Public Safety), then help at Grand Canyon University (Office of Student Care counseling, Public Safety, Spiritual Life, the campus health clinic, RAs and Life Leaders, Title IX, and options for online students), then 24/7 support lines including Arizona's EMPACT and Warm Line. The 🆘 Get help tab in the menu jumps straight here, and crisis numbers are also in every page's footer.
 *   **🌱 Get Involved page:** Share anonymous feedback, or apply to be a coding contributor or advisor (links to Google Forms).
 *   **🌗 Light and dark mode:** Tap the sun/moon button in the top bar. The site follows your device setting until you pick one, then remembers your choice.
 *   **📱 Mobile friendly:** A bottom tab bar on phones, large tap targets, and support for reduced motion.

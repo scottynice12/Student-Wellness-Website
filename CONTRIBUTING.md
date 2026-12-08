@@ -26,7 +26,7 @@ Thank you for wanting to help! Student Wellness Source is a free, private, faith
 
 ### Helpful things to tell us
 
-- Which page you were on (Home, Be Still, Journal, Join in, or Get Help)
+- Which page you were on (Home, Be Still, Thoughts, Join in, or Get help)
 - Whether you were on a phone or a computer
 - What you were trying to do, and what happened
 - How the site made you feel. Was it calming? Confusing? Encouraging?
@@ -59,9 +59,8 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 | `index.html` | Home: verse of the day, mood check-ins, "Your week" |
 | `be-still.html` | Be Still: Breathing Buddy, 5-4-3-2-1 grounding, and the verse library |
 | `verses-data.js` | The verse list |
-| `relax.html` / `verses.html` | Redirects only, so old links still work. Don't add content here. |
-| `self-love.html` | Self-Love Journal |
-| `help.html` | Crisis and support resources |
+| `relax.html` / `verses.html` / `self-love.html` / `help.html` | Redirects only, so old links still work. Don't add content here. |
+| `thoughts.html` | Thoughts: Self-Love Journal (`#journal`) and Get help, crisis and GCU support resources (`#help`) |
 | `get-involved.html` | Feedback and team application links |
 | `app.js` | Shared helpers, moods, navigation, light/dark theme, and footer for every page |
 | `styles.css` | Shared styles |
@@ -71,14 +70,14 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 1. Create a branch from `main` (for example `git checkout -b add-dark-mode`). You can't push to `main` directly.
 2. Keep each pull request focused on one thing.
 3. Test on a desktop browser **and** at phone size (dev tools → device toolbar), in **both light and dark mode**.
-4. If you change `app.js`, `verses-data.js`, or `styles.css`, update the `?v=` version on their links in all five page files (`index`, `be-still`, `self-love`, `get-involved`, `help`) so browsers load the new files.
+4. If you change `app.js`, `verses-data.js`, or `styles.css`, update the `?v=` version on their links in all four page files (`index`, `be-still`, `thoughts`, `get-involved`) so browsers load the new files.
 5. Open a pull request to `main` with a short description and a screenshot for anything visual.
 6. **The maintainer reviews and approves every pull request before it goes live.**
 
 ### Project principles
 
 - **🔒 Privacy first.** No accounts, tracking, cookies, or servers. Everything users write stays in their browser (`localStorage`).
-- **🆘 Crisis content is handled carefully.** Never remove the crisis links from the footer. Changes to `help.html` or crisis numbers need extra care.
+- **🆘 Crisis content is handled carefully.** Never remove the crisis links from the footer. Changes to the Get help section of `thoughts.html` or any crisis number need extra care. GCU numbers must come from an official gcu.edu page.
 - **🩺 We are not therapy.** No diagnosing, medical advice, or presenting the site as a replacement for professional care.
 - **📖 Scripture accuracy.** Quote verses accurately, with the reference.
 - **🧱 Keep it simple.** Plain HTML/CSS/JS with no frameworks or build steps.
@@ -92,7 +91,7 @@ Licensed counselors, chaplains, pastors, and campus ministry leaders can help by
 ## Please keep in mind
 
 - **🔒 Don't share private information** in issues. Issues are public. Never post your journal entries, personal struggles, or anyone's contact details.
-- **🆘 This is not a place to ask for help in a crisis.** If you are struggling or thinking about suicide, call or text **988** (US), text **HOME to 741741**, or call **911** if you are in immediate danger. More resources are on the [Get Help page](https://studentwellness.devs.li/help.html).
+- **🆘 This is not a place to ask for help in a crisis.** If you are struggling or thinking about suicide, call or text **988** (US), text **HOME to 741741**, or call **911** if you are in immediate danger. More resources are on the [Get Help page](https://studentwellness.devs.li/thoughts.html#help).
 - **💛 Be kind.** Honest feedback is welcome. Disrespect is not.
 
 ## Who decides what changes
