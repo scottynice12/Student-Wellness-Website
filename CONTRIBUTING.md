@@ -62,8 +62,8 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 | `relax.html` / `verses.html` / `self-love.html` / `help.html` | Redirects only, so old links still work. Don't add content here. |
 | `thoughts.html` | Thoughts: Self-Love Journal (`#journal`) and Get help, crisis and GCU support resources (`#help`) |
 | `get-involved.html` | Feedback and team application links |
-| `time-capsule.html` / `time-capsule.js` | Memory Time Capsule page and its front-end logic |
-| `time_capsule.py` | Time Capsule API (Python/FastAPI + SQLite). See the README for running it locally. |
+| `time-capsule.html` / `time-capsule.js` | Memory Time Capsule page; saves memories and photos in the browser (IndexedDB) |
+| `time_capsule.py` | Optional Time Capsule API (Python/FastAPI + SQLite). Not used by the live site; see the README. |
 | `app.js` | Shared helpers, moods, navigation, light/dark theme, and footer for every page |
 | `styles.css` | Shared styles |
 
@@ -78,7 +78,7 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 
 ### Project principles
 
-- **🔒 Privacy first.** No accounts, tracking, cookies, or servers. Everything users write stays in their browser (`localStorage`).
+- **🔒 Privacy first.** No accounts, tracking, cookies, or servers. Everything users write stays in their browser (`localStorage`, and IndexedDB for Time Capsule photos).
 - **🆘 Crisis content is handled carefully.** Never remove the crisis links from the footer. Changes to the Get help section of `thoughts.html` or any crisis number need extra care. GCU numbers must come from an official gcu.edu page.
 - **🩺 We are not therapy.** No diagnosing, medical advice, or presenting the site as a replacement for professional care.
 - **📖 Scripture accuracy.** Quote verses accurately, with the reference.
