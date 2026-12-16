@@ -1,60 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Memory Time Capsule | Student Wellness</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Wellness Source — Memory Time Capsule</title>
+  <meta name="description" content="Write a school memory, add an optional photo, and seal it until a future date.">
+  <meta name="theme-color" content="#1a2a2a">
+  <meta name="color-scheme" content="dark light">
+  <script>/* set theme before paint to avoid a flash */(function(){var t;try{t=localStorage.getItem('sw-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.dataset.theme=t;var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=t==='light'?'#f4eee4':'#1a2a2a'})();</script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=2026-12-16a">
+  <style>
+    .capsule-section { margin: 2rem 0; }
+    .capsule-section > h2 { display: flex; align-items: center; gap: .6rem; }
+    .capsule-section > h2 i { color: var(--gold); font-size: .8em; }
+    .label-sm { font-size: .8rem; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 700; margin: 1rem 0 .5rem; display: block; }
+    .field-hint { color: var(--text-muted); font-size: .88rem; margin-top: .35rem; }
+    #capsule-form input[type="text"], #capsule-form input[type="datetime-local"], #capsule-form textarea {
+      width: 100%; border-radius: 16px; border: 1px solid #8a7f6c; padding: .8rem 1rem; font-size: 1.05rem;
+      background: rgba(30,45,40,0.85); color: #f0e7db; font-family: var(--sans); outline: none; transition: .2s;
+    }
+    #capsule-form textarea { min-height: 150px; line-height: 1.7; resize: vertical; }
+    #capsule-form input:focus, #capsule-form textarea:focus { border-color: #d4c2a8; box-shadow: 0 0 0 4px rgba(180,160,120,0.3); }
+    #capsule-form input[type="file"] { color: var(--text-soft); font-family: var(--sans); max-width: 100%; }
+    #capsule-preview { display: block; max-width: 260px; max-height: 220px; border-radius: 14px; margin-top: .8rem; object-fit: cover; }
+    #capsule-preview[hidden] { display: none; }
+    .form-foot { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-top: 1.4rem; }
+    #capsule-status { margin: 0; color: var(--text-soft); }
+    #capsule-status.error { color: #f2b8a0; }
+    #capsule-status.ok { color: var(--gold-bright); }
+    .form-note { display: flex; gap: .6rem; align-items: flex-start; font-size: .9rem; color: var(--text-muted); margin-top: 1.2rem; }
+    #capsule-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 1.2rem; }
+    .capsule-card h3 { display: flex; gap: .5rem; align-items: center; }
+    .capsule-card img { width: 100%; max-height: 260px; object-fit: cover; border-radius: 14px; margin: .6rem 0; }
+    .capsule-card .note { white-space: pre-wrap; }
+    .capsule-card .when { color: var(--text-muted); font-size: .88rem; }
+    .capsule-card .countdown { display: inline-block; font-weight: 700; color: var(--gold-bright); background: rgba(212,175,110,0.14); border: 1px solid rgba(212,175,110,0.4); border-radius: 999px; padding: .2rem .8rem; margin: .3rem 0 .5rem; }
+    .capsule-card.locked { opacity: .92; }
+    .empty-state { color: var(--text-muted); }
+    html[data-theme="light"] #capsule-form input[type="text"], html[data-theme="light"] #capsule-form input[type="datetime-local"], html[data-theme="light"] #capsule-form textarea {
+      background: #fffdf9; color: var(--text); border-color: rgba(120,100,70,0.38);
+    }
+    html[data-theme="light"] #capsule-status.error { color: #a44f3e; }
+    html[data-theme="light"] .capsule-card .countdown { color: var(--gold); }
+  </style>
 </head>
 <body>
-  <header>
-    <nav aria-label="Primary">
-      <a href="index.html">Home</a>
-      <a href="thoughts.html">Thoughts</a>
-      <a href="be-still.html">Be Still</a>
-      <a href="get-involved.html">Get Involved</a>
-      <a href="time-capsule.html" aria-current="page">Time Capsule</a>
-    </nav>
-  </header>
+<header id="site-nav"></header>
 
-  <main>
-    <section aria-labelledby="capsule-heading">
-      <h1 id="capsule-heading">Student Memory Time Capsule</h1>
-      <p>Save a school memory, note, and optional photo to unlock on a future date.</p>
+<main class="main-content" id="main">
+  <h1><i class="fas fa-hourglass-half" aria-hidden="true"></i> Memory Time Capsule</h1>
+  <p class="subhead">Save a school memory, a note, and an optional photo. It stays sealed until the date you choose.</p>
 
-      <form id="capsule-form">
-        <div>
-          <label for="capsule-title">Memory Title</label>
-          <input id="capsule-title" name="title" type="text" maxlength="120" required />
-        </div>
+  <section class="capsule-section" aria-labelledby="capsule-heading">
+    <h2 id="capsule-heading"><i class="fas fa-envelope" aria-hidden="true"></i> Seal a memory</h2>
+    <form id="capsule-form" class="wellness-card" novalidate>
+      <label class="label-sm" for="capsule-title">Memory title</label>
+      <input id="capsule-title" name="title" type="text" maxlength="120" required>
 
-        <div>
-          <label for="capsule-note">Your Note</label>
-          <textarea id="capsule-note" name="note" rows="4" maxlength="2000" required></textarea>
-        </div>
+      <label class="label-sm" for="capsule-note">Your note</label>
+      <textarea id="capsule-note" name="note" maxlength="2000" required placeholder="What do you want your future self to remember?"></textarea>
 
-        <div>
-          <label for="capsule-unlock-at">Unlock Date &amp; Time</label>
-          <input id="capsule-unlock-at" name="unlock_at" type="datetime-local" required />
-        </div>
+      <label class="label-sm" for="capsule-unlock-at">Unlock date &amp; time</label>
+      <input id="capsule-unlock-at" name="unlock_at" type="datetime-local" required>
 
-        <div>
-          <label for="capsule-photo">School Photo (JPG, PNG, or WebP, max 5 MB)</label>
-          <input id="capsule-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" />
-          <img id="capsule-preview" alt="Selected memory preview" hidden />
-        </div>
+      <label class="label-sm" for="capsule-photo">School photo (optional)</label>
+      <input id="capsule-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="capsule-photo-hint">
+      <p class="field-hint" id="capsule-photo-hint">JPG, PNG, or WebP, up to 5 MB.</p>
+      <img id="capsule-preview" alt="Preview of the selected photo" hidden>
 
-        <button type="submit">Seal Time Capsule</button>
+      <div class="form-foot">
+        <button type="submit" class="btn gold"><i class="fas fa-lock" aria-hidden="true"></i> Seal time capsule</button>
         <p id="capsule-status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
+      </div>
 
-    <section aria-labelledby="capsules-board-heading">
-      <h2 id="capsules-board-heading">Time Capsules</h2>
-      <div id="capsule-list" aria-live="polite"></div>
-    </section>
-  </main>
+      <p class="form-note"><i class="fas fa-circle-info" aria-hidden="true" style="margin-top:.25rem"></i>
+        Unlike the journal, time capsules are saved on our server, not in your browser. Titles show on the board right away, and notes and photos show to everyone once they unlock. Please don't include private details or photos of other people without their OK.</p>
+    </form>
+  </section>
 
-  <script src="time-capsule.js" defer></script>
+  <section class="capsule-section" aria-labelledby="capsules-board-heading">
+    <h2 id="capsules-board-heading"><i class="fas fa-box-archive" aria-hidden="true"></i> Time capsules</h2>
+    <div id="capsule-list" aria-live="polite"></div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script src="verses-data.js?v=2026-12-16a"></script>
+<script src="app.js?v=2026-12-16a"></script>
+<script src="time-capsule.js" defer></script>
 </body>
 </html>

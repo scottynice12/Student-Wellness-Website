@@ -26,7 +26,7 @@ Thank you for wanting to help! Student Wellness Source is a free, private, faith
 
 ### Helpful things to tell us
 
-- Which page you were on (Home, Be Still, Thoughts, Join in, or Get help)
+- Which page you were on (Home, Be Still, Thoughts, Join in, Time Capsule, or Get help)
 - Whether you were on a phone or a computer
 - What you were trying to do, and what happened
 - How the site made you feel. Was it calming? Confusing? Encouraging?
@@ -62,6 +62,8 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 | `relax.html` / `verses.html` / `self-love.html` / `help.html` | Redirects only, so old links still work. Don't add content here. |
 | `thoughts.html` | Thoughts: Self-Love Journal (`#journal`) and Get help, crisis and GCU support resources (`#help`) |
 | `get-involved.html` | Feedback and team application links |
+| `time-capsule.html` / `time-capsule.js` | Memory Time Capsule page and its front-end logic |
+| `time_capsule.py` | Time Capsule API (Python/FastAPI + SQLite). See the README for running it locally. |
 | `app.js` | Shared helpers, moods, navigation, light/dark theme, and footer for every page |
 | `styles.css` | Shared styles |
 
@@ -70,7 +72,7 @@ No build tools, no installs. It's plain HTML, CSS, and JavaScript.
 1. Create a branch from `main` (for example `git checkout -b add-dark-mode`). You can't push to `main` directly.
 2. Keep each pull request focused on one thing.
 3. Test on a desktop browser **and** at phone size (dev tools → device toolbar), in **both light and dark mode**.
-4. If you change `app.js`, `verses-data.js`, or `styles.css`, update the `?v=` version on their links in all four page files (`index`, `be-still`, `thoughts`, `get-involved`) so browsers load the new files.
+4. If you change `app.js`, `verses-data.js`, or `styles.css`, update the `?v=` version on their links in all five page files (`index`, `be-still`, `thoughts`, `get-involved`, `time-capsule`) so browsers load the new files.
 5. Open a pull request to `main` with a short description and a screenshot for anything visual.
 6. **The maintainer reviews and approves every pull request before it goes live.**
 

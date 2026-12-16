@@ -1,0 +1,5 @@
+# Time capsule back end (local data, never commit)
+.venv/
+__pycache__/
+*.db
+uploads/
