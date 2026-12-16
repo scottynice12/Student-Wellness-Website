@@ -172,6 +172,7 @@
     { href: 'be-still.html',  icon: '🕊️', label: 'Be Still' },
     { href: 'thoughts.html',  icon: '💭', label: 'Thoughts' },
     { href: 'get-involved.html', icon: '🌱', label: 'Join in' },
+    { href: 'time-capsule.html', icon: '⏳', label: 'Time Capsule', short: 'Capsule' },
     { href: 'thoughts.html#help', icon: '🆘', label: 'Get help', cls: 'help-link' }
   ];
 
@@ -188,7 +189,8 @@
             navItems.map(n => {
               const active = page === n.href || (page === '' && n.href === 'index.html');
               return '<a href="' + n.href + '" class="' + (n.cls || '') + (active ? ' active' : '') + '"' +
-                (active ? ' aria-current="page"' : '') + '><span class="nav-ico" aria-hidden="true">' + n.icon + '</span>' + n.label + '</a>';
+                (active ? ' aria-current="page"' : '') + '><span class="nav-ico" aria-hidden="true">' + n.icon + '</span>' +
+                (n.short ? '<span class="nav-long">' + n.label + '</span><span class="nav-short">' + n.short + '</span>' : n.label) + '</a>';
             }).join('') +
           '</div>' +
           '<button type="button" class="theme-toggle" id="themeToggle"></button>' +
