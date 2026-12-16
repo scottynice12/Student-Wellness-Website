@@ -1,12 +1,17 @@
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+import io
+import json
 import os
+import secrets
 from pathlib import Path
 import sqlite3
 from typing import Annotated
 from uuid import uuid4
+import zipfile
 
-from fastapi import APIRouter, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, FastAPI, File, Form, Header, HTTPException, UploadFile
+from fastapi.responses import Response
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
@@ -162,6 +167,46 @@ def list_capsules():
             }
         )
     return items
+
+
+@router.get("/health")
+def health():
+    return {"ok": True}
+
+
+@router.get("/admin/export")
+def export_capsules(x_admin_key: Annotated[str | None, Header()] = None):
+    """Download every capsule (locked ones too) and every photo as a zip.
+
+    Off unless CAPSULE_ADMIN_KEY is set. Send the key in the X-Admin-Key header.
+    """
+    admin_key = os.getenv("CAPSULE_ADMIN_KEY", "")
+    if not admin_key or not x_admin_key or not secrets.compare_digest(x_admin_key, admin_key):
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    with get_db() as conn:
+        rows = [
+            dict(row)
+            for row in conn.execute(
+                "SELECT id, note, image_path, unlock_at, created_at FROM capsules ORDER BY id"
+            ).fetchall()
+        ]
+
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.writestr("capsules.json", json.dumps(rows, indent=2))
+        for row in rows:
+            if row["image_path"]:
+                photo_path = UPLOAD_DIR / row["image_path"]
+                if photo_path.is_file():
+                    archive.write(photo_path, f"photos/{row['image_path']}")
+
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    return Response(
+        content=buffer.getvalue(),
+        media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="capsules-{stamp}.zip"'},
+    )
 
 
 @asynccontextmanager
