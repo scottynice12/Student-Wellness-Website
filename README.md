@@ -53,7 +53,7 @@ Students: your honest feedback is the most helpful thing right now, and no codin
 ### 🙌 Contributors
 
 *   **[@scottynice12](https://github.com/scottynice12)**: project maintainer; site design, Time Capsule page and Python API.
-*   **CJ Ficklen**: Time Capsule front end (`time-capsule.js`): photo validation and preview, capsule submission, locked/unlocked memory cards, and his own research into the feature.
+*   **CJ Ficklen**: Memory Time Capsule (`time-capsule.html`, `time-capsule.js`, `time_capsule.py`): built the front-end JavaScript (photo validation and preview, capsule submission, locked/unlocked memory cards) and did his own research into the feature.
 
 > This site offers encouragement and simple wellness tools. It is not a substitute for professional counseling, medical care, or emergency help. If you're struggling, call or text **988**.
 
