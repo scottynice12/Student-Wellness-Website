@@ -41,6 +41,36 @@ uvicorn time_capsule:app --reload   # API on http://127.0.0.1:8000 (docs at /doc
 
 It has `POST /capsules` (note, unlock date, optional photo), `GET /capsules` (locked notes and photos stay hidden until their unlock time), `GET /health`, and `GET /admin/export`, a zip backup that only works when `CAPSULE_ADMIN_KEY` is set. Hosting it would need its own server and lasting storage.
 
+### Getting your Time Capsule photos as files
+
+The browser keeps Time Capsule photos in its own storage, not as files on your computer. To get them as normal picture files:
+
+1. On the Time Capsule page, click **Download a copy**. A file like `time-capsules-2026-12-16.json` saves to your Downloads folder.
+2. Open **PowerShell** (Windows) and run:
+
+```powershell
+$file = Get-ChildItem "$HOME\Downloads\time-capsules-*.json" | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+$out = "$HOME\Downloads\time-capsule-photos"
+New-Item -ItemType Directory -Force $out | Out-Null
+$backup = Get-Content $file.FullName -Raw | ConvertFrom-Json
+$i = 0
+$notes = foreach ($c in $backup.capsules) {
+  $i++
+  if ($c.photo -match '^data:image/(\w+);base64,(.+)$') {
+    $ext = if ($Matches[1] -eq 'jpeg') { 'jpg' } else { $Matches[1] }
+    [IO.File]::WriteAllBytes("$out\memory-$i.$ext", [Convert]::FromBase64String($Matches[2]))
+  }
+  "Memory $i  (unlocks $($c.unlockAt))`r`n$($c.note)`r`n"
+}
+$notes | Set-Content "$out\memories.txt" -Encoding UTF8
+explorer $out
+```
+
+This uses your newest backup and creates a `time-capsule-photos` folder in Downloads with `memory-1.jpg`, `memory-2.jpg`, and so on, plus `memories.txt` holding every note in the same order. Memories without a photo only appear in the text file.
+
+- It unpacks **sealed** memories too, so skip opening those if you want to keep the surprise.
+- A backup only holds the memories saved in the browser where you clicked **Download a copy**. Each phone or computer needs its own download.
+
 ## 🔒 Privacy Note
 
 The journal, saved verses, and mood check-ins use your browser's `localStorage`. **No data is ever sent to a server or database.** Everything you write stays completely private and local to your device. If you clear your browser data, the entries will be deleted. The Memory Time Capsule works the same way: memories and photos are stored in your browser's IndexedDB and never uploaded.
