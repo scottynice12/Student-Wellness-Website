@@ -19,6 +19,7 @@
   const unlockInput = document.getElementById('capsule-unlock-at');
   const photoInput = document.getElementById('capsule-photo');
   const previewImg = document.getElementById('capsule-preview');
+  const removePhotoBtn = document.getElementById('capsule-remove-photo');
   const statusEl = document.getElementById('capsule-status');
   const listEl = document.getElementById('capsule-list');
   const submitBtn = form.querySelector('button[type="submit"]');
@@ -137,6 +138,7 @@
     previewUrl = null;
     previewImg.removeAttribute('src');
     previewImg.hidden = true;
+    removePhotoBtn.hidden = true;
   }
 
   function photoError(file) {
@@ -160,6 +162,15 @@
     previewUrl = URL.createObjectURL(file);
     previewImg.src = previewUrl;
     previewImg.hidden = false;
+    removePhotoBtn.hidden = false;
+  });
+
+  // Remove the chosen photo before sealing
+  removePhotoBtn.addEventListener('click', () => {
+    photoInput.value = '';
+    clearPreview();
+    setStatus('');
+    photoInput.focus();
   });
 
   // ---------------------------------------------------------------
@@ -240,8 +251,12 @@
     const sealed = capsules.filter(c => !isUnlocked(c));
 
     listEl.innerHTML = opened.concat(sealed).map(c => {
-      const del = '<button type="button" class="btn small ghost capsule-delete" data-id="' + escapeHtml(c.id) + '">' +
-        '<i class="far fa-trash-alt" aria-hidden="true"></i> Delete</button>';
+      const id = escapeHtml(c.id);
+      const del = '<div class="capsule-actions">' +
+        (c.photo ? '<button type="button" class="btn small ghost capsule-remove-photo" data-id="' + id + '">' +
+          '<i class="fas fa-image" aria-hidden="true"></i> Remove photo</button>' : '') +
+        '<button type="button" class="btn small ghost capsule-delete" data-id="' + id + '">' +
+        '<i class="far fa-trash-alt" aria-hidden="true"></i> Delete</button></div>';
       if (isUnlocked(c)) {
         let img = '';
         if (c.photo) {
@@ -267,6 +282,15 @@
   }
 
   listEl.addEventListener('click', async (event) => {
+    const removeBtn = event.target.closest('.capsule-remove-photo');
+    if (removeBtn) {
+      const capsule = capsules.find(c => c.id === removeBtn.dataset.id);
+      if (!capsule || !confirm('Remove the photo from this memory? The note stays. The photo can\'t be brought back unless you downloaded a copy.')) return;
+      await putCapsule(Object.assign({}, capsule, { photo: null }));
+      toast('Photo removed');
+      loadCapsules();
+      return;
+    }
     const btn = event.target.closest('.capsule-delete');
     if (!btn) return;
     if (!confirm('Delete this memory? It can\'t be brought back unless you downloaded a copy.')) return;

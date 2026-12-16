@@ -42,7 +42,9 @@
     .capsule-card.locked { opacity: .92; }
     .empty-state { color: var(--text-muted); }
     .capsule-tools { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
-    .capsule-card .capsule-delete { margin-top: .8rem; }
+    .capsule-card .capsule-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+    #capsule-remove-photo { margin-top: .6rem; }
+    #capsule-remove-photo[hidden] { display: none; }
     .capsule-tools .btn:disabled, #capsule-form .btn:disabled, #capsule-form .btn:disabled:hover { opacity: .45; cursor: not-allowed; transform: none; filter: grayscale(.6); box-shadow: none; }
     #capsule-form input:disabled, #capsule-form textarea:disabled { opacity: .6; cursor: not-allowed; }
     html[data-theme="light"] #capsule-form input[type="datetime-local"], html[data-theme="light"] #capsule-form textarea {
@@ -72,6 +74,7 @@
       <input id="capsule-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="capsule-photo-hint">
       <p class="field-hint" id="capsule-photo-hint">JPG, PNG, or WebP, up to 5 MB.</p>
       <img id="capsule-preview" alt="Preview of the selected photo" hidden>
+      <button type="button" id="capsule-remove-photo" class="btn small ghost" hidden><i class="fas fa-xmark" aria-hidden="true"></i> Remove photo</button>
 
       <div class="form-foot">
         <button type="submit" class="btn gold"><i class="fas fa-lock" aria-hidden="true"></i> Seal time capsule</button>
@@ -98,6 +101,6 @@
 
 <script src="verses-data.js?v=2026-12-16a"></script>
 <script src="app.js?v=2026-12-16a"></script>
-<script src="time-capsule.js?v=2026-12-16b" defer></script>
+<script src="time-capsule.js?v=2026-12-16c" defer></script>
 </body>
 </html>
