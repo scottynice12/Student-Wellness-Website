@@ -11,10 +11,11 @@
   // ---------------------------------------------------------------
   // Config: where the API lives.
   // Local dev: uvicorn time_capsule:app --reload  (http://127.0.0.1:8000)
-  // Live site: set window.CAPSULE_API_BASE before this script once the API is hosted.
+  // Live site: the Render URL below (empty = form shows "coming soon").
   // ---------------------------------------------------------------
+  const PROD_API_BASE = '';
   const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
-  const API_BASE = (window.CAPSULE_API_BASE || (isLocal ? 'http://127.0.0.1:8000' : '')).replace(/\/$/, '');
+  const API_BASE = (window.CAPSULE_API_BASE || (isLocal ? 'http://127.0.0.1:8000' : PROD_API_BASE)).replace(/\/$/, '');
   const API_URL = API_BASE + '/capsules';
 
   const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
@@ -154,6 +155,10 @@
   // (the server decides what is unlocked; locked notes never reach the browser)
   // ---------------------------------------------------------------
   async function loadCapsules() {
+    if (!capsules.length) {
+      // The free server sleeps when idle and can take up to a minute to wake
+      listEl.innerHTML = '<p class="empty-state">Loading memories… this can take up to a minute the first time.</p>';
+    }
     try {
       const response = await fetch(API_URL);
       if (!response.ok) throw new Error('Could not load time capsules.');
