@@ -49,7 +49,6 @@ def init_capsule_db() -> None:
             """
             CREATE TABLE IF NOT EXISTS capsules (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
-                title TEXT NOT NULL,
                 note TEXT NOT NULL,
                 image_path TEXT,
                 unlock_at TEXT NOT NULL,
@@ -84,15 +83,13 @@ router = APIRouter(tags=["time-capsules"])
 
 @router.post("/capsules", status_code=201)
 async def create_capsule(
-    title: Annotated[str, Form(min_length=1, max_length=120)],
     note: Annotated[str, Form(min_length=1, max_length=2000)],
     unlock_at: Annotated[str, Form()],
     photo: Annotated[UploadFile | None, File()] = None,
 ):
-    clean_title = title.strip()
     clean_note = note.strip()
-    if not clean_title or not clean_note:
-        raise HTTPException(status_code=400, detail="Title and note can't be blank.")
+    if not clean_note:
+        raise HTTPException(status_code=400, detail="Your note can't be blank.")
 
     unlock_dt = parse_unlock_datetime(unlock_at)
     now_dt = datetime.now(timezone.utc)
@@ -123,16 +120,15 @@ async def create_capsule(
     with get_db() as conn:
         cursor = conn.execute(
             """
-            INSERT INTO capsules (title, note, image_path, unlock_at, created_at)
-            VALUES (?, ?, ?, ?, ?)
+            INSERT INTO capsules (note, image_path, unlock_at, created_at)
+            VALUES (?, ?, ?, ?)
             """,
-            (clean_title, clean_note, saved_filename, unlock_iso, created_iso),
+            (clean_note, saved_filename, unlock_iso, created_iso),
         )
         capsule_id = cursor.lastrowid
 
     return {
         "id": capsule_id,
-        "title": clean_title,
         "unlock_at": unlock_iso,
         "unlocked": False,
     }
@@ -143,7 +139,7 @@ def list_capsules():
     now_dt = datetime.now(timezone.utc)
     with get_db() as conn:
         rows = conn.execute(
-            "SELECT id, title, note, image_path, unlock_at, created_at FROM capsules ORDER BY id DESC"
+            "SELECT id, note, image_path, unlock_at, created_at FROM capsules ORDER BY id DESC"
         ).fetchall()
 
     items = []
@@ -158,7 +154,6 @@ def list_capsules():
         items.append(
             {
                 "id": row["id"],
-                "title": row["title"],
                 "unlock_at": row["unlock_at"],
                 "created_at": row["created_at"],
                 "unlocked": unlocked,

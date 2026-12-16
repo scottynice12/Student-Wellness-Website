@@ -4,7 +4,7 @@
  * Adapted to the shared API contract and site helpers by the Student Wellness team.
  *
  * Talks to the FastAPI back end in time_capsule.py:
- *   POST {API_BASE}/capsules  (multipart: title, note, unlock_at, photo?)
+ *   POST {API_BASE}/capsules  (multipart: note, unlock_at, photo?)
  *   GET  {API_BASE}/capsules  (locked capsules come back with note/image_url = null)
  */
 (function () {
@@ -21,7 +21,6 @@
   const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
   const form = document.getElementById('capsule-form');
-  const titleInput = document.getElementById('capsule-title');
   const noteInput = document.getElementById('capsule-note');
   const unlockInput = document.getElementById('capsule-unlock-at');
   const photoInput = document.getElementById('capsule-photo');
@@ -92,8 +91,7 @@
   // MILESTONE 2: validate, then POST with FormData
   // ---------------------------------------------------------------
   function validateForm() {
-    if (!titleInput.value.trim()) return { msg: 'Please give your memory a title.', el: titleInput };
-    if (!noteInput.value.trim()) return { msg: 'Please write a note.', el: noteInput };
+    if (!noteInput.value.trim()) return { msg: 'Please write your memory.', el: noteInput };
     if (!unlockInput.value) return { msg: 'Please pick an unlock date and time.', el: unlockInput };
     const unlock = new Date(unlockInput.value);
     if (isNaN(unlock) || unlock <= new Date()) return { msg: 'The unlock time needs to be in the future.', el: unlockInput };
@@ -124,7 +122,6 @@
     }
 
     const formData = new FormData();
-    formData.append('title', titleInput.value.trim());
     formData.append('note', noteInput.value.trim());
     // Send a real UTC timestamp so the server doesn't misread local time
     formData.append('unlock_at', new Date(unlockInput.value).toISOString());
@@ -173,20 +170,19 @@
       return;
     }
     listEl.innerHTML = capsules.map(c => {
-      const title = escapeHtml(c.title);
       if (c.unlocked) {
         const img = c.image_url
-          ? '<img src="' + escapeHtml(API_BASE + c.image_url) + '" alt="Photo for ' + title + '" loading="lazy">'
+          ? '<img src="' + escapeHtml(API_BASE + c.image_url) + '" alt="Photo shared with this memory" loading="lazy">'
           : '';
         return '<article class="wellness-card capsule-card unlocked">' +
-          '<h3><i class="fas fa-lock-open" aria-hidden="true"></i> ' + title + '</h3>' +
+          '<h3><i class="fas fa-lock-open" aria-hidden="true"></i> An opened memory</h3>' +
           img +
           '<p class="note">' + escapeHtml(c.note || '') + '</p>' +
           '<p class="when">Unlocked ' + formatDate(c.unlock_at) + '</p>' +
           '</article>';
       }
       return '<article class="wellness-card capsule-card locked" data-unlock="' + escapeHtml(c.unlock_at) + '">' +
-        '<h3><i class="fas fa-lock" aria-hidden="true"></i> ' + title + '</h3>' +
+        '<h3><i class="fas fa-lock" aria-hidden="true"></i> A sealed memory</h3>' +
         '<p>This memory is sealed until ' + formatDate(c.unlock_at) + '.</p>' +
         '<span class="countdown">' + formatCountdown(c.unlock_at) + '</span>' +
         '</article>';
