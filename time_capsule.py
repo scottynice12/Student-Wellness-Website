@@ -59,6 +59,16 @@ def init_capsule_db() -> None:
         )
 
 
+def looks_like(content_type: str, data: bytes) -> bool:
+    if content_type == "image/jpeg":
+        return data.startswith(b"\xff\xd8\xff")
+    if content_type == "image/png":
+        return data.startswith(b"\x89PNG\r\n\x1a\n")
+    if content_type == "image/webp":
+        return data[:4] == b"RIFF" and data[8:12] == b"WEBP"
+    return False
+
+
 def parse_unlock_datetime(raw: str) -> datetime:
     try:
         dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
@@ -79,6 +89,11 @@ async def create_capsule(
     unlock_at: Annotated[str, Form()],
     photo: Annotated[UploadFile | None, File()] = None,
 ):
+    clean_title = title.strip()
+    clean_note = note.strip()
+    if not clean_title or not clean_note:
+        raise HTTPException(status_code=400, detail="Title and note can't be blank.")
+
     unlock_dt = parse_unlock_datetime(unlock_at)
     now_dt = datetime.now(timezone.utc)
     if unlock_dt <= now_dt:
@@ -91,17 +106,19 @@ async def create_capsule(
                 status_code=400,
                 detail="Unsupported photo type. Use JPG, PNG, or WebP.",
             )
-        content = await photo.read()
+        # Read one byte past the limit so a huge upload isn't loaded whole
+        content = await photo.read(MAX_FILE_BYTES + 1)
         if len(content) > MAX_FILE_BYTES:
             raise HTTPException(status_code=400, detail="Photo exceeds 5 MB limit.")
+        # The browser sets content_type, so also check the file's real signature
+        if not looks_like(photo.content_type, content):
+            raise HTTPException(status_code=400, detail="That file isn't a valid JPG, PNG, or WebP image.")
         ext = ALLOWED_TYPES[photo.content_type]
         saved_filename = f"{uuid4().hex}{ext}"
         (UPLOAD_DIR / saved_filename).write_bytes(content)
 
     created_iso = now_dt.isoformat()
     unlock_iso = unlock_dt.isoformat()
-    clean_title = title.strip()
-    clean_note = note.strip()
 
     with get_db() as conn:
         cursor = conn.execute(
