@@ -41,7 +41,9 @@
     .capsule-card .countdown { display: inline-block; font-weight: 700; color: var(--gold-bright); background: rgba(212,175,110,0.14); border: 1px solid rgba(212,175,110,0.4); border-radius: 999px; padding: .2rem .8rem; margin: .3rem 0 .5rem; }
     .capsule-card.locked { opacity: .92; }
     .empty-state { color: var(--text-muted); }
-    #capsule-form .btn:disabled, #capsule-form .btn:disabled:hover { opacity: .45; cursor: not-allowed; transform: none; filter: grayscale(.6); box-shadow: none; }
+    .capsule-tools { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.2rem; }
+    .capsule-card .capsule-delete { margin-top: .8rem; }
+    .capsule-tools .btn:disabled, #capsule-form .btn:disabled, #capsule-form .btn:disabled:hover { opacity: .45; cursor: not-allowed; transform: none; filter: grayscale(.6); box-shadow: none; }
     #capsule-form input:disabled, #capsule-form textarea:disabled { opacity: .6; cursor: not-allowed; }
     html[data-theme="light"] #capsule-form input[type="datetime-local"], html[data-theme="light"] #capsule-form textarea {
       background: #fffdf9; color: var(--text); border-color: rgba(120,100,70,0.38);
@@ -77,12 +79,17 @@
       </div>
 
       <p class="form-note"><i class="fas fa-circle-info" aria-hidden="true" style="margin-top:.25rem"></i>
-        Unlike the journal, time capsules are saved on our server, not in your browser. Sealed memories show only a countdown, and the note and photo show to everyone once they unlock. Nothing on the board shows who wrote it. Time capsules are in an early preview, so saved memories may occasionally be cleared. Please don't include private details or photos of other people without their OK.</p>
+        Like the journal, your time capsules and photos are saved only in this browser on this device. Nothing is uploaded. Clearing your browser data deletes them, so download a copy now and then to keep them safe.</p>
     </form>
   </section>
 
   <section class="capsule-section" aria-labelledby="capsules-board-heading">
-    <h2 id="capsules-board-heading"><i class="fas fa-box-archive" aria-hidden="true"></i> Time capsules</h2>
+    <h2 id="capsules-board-heading"><i class="fas fa-box-archive" aria-hidden="true"></i> Your time capsules</h2>
+    <div class="capsule-tools">
+      <button type="button" id="capsule-backup" class="btn small gold" disabled><i class="fas fa-download" aria-hidden="true"></i> Download a copy</button>
+      <button type="button" id="capsule-restore" class="btn small ghost"><i class="fas fa-upload" aria-hidden="true"></i> Restore from a copy</button>
+      <input type="file" id="capsule-restore-file" accept="application/json,.json" hidden>
+    </div>
     <div id="capsule-list" aria-live="polite"></div>
   </section>
 </main>
@@ -91,6 +98,6 @@
 
 <script src="verses-data.js?v=2026-12-16a"></script>
 <script src="app.js?v=2026-12-16a"></script>
-<script src="time-capsule.js" defer></script>
+<script src="time-capsule.js?v=2026-12-16b" defer></script>
 </body>
 </html>

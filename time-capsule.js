@@ -1,24 +1,17 @@
 /*
- * Student Memory Time Capsule (front end)
- * Original form, preview, submit, and render logic by CJ Ficklen.
- * Adapted to the shared API contract and site helpers by the Student Wellness team.
+ * Student Memory Time Capsule
+ * Original form, photo preview, submit, and locked/unlocked card logic by CJ Ficklen.
+ * Adapted by the Student Wellness team.
  *
- * Talks to the FastAPI back end in time_capsule.py:
- *   POST {API_BASE}/capsules  (multipart: note, unlock_at, photo?)
- *   GET  {API_BASE}/capsules  (locked capsules come back with note/image_url = null)
+ * Everything is saved in this browser (IndexedDB), like the journal.
+ * No server and no account: nothing leaves the device unless the person
+ * downloads a backup file themselves.
  */
 (function () {
-  // ---------------------------------------------------------------
-  // Config: where the API lives.
-  // Local dev: uvicorn time_capsule:app --reload  (http://127.0.0.1:8000)
-  // Live site: the Render URL below (empty = form shows "coming soon").
-  // ---------------------------------------------------------------
-  const PROD_API_BASE = '';
-  const isLocal = ['localhost', '127.0.0.1', ''].includes(location.hostname);
-  const API_BASE = (window.CAPSULE_API_BASE || (isLocal ? 'http://127.0.0.1:8000' : PROD_API_BASE)).replace(/\/$/, '');
-  const API_URL = API_BASE + '/capsules';
-
-  const MAX_PHOTO_BYTES = 5 * 1024 * 1024;
+  const DB_NAME = 'sw-time-capsule';
+  const STORE = 'capsules';
+  const MAX_PHOTO_BYTES = 5 * 1024 * 1024;   // what someone can pick
+  const MAX_PHOTO_SIDE = 1600;               // photos are shrunk to this before saving
   const ALLOWED_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 
   const form = document.getElementById('capsule-form');
@@ -29,17 +22,54 @@
   const statusEl = document.getElementById('capsule-status');
   const listEl = document.getElementById('capsule-list');
   const submitBtn = form.querySelector('button[type="submit"]');
+  const backupBtn = document.getElementById('capsule-backup');
+  const restoreBtn = document.getElementById('capsule-restore');
+  const restoreInput = document.getElementById('capsule-restore-file');
 
-  const escapeHtml = (window.wellnessUtils && window.wellnessUtils.escapeHtml) || function (s) {
-    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
-  };
+  const utils = window.wellnessUtils || {};
+  const escapeHtml = utils.escapeHtml || (s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;'));
+  const toast = utils.toast || (() => {});
 
   let capsules = [];
   let previewUrl = null;
+  let cardUrls = [];
 
   // ---------------------------------------------------------------
-  // Status messages
+  // Browser storage (IndexedDB holds photos as real files, unlike localStorage)
+  // ---------------------------------------------------------------
+  let dbPromise;
+  function openDb() {
+    if (!dbPromise) {
+      dbPromise = new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => req.result.createObjectStore(STORE, { keyPath: 'id' });
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    return dbPromise;
+  }
+  async function tx(mode, run) {
+    const db = await openDb();
+    return new Promise((resolve, reject) => {
+      const t = db.transaction(STORE, mode);
+      const req = run(t.objectStore(STORE));
+      t.oncomplete = () => resolve(req ? req.result : undefined);
+      t.onerror = () => reject(t.error);
+      t.onabort = () => reject(t.error || new Error('Storage is full or unavailable.'));
+    });
+  }
+  const getAll = () => tx('readonly', s => s.getAll());
+  const putCapsule = c => tx('readwrite', s => { s.put(c); });
+  const deleteCapsule = id => tx('readwrite', s => { s.delete(id); });
+
+  function newId() {
+    return crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+  }
+
+  // ---------------------------------------------------------------
+  // Helpers
   // ---------------------------------------------------------------
   function setStatus(message, kind) {
     statusEl.textContent = message || '';
@@ -53,6 +83,50 @@
   }
   function refreshMinUnlock() {
     unlockInput.min = toLocalInputValue(new Date(Date.now() + 60 * 1000));
+  }
+
+  function formatDate(iso) {
+    return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  }
+
+  function formatCountdown(iso) {
+    const ms = new Date(iso) - new Date();
+    if (ms <= 0) return 'Unlocking…';
+    const mins = Math.floor(ms / 60000);
+    const days = Math.floor(mins / 1440);
+    const hours = Math.floor((mins % 1440) / 60);
+    const m = mins % 60;
+    if (days > 0) return 'Unlocks in ' + days + 'd ' + hours + 'h';
+    if (hours > 0) return 'Unlocks in ' + hours + 'h ' + m + 'm';
+    return 'Unlocks in ' + Math.max(m, 1) + 'm';
+  }
+
+  const isUnlocked = c => new Date(c.unlockAt) <= new Date();
+
+  // Shrink big phone photos so the browser doesn't run out of space
+  async function shrinkPhoto(file) {
+    try {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, MAX_PHOTO_SIDE / Math.max(bitmap.width, bitmap.height));
+      if (scale === 1 && file.size < 1024 * 1024) return file;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(bitmap.width * scale);
+      canvas.height = Math.round(bitmap.height * scale);
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      const blob = await new Promise(r => canvas.toBlob(r, 'image/jpeg', 0.85));
+      return blob || file;
+    } catch (e) {
+      return file; // the browser can't decode it here; keep the original
+    }
+  }
+
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(blob);
+    });
   }
 
   // ---------------------------------------------------------------
@@ -89,7 +163,7 @@
   });
 
   // ---------------------------------------------------------------
-  // MILESTONE 2: validate, then POST with FormData
+  // MILESTONE 2: validate and save
   // ---------------------------------------------------------------
   function validateForm() {
     if (!noteInput.value.trim()) return { msg: 'Please write your memory.', el: noteInput };
@@ -101,20 +175,8 @@
     return null;
   }
 
-  // FastAPI sends { detail: "text" } or { detail: [{ msg }] }
-  async function readError(response) {
-    try {
-      const body = await response.json();
-      if (typeof body.detail === 'string') return body.detail;
-      if (Array.isArray(body.detail) && body.detail[0] && body.detail[0].msg) return body.detail[0].msg;
-    } catch (e) { /* not JSON */ }
-    return 'Could not seal the time capsule. Please try again.';
-  }
-
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (!API_BASE) return;
-
     const problem = validateForm();
     if (problem) {
       setStatus(problem.msg, 'error');
@@ -122,99 +184,100 @@
       return;
     }
 
-    const formData = new FormData();
-    formData.append('note', noteInput.value.trim());
-    // Send a real UTC timestamp so the server doesn't misread local time
-    formData.append('unlock_at', new Date(unlockInput.value).toISOString());
-    if (photoInput.files[0]) formData.append('photo', photoInput.files[0]);
-
     submitBtn.disabled = true;
     setStatus('Sealing your memory…');
     try {
-      const response = await fetch(API_URL, { method: 'POST', body: formData });
-      if (!response.ok) throw new Error(await readError(response));
-      const created = await response.json();
+      const file = photoInput.files[0];
+      const capsule = {
+        id: newId(),
+        note: noteInput.value.trim(),
+        unlockAt: new Date(unlockInput.value).toISOString(),
+        createdAt: new Date().toISOString(),
+        photo: file ? await shrinkPhoto(file) : null
+      };
+      await putCapsule(capsule);
 
       form.reset();
       clearPreview();
       refreshMinUnlock();
-      setStatus('Sealed! It unlocks ' + formatDate(created.unlock_at) + '.', 'ok');
-      if (window.wellnessUtils) window.wellnessUtils.toast('Memory sealed ✨');
+      setStatus('Sealed! It unlocks ' + formatDate(capsule.unlockAt) + '.', 'ok');
+      toast('Memory sealed ✨');
       await loadCapsules();
     } catch (error) {
-      setStatus(error instanceof TypeError
-        ? 'Could not reach the time capsule server. Is it running?'
-        : error.message, 'error');
+      setStatus('Could not save this memory. Your browser may be out of space or in private mode.', 'error');
     } finally {
       submitBtn.disabled = false;
     }
   });
 
   // ---------------------------------------------------------------
-  // MILESTONE 3: GET and render locked / unlocked cards
-  // (the server decides what is unlocked; locked notes never reach the browser)
+  // MILESTONE 3: render sealed / opened cards
   // ---------------------------------------------------------------
   async function loadCapsules() {
-    if (!capsules.length) {
-      // The free server sleeps when idle and can take up to a minute to wake
-      listEl.innerHTML = '<p class="empty-state">Loading memories… this can take up to a minute the first time.</p>';
-    }
     try {
-      const response = await fetch(API_URL);
-      if (!response.ok) throw new Error('Could not load time capsules.');
-      capsules = await response.json();
-      renderCapsules();
-    } catch (error) {
-      listEl.innerHTML = '<p class="empty-state">Time capsules could not be loaded right now.</p>';
+      capsules = await getAll();
+    } catch (e) {
+      capsules = [];
+      listEl.innerHTML = '<p class="empty-state">This browser can\'t save time capsules (private browsing can block it).</p>';
+      return;
     }
+    capsules.sort((a, b) => new Date(a.unlockAt) - new Date(b.unlockAt));
+    renderCapsules();
   }
 
   function renderCapsules() {
+    cardUrls.forEach(u => URL.revokeObjectURL(u));
+    cardUrls = [];
+    backupBtn.disabled = !capsules.length;
+
     if (!capsules.length) {
-      listEl.innerHTML = '<p class="empty-state">No time capsules yet. Seal the first one above!</p>';
+      listEl.innerHTML = '<p class="empty-state">No time capsules yet. Seal your first memory above!</p>';
       return;
     }
-    listEl.innerHTML = capsules.map(c => {
-      if (c.unlocked) {
-        const img = c.image_url
-          ? '<img src="' + escapeHtml(API_BASE + c.image_url) + '" alt="Photo shared with this memory" loading="lazy">'
-          : '';
+
+    // Opened memories first (most recently opened first), then sealed ones (soonest first)
+    const opened = capsules.filter(isUnlocked).reverse();
+    const sealed = capsules.filter(c => !isUnlocked(c));
+
+    listEl.innerHTML = opened.concat(sealed).map(c => {
+      const del = '<button type="button" class="btn small ghost capsule-delete" data-id="' + escapeHtml(c.id) + '">' +
+        '<i class="far fa-trash-alt" aria-hidden="true"></i> Delete</button>';
+      if (isUnlocked(c)) {
+        let img = '';
+        if (c.photo) {
+          const url = URL.createObjectURL(c.photo);
+          cardUrls.push(url);
+          img = '<img src="' + url + '" alt="Photo saved with this memory" loading="lazy">';
+        }
         return '<article class="wellness-card capsule-card unlocked">' +
           '<h3><i class="fas fa-lock-open" aria-hidden="true"></i> An opened memory</h3>' +
           img +
-          '<p class="note">' + escapeHtml(c.note || '') + '</p>' +
-          '<p class="when">Unlocked ' + formatDate(c.unlock_at) + '</p>' +
+          '<p class="note">' + escapeHtml(c.note) + '</p>' +
+          '<p class="when">Sealed ' + formatDate(c.createdAt) + ' · opened ' + formatDate(c.unlockAt) + '</p>' +
+          del +
           '</article>';
       }
-      return '<article class="wellness-card capsule-card locked" data-unlock="' + escapeHtml(c.unlock_at) + '">' +
+      return '<article class="wellness-card capsule-card locked" data-unlock="' + escapeHtml(c.unlockAt) + '">' +
         '<h3><i class="fas fa-lock" aria-hidden="true"></i> A sealed memory</h3>' +
-        '<p>This memory is sealed until ' + formatDate(c.unlock_at) + '.</p>' +
-        '<span class="countdown">' + formatCountdown(c.unlock_at) + '</span>' +
+        '<p>Sealed until ' + formatDate(c.unlockAt) + (c.photo ? ' · includes a photo' : '') + '.</p>' +
+        '<span class="countdown">' + formatCountdown(c.unlockAt) + '</span>' +
+        del +
         '</article>';
     }).join('');
   }
 
-  // ---------------------------------------------------------------
-  // MILESTONE 4: date and countdown formatting
-  // ---------------------------------------------------------------
-  function formatDate(iso) {
-    const d = new Date(iso);
-    return d.toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
-  }
+  listEl.addEventListener('click', async (event) => {
+    const btn = event.target.closest('.capsule-delete');
+    if (!btn) return;
+    if (!confirm('Delete this memory? It can\'t be brought back unless you downloaded a copy.')) return;
+    await deleteCapsule(btn.dataset.id);
+    toast('Memory deleted');
+    loadCapsules();
+  });
 
-  function formatCountdown(iso) {
-    let ms = new Date(iso) - new Date();
-    if (ms <= 0) return 'Unlocking…';
-    const mins = Math.floor(ms / 60000);
-    const days = Math.floor(mins / 1440);
-    const hours = Math.floor((mins % 1440) / 60);
-    const m = mins % 60;
-    if (days > 0) return 'Unlocks in ' + days + 'd ' + hours + 'h';
-    if (hours > 0) return 'Unlocks in ' + hours + 'h ' + m + 'm';
-    return 'Unlocks in ' + Math.max(m, 1) + 'm';
-  }
-
-  // Tick countdowns; when one reaches its time, ask the server for the note
+  // ---------------------------------------------------------------
+  // MILESTONE 4: countdowns
+  // ---------------------------------------------------------------
   setInterval(() => {
     let due = false;
     listEl.querySelectorAll('.capsule-card.locked').forEach(card => {
@@ -222,18 +285,69 @@
       card.querySelector('.countdown').textContent = formatCountdown(iso);
       if (new Date(iso) <= new Date()) due = true;
     });
-    if (due) loadCapsules();
+    if (due) renderCapsules();
   }, 30000);
+
+  // ---------------------------------------------------------------
+  // Backup: download a copy / restore from a file (photos included)
+  // ---------------------------------------------------------------
+  backupBtn.addEventListener('click', async () => {
+    const items = [];
+    for (const c of capsules) {
+      items.push({
+        id: c.id, note: c.note, unlockAt: c.unlockAt, createdAt: c.createdAt,
+        photo: c.photo ? await blobToDataUrl(c.photo) : null
+      });
+    }
+    const file = new Blob([JSON.stringify({ app: 'student-wellness-time-capsule', version: 1, capsules: items })], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(file);
+    a.download = 'time-capsules-' + new Date().toISOString().slice(0, 10) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    toast('Copy downloaded');
+  });
+
+  restoreBtn.addEventListener('click', () => restoreInput.click());
+  restoreInput.addEventListener('change', async () => {
+    const file = restoreInput.files[0];
+    restoreInput.value = '';
+    if (!file) return;
+    try {
+      const data = JSON.parse(await file.text());
+      if (!data || data.app !== 'student-wellness-time-capsule' || !Array.isArray(data.capsules)) throw new Error('bad file');
+      let added = 0;
+      for (const c of data.capsules) {
+        if (!c || typeof c.note !== 'string' || isNaN(new Date(c.unlockAt))) continue;
+        let photo = null;
+        if (typeof c.photo === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(c.photo)) {
+          photo = await (await fetch(c.photo)).blob();
+        }
+        await putCapsule({
+          id: typeof c.id === 'string' && c.id ? c.id : newId(),
+          note: c.note.slice(0, 2000),
+          unlockAt: new Date(c.unlockAt).toISOString(),
+          createdAt: isNaN(new Date(c.createdAt)) ? new Date().toISOString() : new Date(c.createdAt).toISOString(),
+          photo
+        });
+        added++;
+      }
+      toast(added ? 'Restored ' + added + ' ' + (added === 1 ? 'memory' : 'memories') : 'No memories found in that file');
+      loadCapsules();
+    } catch (e) {
+      toast('That file isn\'t a time capsule backup');
+    }
+  });
 
   // ---------------------------------------------------------------
   // Start
   // ---------------------------------------------------------------
   refreshMinUnlock();
-  if (!API_BASE) {
-    // The API isn't hosted yet, so don't pretend the form works on the live site
+  if (!window.indexedDB) {
     form.querySelectorAll('input, textarea, button').forEach(el => { el.disabled = true; });
-    setStatus('Time capsules are coming soon.');
-    listEl.innerHTML = '<p class="empty-state">The time capsule board opens soon. Check back!</p>';
+    setStatus('This browser can\'t save time capsules.', 'error');
   } else {
     loadCapsules();
   }
