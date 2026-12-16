@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memory Time Capsule | Student Wellness</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <nav aria-label="Primary">
+      <a href="index.html">Home</a>
+      <a href="thoughts.html">Thoughts</a>
+      <a href="be-still.html">Be Still</a>
+      <a href="get-involved.html">Get Involved</a>
+      <a href="time-capsule.html" aria-current="page">Time Capsule</a>
+    </nav>
+  </header>
+
+  <main>
+    <section aria-labelledby="capsule-heading">
+      <h1 id="capsule-heading">Student Memory Time Capsule</h1>
+      <p>Save a school memory, note, and optional photo to unlock on a future date.</p>
+
+      <form id="capsule-form">
+        <div>
+          <label for="capsule-title">Memory Title</label>
+          <input id="capsule-title" name="title" type="text" maxlength="120" required />
+        </div>
+
+        <div>
+          <label for="capsule-note">Your Note</label>
+          <textarea id="capsule-note" name="note" rows="4" maxlength="2000" required></textarea>
+        </div>
+
+        <div>
+          <label for="capsule-unlock-at">Unlock Date &amp; Time</label>
+          <input id="capsule-unlock-at" name="unlock_at" type="datetime-local" required />
+        </div>
+
+        <div>
+          <label for="capsule-photo">School Photo (JPG, PNG, or WebP, max 5 MB)</label>
+          <input id="capsule-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" />
+          <img id="capsule-preview" alt="Selected memory preview" hidden />
+        </div>
+
+        <button type="submit">Seal Time Capsule</button>
+        <p id="capsule-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section aria-labelledby="capsules-board-heading">
+      <h2 id="capsules-board-heading">Time Capsules</h2>
+      <div id="capsule-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="time-capsule.js" defer></script>
+</body>
+</html>
